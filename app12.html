@@ -45,14 +45,12 @@ button,select,input{min-height:40px}
 button{cursor:pointer}
 a{color:inherit}
 .wrap{max-width:1020px;margin:0 auto;padding:10px 14px 34px}
-header{padding:0 2px 8px}
-.kicker{margin:0;color:var(--sea);font-size:13px;font-weight:800}
-h1{margin:1px 0 3px;font-size:clamp(24px,6vw,36px);line-height:1.12;letter-spacing:-.02em}
-.lead{margin:0;color:var(--dim);font-size:13px;line-height:1.45}
-.meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;font-size:11px}
-.meta span{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:4px 8px;color:var(--dim)}
-.meta .snapshot{border-color:var(--accent);color:var(--accent-dark);font-weight:800;background:var(--surface2)}
-.open-strip{margin:2px 0 8px;background:var(--navy);color:var(--navy-text);border-radius:12px;padding:7px 11px;font-size:12px;line-height:1.45;}
+header{padding:0 2px 6px}
+h1{margin:0;font-size:clamp(23px,6vw,32px);line-height:1.15;letter-spacing:-.02em}
+.head-meta{margin:3px 0 0;color:var(--dim);font-size:12px;line-height:1.45}
+.caution{margin:0 0 8px;border:1px solid var(--accent);background:var(--surface2);color:var(--text);border-radius:10px;padding:6px 10px;font-size:12px;line-height:1.45}
+.caution strong{color:var(--accent-dark)}
+.open-strip{margin:8px 0 0;background:var(--navy);color:var(--navy-text);border-radius:12px;padding:7px 11px;font-size:12px;line-height:1.45;}
 .open-strip strong{color:#ffd28a}
 .open-strip button{border:0;background:transparent;color:#fff;padding:2px 0;min-height:36px;font-weight:800;text-align:left;text-decoration:underline;text-underline-offset:3px}
 .controls{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:10px;box-shadow:var(--shadow)}
@@ -96,13 +94,14 @@ select{width:100%;margin-top:4px;border:1px solid var(--border);background:var(-
 .empty{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;line-height:1.6}
 .empty button{border:0;background:none;color:var(--accent-dark);font-weight:900;padding:6px 0}
 .more{width:100%;margin-top:14px;border:0;border-radius:999px;background:var(--navy);color:#fff;padding:13px;font-weight:900}
-.notes{margin-top:28px;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:17px;font-size:14px;line-height:1.75}
-.notes h2{margin:0 0 8px;font-size:18px}
+.notes{margin-top:28px;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:6px 17px;font-size:14px;line-height:1.75}
+.notes summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:15px;font-weight:900;color:var(--accent-dark)}
+.notes-body{padding-bottom:12px}
+.notes h2{margin:4px 0 8px;font-size:18px}
 .notes h3{margin:17px 0 4px;font-size:15px}
 .notes p{margin:6px 0}
 .notes .danger{border:1px solid var(--accent);background:var(--surface2);border-radius:12px;padding:10px 12px}
 .clear-fav{border:1px solid var(--border);background:var(--bg);color:var(--accent-dark);border-radius:999px;padding:8px 12px;font-weight:900}
-footer{margin-top:18px;color:var(--dim);font-size:12px;line-height:1.7;padding:0 3px}
 .modal-backdrop{position:fixed;inset:0;z-index:30;background:rgba(20,8,5,.55);display:none;align-items:flex-end}
 .modal-backdrop.show{display:flex}
 .modal{width:100%;max-height:90vh;overflow:auto;background:var(--surface);color:var(--text);border-radius:24px 24px 0 0;padding:20px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -112,6 +111,9 @@ footer{margin-top:18px;color:var(--dim);font-size:12px;line-height:1.7;padding:0
 .close{flex:0 0 auto;white-space:nowrap;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:7px 13px;font-weight:900}
 .modal .info{font-size:15px}
 .source-link{display:inline-block;padding:6px 2px;color:var(--sea);font-weight:900}
+.phone-link{display:inline-block;padding:8px 4px;margin:-8px 0;color:var(--accent-dark);font-weight:900;text-decoration:underline;text-underline-offset:3px}
+.phone-link:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+a[href^="tel:"]{touch-action:manipulation}
 .widget{display:none}
 html[data-hatch-view="widget"] body{padding:0;background:transparent}
 html[data-hatch-view="widget"] .app{display:none}
@@ -121,8 +123,8 @@ html[data-hatch-view="widget"] .widget{display:flex;flex-direction:column;height
 .widget-tag{font-size:11px;font-weight:800;color:var(--accent-dark);text-transform:uppercase;letter-spacing:.04em}
 .widget-list{list-style:none;margin:6px 0 0;padding:0 12px;display:grid;gap:5px}
 .widget-list li{min-width:0}
-.widget-name{font-size:14px;font-weight:850;line-height:20px;}
-.widget-detail{font-size:12px;line-height:16px;color:var(--dim);}
+.widget-name{font-size:14px;font-weight:850;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.widget-detail{font-size:12px;line-height:16px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .widget-foot{margin-top:auto;padding:8px 12px 0;color:var(--dim);font-size:12px;line-height:16px}
 html[data-hatch-size="large"] .widget-list{gap:13px;margin-top:16px}
 html[data-hatch-size="large"] .widget-detail{line-height:16px}
@@ -158,17 +160,11 @@ html[data-hatch-size="watch_round"] .widget-tag{display:none}
 <div class="app">
 <main class="wrap">
   <header>
-    <p class="kicker">港町・苫小牧で食べる</p>
-    <h1>今日はどこで食べますか？</h1>
-    <p class="lead">苫小牧市内の飲食店<span id="totalCount">142</span>店を検索できます。掲載は確認できた店の選定で、全店の網羅ではありません。</p>
-    <div class="meta" aria-label="データの時点">
-      <span class="snapshot">共有用スナップショット：自動更新されません</span>
-      <span>データ時点：2026年12月12日 23:41</span>
-      <span>ページ最終更新：2026年12月13日</span>
-    </div>
+    <h1>苫小牧市 飲食店検索</h1>
+    <p class="head-meta"><span id="totalCount">142</span>店 ・ データ時点：2026年12月12日 23:41 ・ ページ最終更新：2026年12月13日 19:40 <span>（2026/12/13 電話リンク修正版）</span></p>
   </header>
 
-  <section class="open-strip" id="openStrip" aria-label="今営業中の上位店"></section>
+  <p class="caution"><strong>共有用スナップショット：自動更新されません。</strong>営業時間・料金は来店前に店舗へご確認ください。</p>
 
   <section class="controls" aria-label="検索と絞り込み">
     <input class="search" id="keyword" type="search" autocomplete="off" aria-label="キーワードで探す（店名・読み・料理・町名）" placeholder="キーワード（ホッキ・味噌・錦町）">
@@ -211,6 +207,8 @@ html[data-hatch-size="watch_round"] .widget-tag{display:none}
     </details>
   </section>
 
+  <section class="open-strip" id="openStrip" aria-label="今営業中の上位店"></section>
+
   <section aria-label="店舗一覧">
     <div class="results-head"><h2 id="resultCount">142店</h2><p id="resultNote">総合スコア順（独自）</p></div>
     <div class="cards" id="cards"></div>
@@ -218,8 +216,11 @@ html[data-hatch-size="watch_round"] .widget-tag{display:none}
     <button class="more" id="more" type="button" hidden></button>
   </section>
 
-  <section class="notes" aria-label="使い方と掲載基準">
+  <details class="notes" id="aboutDetails">
+    <summary>このアプリについて・更新と出典</summary>
+    <div class="notes-body">
     <h2>使い方・掲載基準・評価の見方</h2>
+    <p>港町・苫小牧で食べる。今日はどこで食べますか？苫小牧市内の飲食店142店を検索できます。掲載は確認できた店の選定で、全店の網羅ではありません。</p>
     <p class="danger"><strong>この共有用ページは自動更新されません。</strong>店舗データは2026年12月12日23:41時点のスナップショットです。ページ最終更新日（2026年12月13日）とは分けて表示しています。営業時間・定休日・価格・評価はその後変わることがあるため、来店前に各店舗の公式情報や電話でご確認ください。</p>
     <h3>探し方</h3>
     <p>キーワードは店名のほか、読み・旧英字表記・料理名・町名でも探せます。ジャンルは11種類、エリアは駅前・錦町、港・入船、明野・柳町、沼ノ端・ウトナイ、青葉・ときわ、錦岡・樽前方面の6区分です。距離の基準は苫小牧駅、ぷらっとみなと市場、イオンモール苫小牧、苫小牧西港フェリーターミナル、現在地から選べます。</p>
@@ -236,11 +237,9 @@ html[data-hatch-size="watch_round"] .widget-tag{display:none}
     <p><button class="clear-fav" type="button" id="clearFav">行きたい店をすべて削除</button> <span id="favStatus" class="dim"></span></p>
     <h3>オンライン利用について</h3>
     <p>ブラウザで開くWebアプリです。インストールは不要ですが、インターネット接続が必要です（通信料はご利用者負担）。圏外や機内モードでは使えません。地図・公式サイト・出典ページなど外部リンクを開く場合も通信が発生します。</p>
-  </section>
-
-  <footer>
     <p>公的機関・各店舗とは関係のない非公式ページです。掲載情報の正確性・網羅性を保証しません。営業時間・定休日・料金・予約条件は変わることがあります。来店前に各店舗の公式情報や電話でご確認ください。</p>
-  </footer>
+    </div>
+  </details>
 </main>
 </div>
 
@@ -331,6 +330,15 @@ function phoneDisplay(phone){
   if(/^011\d{7}$/.test(n)) return `${n.slice(0,3)}-${n.slice(3,6)}-${n.slice(6)}`;
   if(/^(050|0570)\d{7}$/.test(n)) return n.startsWith("0570")?`${n.slice(0,4)}-${n.slice(4,7)}-${n.slice(7)}`:`${n.slice(0,3)}-${n.slice(3,7)}-${n.slice(7)}`;
   return n;
+}
+function phoneHref(phone){
+  if(!phone) return "";
+  let n=String(phone).normalize("NFKC").trim(), ext="";
+  const m=n.match(/(?:\u5185\u7dda|ext\.?|x)\s*([0-9]+)\s*$/i);
+  if(m){ext=m[1];n=n.slice(0,m.index);}
+  n=n.replace(/[^\d+#]/g,"");
+  if(n.startsWith("+81")) n="0"+n.slice(3); else n=n.replace(/\+/g,"");
+  return "tel:"+n.replace(/#/g,"%23")+(ext?";ext="+ext:"");
 }
 function linkKind(r){
   if(!r.website) return null;
@@ -436,7 +444,7 @@ function cardHtml(e){
     </div>
     ${badges.length?`<div class="badges">${badges.map(b=>`<span class="badge">${esc(b)}（確認済み）</span>`).join("")}</div>`:""}
     <div class="links">
-      ${r.phone?`<a class="primary" href="tel:${esc(r.phone)}">電話する</a>`:""}
+      ${r.phone?`<a class="primary" href="${esc(phoneHref(r.phone))}" target="_blank" rel="noopener">電話する</a>`:""}
       <a href="${esc(mapUrl(r))}" target="_blank" rel="noreferrer">地図</a>
       ${r.website?`<a href="${esc(r.website)}" target="_blank" rel="noreferrer">${esc(linkKind(r))}</a>`:""}
       <button type="button" data-detail="${r.id}">詳細</button>
@@ -487,11 +495,11 @@ function openDetail(id){
       ${r.sceneNote?`<p>設備・シーン：${esc(r.sceneNote)}</p>`:""}
       ${badges.length?`<p>確認済みシーン：${badges.map(esc).join("、")}</p>`:""}
       ${r.lunchPriceYen!=null?`<p>ランチ価格：${r.lunchPriceYen.toLocaleString()}円（確認済み。条件は店舗でご確認ください）</p>`:""}
-      ${r.phone?`<p>電話：${esc(phoneDisplay(r.phone))}</p>`:'<p class="dim">電話番号は、店舗が公式に公開しているか確認できないため表示していません。</p>'}
+      ${r.phone?`<p>電話：<a class="phone-link" href="${esc(phoneHref(r.phone))}" target="_blank" rel="noopener" aria-label="${esc(r.name)}に電話する ${esc(phoneDisplay(r.phone))}">${esc(phoneDisplay(r.phone))}</a></p>`:'<p class="dim">電話番号は、店舗が公式に公開しているか確認できないため表示していません。</p>'}
       <p class="dim">掲載されていない項目は、店舗が公表していないか未確認です。営業時間・価格は変わることがあるため、来店前に公式情報や電話でご確認ください。</p>
     </div>
     <div class="links">
-      ${r.phone?`<a class="primary" href="tel:${esc(r.phone)}">電話する ${esc(phoneDisplay(r.phone))}</a>`:""}
+      ${r.phone?`<a class="primary" href="${esc(phoneHref(r.phone))}" target="_blank" rel="noopener">電話する ${esc(phoneDisplay(r.phone))}</a>`:""}
       <a href="${esc(mapUrl(r))}" target="_blank" rel="noreferrer">地図で開く</a>
       ${r.website?`<a href="${esc(r.website)}" target="_blank" rel="noreferrer">${esc(linkKind(r))}</a>`:""}
       <button type="button" data-fav="${r.id}" aria-pressed="${fav}">${fav?"♥ 行きたい店から外す":"♡ 行きたい店に追加"}</button>
@@ -603,8 +611,9 @@ function renderWidget(){
   const open=rows.filter(e=>e.open===true);
   const picks=(open.length?open:rows).slice(0,limit);
   document.getElementById("widgetTag").textContent=open.length?`${open.length}店営業中`:"おすすめ";
-  const maxName=size==="large"?18:size==="medium"?16:10;
-  document.getElementById("widgetList").innerHTML=picks.map(e=>`<li><div class="widget-name">${esc(e.r.name.length>maxName?e.r.name.slice(0,maxName-1)+"…":e.r.name)}</div><div class="widget-detail">${esc(e.r.category)}${e.score!=null?" 総合"+e.score.toFixed(2):""}</div></li>`).join("");
+  const maxName=size==="large"?18:size==="medium"?16:8;
+  const compact=size!=="large"&&size!=="medium";
+  document.getElementById("widgetList").innerHTML=picks.map(e=>`<li><div class="widget-name">${esc(e.r.name.length>maxName?e.r.name.slice(0,maxName-1)+"…":e.r.name)}</div><div class="widget-detail">${compact?(e.score!=null?"総合"+e.score.toFixed(2):esc(e.r.category)):esc(e.r.category)+(e.score!=null?" 総合"+e.score.toFixed(2):"")}</div></li>`).join("");
   document.getElementById("widgetFoot").textContent=size==="large"?`市内${RESTAURANTS.length}店 ・ 12/12 23:41時点`:"";
 }
 init();

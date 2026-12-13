@@ -88,43 +88,42 @@ html[data-hatch-size="watch"] .w-head,html[data-hatch-size="watch_round"] .w-hea
 html[data-hatch-size="watch"] .w-when,html[data-hatch-size="watch_round"] .w-when{color:#5eead4}
 
 /* ---------- app ---------- */
-.hero{position:relative;margin:0 -16px;border-radius:0 0 26px 26px;overflow:hidden;min-height:min(46vw,380px);background:linear-gradient(155deg,#14b8a6 0%,#0d9488 34%,#0f766e 62%,#083f3a 100%);display:flex;align-items:flex-end}
+.hero{position:relative;margin:0 -16px;border-radius:0 0 22px 22px;overflow:hidden;background:linear-gradient(155deg,#14b8a6 0%,#0d9488 34%,#0f766e 62%,#083f3a 100%);display:flex;align-items:flex-end}
 .hero svg.art{position:absolute;inset:auto 0 0;width:100%;height:72%;display:block}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(3 42 38/.78) 0%,rgb(13 148 136/.18) 58%,transparent)}
-.hero .updated{margin:12px 0 0;display:inline-block;background:rgb(3 42 38/.62);border:1px solid rgb(94 234 212/.5);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700;color:#f0fdfa}
-.hero .photo-note{margin:12px 0 0;font-size:12.5px;color:#ccfbf1}
-.hero .photo-note a{color:#fff;font-weight:700}
-.hero .kicker{color:#99f6e4;display:inline-block;background:rgb(3 42 38/.62);border:1px solid rgb(94 234 212/.5);border-radius:999px;padding:2px 12px}
-.hero-text{position:relative;left:0;right:0;padding:64px 20px 22px;color:#fff;z-index:1;max-width:780px}
-.hero .kicker{margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.16em}
-.hero h1{margin:0;font-size:clamp(28px,6vw,44px);line-height:1.25;font-weight:700}
-.hero p.lead{margin:8px 0 0;font-size:15px;line-height:1.7}
-.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.stats span{background:rgb(13 148 136/.35);border:1px solid rgb(94 234 212/.55);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;backdrop-filter:blur(4px)}
+.hero .updated{margin:2px 0 0;font-size:12.5px;font-weight:600;color:#ccfbf1;line-height:1.55}
+.hero .updated span{white-space:nowrap}
+.hero-text{position:relative;left:0;right:0;padding:18px 20px 15px;color:#fff;z-index:1;max-width:780px}
+.hero h1{margin:0;font-size:clamp(24px,5vw,32px);line-height:1.3;font-weight:700}
+.stats{display:flex;flex-wrap:wrap;gap:2px 0;margin-top:4px;font-size:13px;font-weight:700;color:#f0fdfa;line-height:1.55}
+.stats span:not(:last-child)::after{content:"・";opacity:.75}
+.notice-bar{margin:10px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:12px;line-height:1.55;color:var(--sub);text-align:center}
+.notice-bar strong{color:var(--ink)}
+.notice-bar a{color:var(--accent-deep);font-weight:700;white-space:nowrap}
 
-.basis{margin-top:20px;background:var(--surface);border:1.5px dashed var(--accent);border-radius:16px;padding:14px 18px}
-.basis h2{margin:0 0 4px;font-size:15px}
+.basis h3{margin:0 0 4px;font-size:15px;color:var(--ink)}
 .basis p{margin:0;font-size:13.5px;color:var(--sub);line-height:1.75}
 .basis strong{color:var(--ink)}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:18px;margin-top:20px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:16px 18px;margin-top:20px}
+.filter-panel{margin-top:10px;padding:12px 14px 14px}
 .panel h2{margin:0 0 6px;font-size:20px;line-height:1.4}
 .panel .intro{margin:0 0 14px;color:var(--sub);font-size:14px}
-.group-label{margin:16px 0 8px;font-size:13px;font-weight:700;color:var(--sub);letter-spacing:.06em}
+.group-label{margin:10px 0 5px;font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.06em}
 .group-label:first-of-type{margin-top:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1.5px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:7px 16px;font-size:14px;font-weight:600}
-.chip .cnt{color:var(--sub);font-size:12px;margin-left:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:600;min-height:34px}
+.chip .cnt{color:var(--sub);font-size:11.5px;margin-left:4px}
 .chip[aria-pressed="true"]{background:var(--accent-deep);border-color:var(--accent-deep);color:var(--accent-ink)}
 .chip[aria-pressed="true"] .cnt{color:inherit;opacity:.8}
 .chip.season-spring[aria-pressed="true"]{background:var(--spring);border-color:var(--spring);color:#fff}
 .chip.season-summer[aria-pressed="true"]{background:var(--summer);border-color:var(--summer);color:#fff}
 .chip.season-autumn[aria-pressed="true"]{background:var(--autumn);border-color:var(--autumn);color:#fff}
 .chip.season-winter[aria-pressed="true"]{background:var(--winter);border-color:var(--winter);color:#fff}
-.searchrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.searchbox{flex:1 1 220px;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:0 16px;background:var(--chip);min-height:44px}
+.searchrow{display:flex;gap:8px;flex-wrap:wrap}
+.searchbox{flex:1 1 150px;min-width:0;display:flex;align-items:center;gap:7px;border:1.5px solid var(--line);border-radius:999px;padding:0 12px;background:var(--chip);min-height:44px}
 .searchbox svg{flex:none;width:18px;height:18px;color:var(--sub)}
 .searchbox input{flex:1;border:0;background:transparent;color:var(--ink);outline:none;min-height:42px;font-size:15px;min-width:0}
-.rain-btn{border:1.5px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:7px 16px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:7px;min-height:44px}
+.rain-btn{border:1.5px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:7px;min-height:44px}
 .rain-btn svg{width:18px;height:18px}
 .rain-btn[aria-pressed="true"]{background:var(--winter);border-color:var(--winter);color:#fff}
 
@@ -152,8 +151,8 @@ html[data-hatch-size="watch"] .w-when,html[data-hatch-size="watch_round"] .w-whe
 .course .cmuni{display:block;font-size:12px;color:var(--sub)}
 .course .cnote{display:block;font-size:13px;color:var(--sub);margin-top:6px;line-height:1.55}
 
-.resultbar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:28px 2px 14px;flex-wrap:wrap}
-.resultbar h2{margin:0;font-size:22px}
+.resultbar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:16px 2px 10px;flex-wrap:wrap}
+.resultbar h2{margin:0;font-size:20px}
 .resultbar p{margin:0;color:var(--sub);font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
@@ -190,16 +189,24 @@ html[data-hatch-size="watch"] .w-when,html[data-hatch-size="watch_round"] .w-whe
 .empty{display:none;text-align:center;padding:48px 16px;background:var(--surface);border:1px dashed var(--line);border-radius:18px}
 .empty p{margin:0 0 14px;color:var(--sub)}
 .empty button{border:0;background:var(--accent-deep);color:var(--accent-ink);border-radius:999px;padding:9px 22px;font-weight:700}
-footer{margin-top:36px;color:var(--sub);font-size:13px;line-height:1.8}
+.about{margin-top:32px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.about summary{cursor:pointer;padding:16px 18px;font-size:16px;font-weight:700;list-style-position:outside}
+.about summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:18px}
+.about-body{padding:2px 18px 18px;color:var(--sub);font-size:13.5px;line-height:1.8}
+.about-body p{margin:0 0 12px}
+.about-body h3{margin:16px 0 4px;font-size:15px;color:var(--ink)}
+.about-body a{color:var(--accent-deep)}
+footer{margin-top:24px;color:var(--sub);font-size:13px;line-height:1.8}
 footer a{color:var(--accent-deep)}
 @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.cal-grid{grid-template-columns:repeat(2,1fr)}.course ol{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){
   .grid{grid-template-columns:1fr}
   .cal-grid{grid-template-columns:1fr}
   .course ol{grid-template-columns:1fr}
-  .hero{margin:0 -16px;min-height:0}
-  .hero-text{padding:52px 18px 20px}
-  .hero h1{font-size:30px}
+  .hero{margin:0 -16px}
+  .hero-text{padding:16px 18px 13px}
+  .hero h1{font-size:25px}
+  .notice-bar{border-radius:14px;text-align:left}
   .panel,.course{padding:16px 14px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -234,41 +241,43 @@ footer a{color:var(--accent-deep)}
   <header class="hero">
     <svg class="art" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="920" cy="88" r="54" fill="#fdba74" opacity=".92"/><path d="M0 420 L300 150 L470 300 L640 118 L880 330 L1020 210 L1200 420 Z" fill="rgb(4 47 43/.42)"/><path d="M0 420 L180 268 L380 420 Z M760 420 L960 252 L1200 420 Z" fill="rgb(3 42 38/.55)"/><path d="M0 392 Q150 372 300 392 T600 392 T900 392 T1200 392" fill="none" stroke="rgb(153 246 228/.65)" stroke-width="5"/></svg>
     <div class="hero-text">
-      <p class="kicker">TOMAKOMAI &amp; NEIGHBORS</p>
       <h1>苫小牧と近隣の人気スポット</h1>
-      <p class="lead">港と樽前山のまち苫小牧から、白老・安平・厚真・むかわ・千歳・恵庭・登別まで。日帰りで回れる定番スポットと、花火・イルミネーションなどの季節限定イベントをまとめました。</p>
       <div class="stats" id="stats"></div>
       
-      <p class="updated">最終更新（ページ）：2026年12月12日 20:43　／　掲載データ時点：2026年12月12日</p>
-      <p class="photo-note">このページに写真は掲載していません。写真は公式サイトでご確認ください（<a href="#references">公式・参考リンク</a>）。</p>
+      <p class="updated"><span>最終更新（ページ）：2026年12月13日 15:26</span> <span>／掲載データ時点：2026年12月12日</span></p>
     </div>
   </header>
 
-  <section class="basis" aria-label="「人気」の選定根拠">
-    <h2>「人気」の選定根拠について</h2>
-    <p>この一覧は、観光案内で紹介される定番スポットと季節イベントを、<strong>苫小牧生活ナビが編集選定</strong>したものです。<strong>来場者数・口コミのランキングではありません。</strong>掲載順や表示順は人気順を表すものではなく、カテゴリー・市町村・季節などの絞り込み条件によって変わります。</p>
-  </section>
+  <p class="notice-bar"><strong>営業時間・料金・開催可否は各施設・主催者の公式情報でご確認ください。</strong> <a href="#about" data-open-about>このアプリについて・更新と出典 ›</a></p>
 
-  <section class="panel" aria-label="絞り込み">
-    <h2>だれと、どこへ行く？</h2>
-    <p class="intro">カテゴリー・市町村・季節を組み合わせて絞り込めます。季節を選ぶと、その季節限定に加えて通年楽しめるスポットも表示します。</p>
-    <p class="group-label">カテゴリー</p>
-    <div class="chips" id="catChips"></div>
-    <p class="group-label">市町村</p>
-    <div class="chips" id="muniChips"></div>
-    <p class="group-label">季節（限定＋通年）</p>
-    <div class="chips" id="seasonChips"></div>
+  <section class="panel filter-panel" aria-label="検索・絞り込み">
     <div class="searchrow">
       <label class="searchbox">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search" type="search" placeholder="キーワード検索（例：温泉、花火、恐竜）" aria-label="キーワード検索">
+        <input id="search" type="search" placeholder="キーワード検索（例：温泉、花火）" aria-label="キーワード検索">
       </label>
       <button type="button" class="rain-btn" id="rainBtn" aria-pressed="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 15a5 5 0 1 1 .9-9.9A6 6 0 0 1 19.5 7 4.5 4.5 0 0 1 18 15.8"/><path d="M8 18.5v2M12.5 18.5v2M17 18.5v2"/></svg>
         雨の日でもOK
       </button>
     </div>
+    <p class="group-label">カテゴリー</p>
+    <div class="chips" id="catChips"></div>
+    <p class="group-label">市町村</p>
+    <div class="chips" id="muniChips"></div>
+    <p class="group-label">季節（限定＋通年）</p>
+    <div class="chips" id="seasonChips"></div>
   </section>
+
+  <div class="resultbar" id="results">
+    <h2 id="resultTitle">スポット一覧</h2>
+    <p id="resultCount"></p>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">
+    <p>条件に合うスポットがありませんでした。</p>
+    <button type="button" id="resetBtn">絞り込みをリセット</button>
+  </div>
 
   <section class="panel" aria-label="季節限定カレンダー">
     <h2>季節限定カレンダー</h2>
@@ -303,23 +312,28 @@ footer a{color:var(--accent-deep)}
     <ol id="courseList"></ol>
   </section>
 
-  <div class="resultbar" id="results">
-    <h2 id="resultTitle">スポット一覧</h2>
-    <p id="resultCount"></p>
-  </div>
-  <div class="grid" id="grid"></div>
-  <div class="empty" id="empty">
-    <p>条件に合うスポットがありませんでした。</p>
-    <button type="button" id="resetBtn">絞り込みをリセット</button>
-  </div>
+
+  <details class="about" id="about">
+    <summary>このアプリについて・更新と出典</summary>
+    <div class="about-body">
+      <p>港と樽前山のまち苫小牧から、白老・安平・厚真・むかわ・千歳・恵庭・登別まで。日帰りで回れる定番スポットと、花火・イルミネーションなどの季節限定イベントをまとめました。</p>
+      <p>カテゴリー・市町村・季節を組み合わせて絞り込めます。季節を選ぶと、その季節限定に加えて通年楽しめるスポットも表示します。</p>
+      <section class="basis" aria-label="「人気」の選定根拠">
+        <h3>「人気」の選定根拠について</h3>
+        <p>この一覧は、観光案内で紹介される定番スポットと季節イベントを、<strong>苫小牧生活ナビが編集選定</strong>したものです。<strong>来場者数・口コミのランキングではありません。</strong>掲載順や表示順は人気順を表すものではなく、カテゴリー・市町村・季節などの絞り込み条件によって変わります。</p>
+      </section>
+      <h3>更新と出典</h3>
+      <p>最終更新（ページ）：2026年12月13日 15:26／掲載データ時点：2026年12月12日。このページの掲載内容は自動では更新されません。上記の時点以降に変更された営業時間・料金・開催可否などは反映されていない場合があります。</p>
+      <p>このページに写真は掲載していません。写真は公式サイトでご確認ください（<a href="#references">公式・参考リンク</a>）。</p>
+      <p>写真は公式サイトでご確認ください。開催日程は2026年12月時点の公表情報と例年の時期をもとにしています。イベントは天候などで変更・中止になる場合があるため、お出かけ前に公式情報をご確認ください。アクセスの所要時間は苫小牧駅・市中心部からの目安です。</p>
+      <p>近隣市町村（白老町・安平町・厚真町・むかわ町・千歳市・恵庭市・登別市）のスポットや、各施設・イベントの写真・最新情報は、各市町村・施設・主催者の公式サイトでご確認ください。下記は苫小牧市内向けの公式・参考リンクです。</p>
+      <p>検索キーワードや絞り込みの条件は、この端末の画面上でのみ使われ、保存されたり外部に送信されたりすることはありません。</p>
+    </div>
+  </details>
 
   <footer id="references">
-    <p>最終更新（ページ）：2026年12月12日 20:43／掲載データ時点：2026年12月12日。このページの掲載内容は自動では更新されません。上記の時点以降に変更された営業時間・料金・開催可否などは反映されていない場合があります。</p>
     <p>運営：苫小牧生活ナビ（公的機関とは関係のない非公式ページです）。掲載情報は2026年12月12日時点のもので正確性・網羅性を保証しません。営業時間・料金・開催可否は各施設・主催者の公式情報でご確認ください。訂正・削除、権利に関するご連絡は苫小牧生活ナビのSNSアカウントのDMへお願いします。</p>
-    <p>検索キーワードや絞り込みの条件は、この端末の画面上でのみ使われ、保存されたり外部に送信されたりすることはありません。</p>
     <p>※このページはブラウザで開くWebアプリです。インストールは不要ですが、利用にはインターネット接続が必要です（通信料はご利用者様のご負担となります）。圏外・機内モードでは使えません。</p>
-    <p>写真は公式サイトでご確認ください。開催日程は2026年12月時点の公表情報と例年の時期をもとにしています。イベントは天候などで変更・中止になる場合があるため、お出かけ前に公式情報をご確認ください。アクセスの所要時間は苫小牧駅・市中心部からの目安です。</p>
-    <p>近隣市町村（白老町・安平町・厚真町・むかわ町・千歳市・恵庭市・登別市）のスポットや、各施設・イベントの写真・最新情報は、各市町村・施設・主催者の公式サイトでご確認ください。下記は苫小牧市内向けの公式・参考リンクです。</p>
     <p>公式・参考リンク（苫小牧市内）：<a href="https://www.city.tomakomai.hokkaido.jp/kankojoho/kankoannai/" target="_blank" rel="noopener">苫小牧市観光情報</a>／<a href="https://tomakomai-kanko.jp/" target="_blank" rel="noopener">苫小牧観光協会</a>／<a href="https://tomakomai-symbol-street.jp/" target="_blank" rel="noopener">とまこまいシンボルストリートテラス公式</a></p>
   </footer>
 </div>
@@ -575,6 +589,15 @@ footer a{color:var(--accent-deep)}
     if(b.dataset.seasonJump===nowSeason)b.classList.add("is-now");
   });
   apply();
+  var about=document.getElementById("about");
+  document.querySelectorAll("[data-open-about]").forEach(function(a){
+    a.addEventListener("click",function(e){
+      if(!about)return;
+      e.preventDefault();about.open=true;
+      about.scrollIntoView({behavior:"instant",block:"start"});
+    });
+  });
+  if(location.hash==="#about"&&about)about.open=true;
 })();
 </script>
 <script>

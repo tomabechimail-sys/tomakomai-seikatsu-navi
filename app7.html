@@ -11,15 +11,31 @@
 @media (prefers-color-scheme:dark){:root{--bg:#1c130d;--surface:#2a1d14;--text:#f7ead9;--dim:#d3bda3;--border:#4a3423;--accent:#f59e0b;--on-accent:#2a1503;--accent-bg:#431407;--accent-text:#fdba74;--sky:#fdba74;--red:#f87171;--amber-bg:#451a03;--amber-text:#fcd34d;--sky-bg:#431407;--sky-text:#fdba74;--red-bg:#2a0f0f}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-main{max-width:760px;margin:0 auto;padding:20px 16px 64px}
+main{max-width:760px;margin:0 auto;padding:16px 16px 64px}
+.app-head h1{font-size:18px;line-height:1.35;margin:0}
+.app-head p{margin:2px 0 0;font-size:12px;line-height:1.5;color:var(--dim)}
+.safety-bar{display:flex;align-items:center;gap:8px;margin-top:12px;background:var(--surface);border:1px solid var(--red);border-radius:12px;padding:8px 10px}
+.safety-bar p{flex:1;min-width:0;margin:0;font-size:12px;line-height:1.55}
+.safety-bar .btn-emergency{flex-shrink:0;min-height:40px;border-radius:999px;padding:0 10px;font-weight:700;font-size:13px}
+.keyword-input{width:100%;min-height:44px;border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:10px 12px;font:inherit;color:inherit}
+.base-row{display:flex;gap:8px;margin-top:8px}
+.base-row select{flex:1;min-width:0;min-height:44px;border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:10px 8px;font:inherit;font-size:14px;color:inherit}
+.base-row button{flex-shrink:0;min-height:44px;border-radius:999px;padding:0 12px;background:var(--surface);border:1px solid var(--border);font-size:14px}
+details.town-details{margin-top:8px}
+details.town-details>summary{min-height:40px;border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:0 12px;font-size:14px}
+details.about{margin-top:32px}
+details.about>summary{min-height:48px;background:var(--surface);border-radius:16px;padding:0 16px;font-size:16px}
+details.about section.panel{margin-top:12px}
 button,select,input,summary{min-height:40px;font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:var(--accent)}
+a.tel-inline{font-weight:700;text-decoration:underline;text-underline-offset:2px;padding:2px 1px;white-space:nowrap}
+a[href^="tel:"]{touch-action:manipulation}
 .city-badge{display:inline-flex;align-items:center;min-height:32px;border-radius:999px;padding:4px 14px;background:var(--accent);color:var(--on-accent);font-size:14px;font-weight:700;letter-spacing:.08em;margin-bottom:12px}
 .lead{font-size:15px;line-height:1.7;color:var(--dim);margin:0}
 .snapshot{margin-top:12px;background:var(--amber-bg);color:var(--amber-text);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.65}
-nav.main{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-nav.main button,nav.main a{min-height:44px;display:inline-flex;align-items:center;border-radius:999px;padding:0 16px;font-weight:700;text-decoration:none;font-size:15px}
+nav.main{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:14px}
+nav.main button,nav.main a{min-height:40px;display:inline-flex;align-items:center;border-radius:999px;padding:0 12px;font-weight:700;text-decoration:none;font-size:14px}
 .btn-emergency{border:2px solid var(--red);background:var(--surface);color:var(--red)}
 .btn-accent{background:var(--accent);color:var(--on-accent);border:none}
 .btn-plain{background:var(--surface);color:var(--text);border:1px solid var(--border)}
@@ -29,24 +45,23 @@ section.panel h3{margin:18px 0 4px;font-size:15px}
 section.panel ul,section.panel ol{margin:6px 0;padding-left:22px}
 section.panel li{margin:4px 0}
 .dim{color:var(--dim)} .small{font-size:12px;line-height:1.65}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chip{min-height:40px;border-radius:999px;padding:6px 12px;font-size:14px;background:var(--surface);border:1px solid var(--border)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{min-height:40px;border-radius:999px;padding:6px 10px;font-size:13px;background:var(--surface);border:1px solid var(--border)}
 .chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
 .chip.sky[aria-pressed="true"]{background:var(--sky);color:var(--on-accent);border-color:var(--sky)}
 .chip .n{opacity:.8;font-size:12px;margin-left:4px}
-.controls{display:grid;gap:8px;margin-top:12px}
-@media(min-width:640px){.controls{grid-template-columns:1fr 1fr}}
-.controls input,.controls select,.form input,.form select,.form textarea{width:100%;border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:10px 12px;font:inherit;color:inherit}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.controls input,.controls select,.form input,.form select,.form textarea{width:100%;min-width:0;min-height:44px;border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:10px 8px;font:inherit;font-size:14px;color:inherit}
 .form{display:grid;gap:10px;margin-top:12px}
 .form label{display:grid;gap:4px;font-weight:600}
-.townbox{margin-top:12px;background:var(--surface);border-radius:16px;padding:14px}
+.townbox{margin-top:8px;background:var(--surface);border-radius:16px;padding:12px}
 .townbox .chips{margin-top:8px}
 .chip.town{background:var(--bg)}
 .chip.town[aria-pressed="true"]{background:var(--sky);color:var(--on-accent);border-color:var(--sky)}
 details{margin-top:10px}
 summary{cursor:pointer;font-weight:700;display:flex;align-items:center}
-#resultCount{margin:20px 0 0;font-weight:700;font-size:15px}
-#list{display:grid;gap:12px;margin-top:12px}
+#resultCount{margin:12px 0 0;font-weight:700;font-size:14px}
+#list{display:grid;gap:12px;margin-top:10px}
 .grouphead{margin:14px 0 0;font-size:14px;color:var(--dim)}
 article.card{background:var(--surface);border-radius:16px;padding:16px}
 .card-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
@@ -100,13 +115,16 @@ footer{margin-top:32px;font-size:12px;color:var(--dim);line-height:1.7}
 </head>
 <body><div id="seikatsu-navi-back" style="position:fixed;top:0;left:0;right:0;height:44px;background:#0e7c86;color:#fff;z-index:99999;display:flex;align-items:center;padding:0 14px;font-family:sans-serif"><a href="./" style="color:#fff;text-decoration:none;font-weight:bold;font-size:15px">← 一覧に戻る</a></div><style>body{padding-top:44px !important}</style>
 <main>
-<span class="city-badge">苫小牧</span>
-<p class="lead">苫小牧市内の動物病院・トリミング・ペットホテル・しつけ教室・ドッグランなどを、距離・営業時間・料金で比べられます。カードには公式情報・掲載情報で確認できた項目だけを表示し、確認できていない項目は推測で埋めません。</p>
+<header class="app-head">
+<h1>苫小牧市 ペット生活ナビ（共有用）</h1>
+<p>全<span id="snapCount">94</span>施設・最終更新 2026年12月13日 18:51（ページ更新）／データ時点：2026年12月12日 08:11（固定データ・自動更新なし）・2026/12/13 電話リンク修正版</p>
+</header>
 
-<div class="snapshot"><strong>共有用ページ</strong>：掲載<span id="snapCount">94</span>施設は、元アプリ「苫小牧市 ペット生活ナビ」の2026年12月12日確認時点の内容を固定表示しています。<strong>このページは自動更新されません</strong>（元アプリが更新されても、再共有されるまで内容は変わりません）。営業時間・料金・休診などは変わっている場合があるため、利用前に各施設へご確認ください。ホーム画面ウィジェットには対応していません。<br><strong>最終更新：2026年12月12日 20:17</strong>（ページ更新）／データ時点：2026年12月12日 08:11<br><span id="storageNotice">お気に入り・ペット手帳・チェックリスト・絞り込み条件・迷子メモの入力はこの端末内に保存されます。外部には送信されません。再読込後も残ります。</span>現在地は距離計算のためこの端末内でのみ使います（外部には送信されず、保存もされません）。<br><button type="button" class="clear-btn" id="clearSavedBtn">この端末に保存したデータを消去</button> <span id="clearStatus" role="status"></span></div>
-
-<nav class="main" aria-label="主な機能">
+<div class="safety-bar">
+<p><strong>ペットの急病はまず動物病院へ電話を。</strong>市内の深夜救急は確認できていないため、札幌の夜間救急へ電話で確認してから向かってください。人の救急は<a class="tel-inline" href="tel:119" target="_blank" rel="noopener" aria-label="119に電話する">119</a>へ。</p>
 <button type="button" id="emergencyBtn" class="btn-emergency" aria-expanded="false">緊急・夜間救急はこちら</button>
+</div>
+<nav class="main" aria-label="主な機能">
 <a href="#pet-notebook" class="btn-accent">ペット手帳</a>
 <a href="#price-compare" class="btn-plain">料金比較</a>
 <a href="#lost" class="btn-plain">迷子・保護・譲渡</a>
@@ -114,15 +132,12 @@ footer{margin-top:32px;font-size:12px;color:var(--dim);line-height:1.7}
 <div id="dueBanner"></div>
 <div id="emergencyPanel"></div>
 
-<section aria-label="絞り込み">
-<div class="chips" id="catChips"></div>
-<p class="small dim">「トリミング」「ペットホテル・預かり」は、公式サイト・店舗情報などで提供が確認できた施設だけを数えています。第一種動物取扱業（保管）登録のみで提供内容が確認できない施設は「ペットサロン・預かり（要確認）」に分けています。</p>
-<div class="chips" id="petChips"></div>
-<div id="unknownPetsRow"></div>
+<section aria-label="絞り込み" style="margin-top:12px">
+<input id="keyword" class="keyword-input" type="search" aria-label="キーワード検索" placeholder="キーワード（施設名・町名・トリミング・うさぎ等）" />
 <div class="controls">
-<input id="keyword" type="search" aria-label="キーワード検索" placeholder="キーワード（施設名・町名・トリミング・うさぎ等）" />
+<select id="catSel" aria-label="カテゴリ"></select>
+<select id="petSel" aria-label="動物種別"></select>
 <select id="areaSel" aria-label="エリア"></select>
-<select id="baseSel" aria-label="距離の基準"></select>
 <select id="sortSel" aria-label="並び順">
 <option value="recommended">並び順: おすすめ</option>
 <option value="distance">並び順: 距離が近い順</option>
@@ -130,15 +145,18 @@ footer{margin-top:32px;font-size:12px;color:var(--dim);line-height:1.7}
 <option value="rating">並び順: 評価順（出典ごとにまとめて表示）</option>
 </select>
 </div>
-<details class="small dim"><summary>エリアの定義</summary>
-<p>町名の代表地点（国土地理院の座標）で一貫して分けています。同じ町名が複数のエリアに割れることはありません。西部は経度141.55未満の町名（錦岡・糸井・明徳町・美原町・日新町・しらかば町など）、中部は141.55以上141.635未満（苫小牧駅周辺〜入船町など）、東部は141.635以上（明野新町・柳町・拓勇東町・拓勇西町・ウトナイ・沼ノ端・北栄町など）、北部は緯度42.70以上の内陸部（植苗・美沢）、市外・近隣は苫小牧市外の施設です。</p>
-</details>
-<p class="small dim" id="baseStatus" role="status"></p>
-<div class="townbox" id="townBox"></div>
+<div id="unknownPetsRow"></div>
+<div class="base-row">
+<select id="baseSel" aria-label="距離の基準"></select>
+<button type="button" id="locBtn">現在地から測る</button>
+</div>
+<p class="small err" id="locError" role="alert" style="margin:0"></p>
+<p class="small dim" id="baseStatus" role="status" style="margin:0"></p>
 <div class="chips" id="toggleChips"></div>
-<p class="small dim">現在地は距離計算のためこの端末内でのみ使います。外部には送信されず、保存もされません（再読込すると元の距離の基準に戻ります）。</p>
-<p class="small err" id="locError" role="alert"></p>
-<div id="filterNotes"></div>
+<details class="town-details">
+<summary>町名から選ぶ（自宅の町名から近い順）<span id="townSelLabel"></span></summary>
+<div class="townbox" id="townBox"></div>
+</details>
 </section>
 
 <p id="resultCount" role="status"></p>
@@ -157,14 +175,14 @@ footer{margin-top:32px;font-size:12px;color:var(--dim);line-height:1.7}
 <li>狂犬病予防注射は生後91日以上（室内犬含む）年1回。市内病院では注射＋注射済票で3,240円です。</li>
 <li>海動物病院（Coo&amp;RIKU内）や市外で注射を受けた場合は、市役所で注射済票の手続き（550円）が必要です。</li>
 <li>鑑札再交付1,600円、注射済票再交付340円。転入・転出は登録料なし。死亡時は死亡届が必要です。</li>
-<li>担当: 環境生活課 衛生担当 <a href="tel:0144326333"><strong>0144-32-6333</strong></a></li>
+<li>担当: 環境生活課 衛生担当 <a href="tel:0144326333" target="_blank" rel="noopener"><strong>0144-32-6333</strong></a></li>
 </ul>
 <p><a href="https://www.city.tomakomai.hokkaido.jp/kurashi/sonota/pet/toroku_yobo.html" target="_blank" rel="noreferrer"><strong>市公式「犬の登録と狂犬病予防注射について」</strong></a></p>
 <h3>迷子になった・保護された場合</h3>
 <ul>
-<li>苫小牧保健所の犬・猫情報ページに迷子・保護情報が掲載されます。飼い主の方は至急 <a href="tel:0144779937"><strong>0144-77-9937</strong></a> へ連絡してください。掲載がなくても電話で確認できます。</li>
+<li>苫小牧保健所の犬・猫情報ページに迷子・保護情報が掲載されます。飼い主の方は至急 <a href="tel:0144779937" target="_blank" rel="noopener"><strong>0144-77-9937</strong></a> へ連絡してください。掲載がなくても電話で確認できます。</li>
 <li>返還手続きは平日8:45-17:30、返還手数料は収容日数に応じて発生します。</li>
-<li>保健所: 若草町2-2-21、代表 <a href="tel:0144344168"><strong>0144-34-4168</strong></a>。市のペット相談窓口は環境生活課（0144-32-6333）です。</li>
+<li>保健所: 若草町2-2-21、代表 <a href="tel:0144344168" target="_blank" rel="noopener"><strong>0144-34-4168</strong></a>。市のペット相談窓口は環境生活課（<a class="tel-inline" href="tel:0144326333" target="_blank" rel="noopener" aria-label="環境生活課に電話する 0144-32-6333">0144-32-6333</a>）です。</li>
 </ul>
 <p><a href="https://www.iburi.pref.hokkaido.lg.jp/hk/tth/inuneko.html" target="_blank" rel="noreferrer"><strong>苫小牧保健所「犬・猫情報」</strong></a></p>
 <h3>災害時のペット同行避難</h3>
@@ -172,7 +190,7 @@ footer{margin-top:32px;font-size:12px;color:var(--dim);line-height:1.7}
 <li>2025年4月1日に市が3つの協定を締結。苫小牧地域職業訓練センター（新開町4-6-12）が2次避難所となり、ペットは実習棟（夢創館）、飼い主は本館・技能研修棟の一部で過ごします（同じスペースでは過ごせません）。</li>
 <li>苫小牧獣医師会が避難所でペットの応急救護を行い、ライラのしっぽが同行避難所の運営に協力します。</li>
 <li>日頃からケージに慣らす、鑑札・迷子札・マイクロチップ、ペット用避難用品の備蓄が推奨されています。指定避難所ごとのペット受入可否は未確認のため、市公式でご確認ください。</li>
-<li>担当: 危機管理室 <a href="tel:0144326280"><strong>0144-32-6280</strong></a></li>
+<li>担当: 危機管理室 <a href="tel:0144326280" target="_blank" rel="noopener"><strong>0144-32-6280</strong></a></li>
 </ul>
 <p><a href="https://www.city.tomakomai.hokkaido.jp/kurashi/bosai/jishin/kyotei/pethinan.html" target="_blank" rel="noreferrer"><strong>市公式「災害時におけるペット同行避難に関する協定」</strong></a></p>
 <h3>公園での犬の散歩ルール（市公式）</h3>
@@ -183,6 +201,20 @@ footer{margin-top:32px;font-size:12px;color:var(--dim);line-height:1.7}
 <p><a href="https://www.city.tomakomai.hokkaido.jp/kurashi/sonota/pet/petitai.html" target="_blank" rel="noreferrer"><strong>市公式「ペットが死亡したとき」</strong></a></p>
 </section>
 
+<details class="about" id="aboutDetails">
+<summary>このアプリについて・更新と出典</summary>
+<section class="panel" aria-label="このアプリについて">
+<p class="lead">苫小牧市内の動物病院・トリミング・ペットホテル・しつけ教室・ドッグランなどを、距離・営業時間・料金で比べられます。カードには公式情報・掲載情報で確認できた項目だけを表示し、確認できていない項目は推測で埋めません。</p>
+<div class="snapshot"><strong>共有用ページ</strong>：掲載94施設は、元アプリ「苫小牧市 ペット生活ナビ」の2026年12月12日確認時点の内容を固定表示しています。<strong>このページは自動更新されません</strong>（元アプリが更新されても、再共有されるまで内容は変わりません）。営業時間・料金・休診などは変わっている場合があるため、利用前に各施設へご確認ください。ホーム画面ウィジェットには対応していません。<br><strong>最終更新：2026年12月13日 18:51</strong>（ページ更新）／データ時点：2026年12月12日 08:11<br><span id="storageNotice">お気に入り・ペット手帳・チェックリスト・絞り込み条件・迷子メモの入力はこの端末内に保存されます。外部には送信されません。再読込後も残ります。</span>現在地は距離計算のためこの端末内でのみ使います（外部には送信されず、保存もされません）。<br><button type="button" class="clear-btn" id="clearSavedBtn">この端末に保存したデータを消去</button> <span id="clearStatus" role="status"></span></div>
+<h3>カテゴリの数え方</h3>
+<p>「トリミング」「ペットホテル・預かり」は、公式サイト・店舗情報などで提供が確認できた施設だけを数えています。第一種動物取扱業（保管）登録のみで提供内容が確認できない施設は「ペットサロン・預かり（要確認）」に分けています。</p>
+<h3>エリアの定義</h3>
+<p>町名の代表地点（国土地理院の座標）で一貫して分けています。同じ町名が複数のエリアに割れることはありません。西部は経度141.55未満の町名（錦岡・糸井・明徳町・美原町・日新町・しらかば町など）、中部は141.55以上141.635未満（苫小牧駅周辺〜入船町など）、東部は141.635以上（明野新町・柳町・拓勇東町・拓勇西町・ウトナイ・沼ノ端・北栄町など）、北部は緯度42.70以上の内陸部（植苗・美沢）、市外・近隣は苫小牧市外の施設です。</p>
+<h3>現在地について</h3>
+<p>現在地は距離計算のためこの端末内でのみ使います。外部には送信されず、保存もされません（再読込すると元の距離の基準に戻ります）。</p>
+<div id="filterNotesAbout"></div>
+</section>
+
 <section class="panel" aria-label="使い方ガイド">
 <h2>はじめての方へ（使い方）</h2>
 <ol>
@@ -190,7 +222,7 @@ footer{margin-top:32px;font-size:12px;color:var(--dim);line-height:1.7}
 <li><strong>施設を探す</strong>ときは、カテゴリ（動物病院・トリミングなど）とペットの種類で絞り込みます。「トリミング」「ペットホテル・預かり」は提供が確認できた施設だけです。登録のみで提供内容が分からない施設は「ペットサロン・預かり（要確認）」に入っているので、電話で確認してください。「対応種別未確認」の施設は種別で絞ると表示されませんが、「対応種別未確認も末尾に表示」をオンにすると末尾で確認できます。キーワード検索は「トリミング」「動物病院」などのカテゴリ名や、「とりみんぐ」「どうぶつびょういん」などの読み仮名、町名の読みでも探せます。「うさぎ」「フェレット」「ハムスター」などの具体的な種類名は、対応ペットのメモ等に明記がある施設だけが表示されます（小動物対応全体を探すときは「小動物」と検索してください）。「小動物（うさぎ・ハムスターなど）」はモルモット・フェレット・チンチラなどの小さい哺乳類、「鳥・爬虫類など」は小鳥・爬虫類・両生類などを指します。動物病院によって診られる種類が違うので、行く前に電話で種類を伝えて確認してください。</li>
 <li><strong>距離</strong>は苫小牧駅・沼ノ端駅・錦岡駅・現在地・選んだ町名の代表地点から測れます。町名を選び直すと並び順と距離表示が新しい町名で再計算され、駅・現在地を選ぶとそちらが優先されます。住所の番地まで確認できた施設だけ距離を表示します。現在地は距離計算のためこの端末内でのみ使い、外部には送信されず、保存もされません。</li>
 <li><strong>料金</strong>は確認できた施設だけ表示します。「料金が安い順」はサービスごとに分けて並べ、別サービスの最安値（公園の無料、カフェの単品、爪切りなど）を同じ順位に混ぜません。過去・旧情報の料金や予算目安は参考料金として時点明記で下位に分け、順位には混ぜません。金額未公表・要問い合わせの施設も下位に表示します。</li>
-<li><strong>お気に入り</strong>（☆）はこの端末内に保存され、再読込後も残ります。外部には送信されません。「お気に入りのみ」で素早く表示できます。消去はページ上部またはペット手帳の消去ボタンからできます。</li>
+<li><strong>お気に入り</strong>（☆）はこの端末内に保存され、再読込後も残ります。外部には送信されません。「お気に入りのみ」で素早く表示できます。消去はページ末尾の「このアプリについて・更新と出典」内、またはペット手帳の消去ボタンからできます。</li>
 <li><strong>カードに項目が出ていない場合</strong>は、公式情報・掲載情報で確認できていない項目です。推測で埋めていないので、利用前に各施設へご確認ください。夜間・休日対応や料金比較、今営業中の判定は、確認できた施設だけを対象にしています。</li>
 <li><strong>ペット手帳</strong>の入力内容はこの端末内に保存され、再読込後も残ります。外部には送信されません。名前・種類・生年月日・体重・かかりつけ病院と、ワクチン・狂犬病予防注射・フィラリア・ノミダニ予防の次回期限を入れると、期限が30日以内・過ぎたものが目立って表示されます。入力途中の内容は保存されません（「保存する」を押した時点で保存されます）。</li>
 <li><strong>料金比較</strong>は、ホテル1泊（小型／中型／大型／猫）やトリミング（犬種区分）など、条件が同じ確認済み料金だけを安い順に比べます。条件が違う料金や未確認の店は混ぜません。</li>
@@ -205,7 +237,8 @@ footer{margin-top:32px;font-size:12px;color:var(--dim);line-height:1.7}
 </section>
 
 <section class="panel" aria-label="データについて" id="dataSection"></section>
-<footer>最終更新：2026年12月12日 20:17（ページ更新）／データ時点：2026年12月12日 08:11。この共有用ページは自動更新されません。<br>※このページはブラウザで開くWebアプリです。インストールは不要ですが、利用にはインターネット接続が必要です（通信料はご利用者様のご負担となります）。圏外・機内モードでは使えません。<br>運営：苫小牧生活ナビ（公的機関とは関係のない非公式ページです）。掲載情報は2026年12月12日時点のもので正確性・網羅性を保証しません。料金・対応可否は各施設へ直接ご確認ください。ペットの急病はまず動物病院へ電話し、人の救急は119へ。訂正・削除、権利に関するご連絡は苫小牧生活ナビのSNSアカウントのDMへお願いします。</footer>
+</details>
+<footer>最終更新：2026年12月13日 18:51（ページ更新）／データ時点：2026年12月12日 08:11。この共有用ページは自動更新されません（2026/12/13 電話リンク修正版）。<br>※このページはブラウザで開くWebアプリです。インストールは不要ですが、利用にはインターネット接続が必要です（通信料はご利用者様のご負担となります）。圏外・機内モードでは使えません。<br>運営：苫小牧生活ナビ（公的機関とは関係のない非公式ページです）。掲載情報は2026年12月12日時点のもので正確性・網羅性を保証しません。料金・対応可否は各施設へ直接ご確認ください。ペットの急病はまず動物病院へ電話し、人の救急は<a class="tel-inline" href="tel:119" target="_blank" rel="noopener" aria-label="119に電話する">119</a>へ。訂正・削除、権利に関するご連絡は苫小牧生活ナビのSNSアカウントのDMへお願いします。</footer>
 </main>
 <script>
 "use strict";
@@ -225,6 +258,7 @@ var TOWN_READING={"しらかば町":"しらかばちょう","ときわ町":"と�
 var KANA_ROWS=[["あ行","あいうえお"],["か行","かきくけこ"],["さ行","さしすせそ"],["た行","たちつてと"],["な行","なにぬねの"],["は行","はひふへほ"],["ま行","まみむめも"],["や行","やゆよ"],["ら行","らりるれろ"],["わ行","わをん"]];
 var TOWN_CENTERS={"しらかば町":[42.624153,141.547729],"ときわ町":[42.614948,141.518692],"ウトナイ北":[42.68676,141.69693],"ウトナイ南":[42.680984,141.705093],"三光町":[42.653809,141.62471],"住吉町":[42.654415,141.611191],"光洋町":[42.622738,141.564453],"入船町":[42.640614,141.632614],"北光町":[42.636658,141.581482],"北栄町":[42.675098,141.692093],"宮前町":[42.606693,141.496887],"山手町":[42.642216,141.57756],"川沿町":[42.619637,141.531906],"弥生町":[42.630005,141.584747],"拓勇東町":[42.670921,141.683319],"拓勇西町":[42.667252,141.673828],"新富町":[42.624897,141.576004],"新明町":[42.670296,141.643066],"新開町":[42.667618,141.658722],"日吉町":[42.621143,141.556854],"日新町":[42.630463,141.544891],"明徳町":[42.612411,141.49295],"明野新町":[42.657368,141.637177],"春日町":[42.64756,141.604935],"有珠の沢町":[42.641365,141.555252],"木場町":[42.641499,141.596558],"末広町":[42.631592,141.612335],"本町":[42.629517,141.594315],"東開町":[42.662514,141.701157],"柳町":[42.662174,141.658447],"桜木町":[42.629002,141.561035],"植苗":[42.71851,141.676559],"汐見町":[42.625549,141.615372],"沼ノ端中央":[42.674309,141.704941],"清水町":[42.65147,141.602631],"澄川町":[42.621593,141.518524],"白金町":[42.633614,141.583359],"矢代町":[42.626606,141.588577],"糸井":[42.667221,141.515152],"美原町":[42.610836,141.506927],"美園町":[42.661446,141.618378],"美沢":[42.758629,141.686295],"花園町":[42.633251,141.573563],"若草町":[42.639339,141.609619],"表町":[42.634953,141.602539],"見山町":[42.640224,141.567749],"豊川町":[42.635456,141.556732],"錦岡":[42.648457,141.481613],"錦西町":[42.60183,141.479156],"青葉町":[42.630405,141.573669],"青雲町":[42.609634,141.496323],"音羽町":[42.647221,141.614868],"高砂町":[42.627335,141.603073]};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function linkifyPhones(s){return esc(s).replace(/(#[0-9０-９]{4}|[（(][0０][0-9０-９]{1,4}[）)][0-9０-９]{1,4}[-－][0-9０-９]{3,4}|[0０][0-9０-９]{1,4}[-－][0-9０-９]{1,4}[-－][0-9０-９]{3,4})(\s*[（(]?内線\s*([0-9０-９]+)[）)]?)?/g,function(m,num,extPart,ext){function norm(x){return x.replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);}).replace(/[^0-9#]/g,"");}var n=norm(num);if(n.charAt(0)!=="#"&&n.length!==10&&n.length!==11)return m;var href=n.charAt(0)==="#"?"tel:%23"+n.slice(1):"tel:"+n;if(ext)href+=";ext="+norm(ext);return '<a class="tel-inline" href="'+href+'" target="_blank" rel="noopener" aria-label="'+m+'に電話する">'+m+"</a>";});}
 function townOf(f){if(!f.address||f.address.indexOf("苫小牧市")!==0)return null;var rest=f.address.slice(4).replace(/^字/,"");var m=rest.match(/^([^0-9０-９\s（]+?)(?:[0-9０-９]|（|\s|$)/);if(!m||!m[1])return null;return m[1].replace(/丁目$/,"");}
 function kanaRowOf(town){var reading=TOWN_READING[town]||town;var first=reading[0]||"";for(var i=0;i<KANA_ROWS.length;i++){if(KANA_ROWS[i][1].indexOf(first)>=0)return KANA_ROWS[i][0];}return"その他";}
 function distanceKm(aLat,aLng,bLat,bLng){var R=6371;var dLat=(bLat-aLat)*Math.PI/180;var dLng=(bLng-aLng)*Math.PI/180;var s=Math.pow(Math.sin(dLat/2),2)+Math.cos(aLat*Math.PI/180)*Math.cos(bLat*Math.PI/180)*Math.pow(Math.sin(dLng/2),2);return 2*R*Math.asin(Math.sqrt(s));}
@@ -363,7 +397,7 @@ function officialLinkLabel(url){var host="",path="";try{var u=new URL(url);host=
  if(/jptmk\.com$/.test(host))return"苫小牧港管理組合公式ページ";
  if(/pref\.hokkaido\.lg\.jp$/.test(host))return"北海道公式ページ";
  return"公式サイト";}
-window.__pet={esc:esc,CATEGORIES:CATEGORIES,CAT_LABEL:CAT_LABEL,PETS:PETS,PET_LABEL:PET_LABEL,AREAS:AREAS,BASES:BASES,TOWN_READING:TOWN_READING,KANA_ROWS:KANA_ROWS,TOWN_CENTERS:TOWN_CENTERS,townOf:townOf,kanaRowOf:kanaRowOf,distanceKm:distanceKm,seasonRule:seasonRule,parkJudgement:parkJudgement,openNow:openNow,normalizeKana:normalizeKana,CATEGORY_QUERY:CATEGORY_QUERY,PET_QUERY:PET_QUERY,SPECIFIC_SPECIES:SPECIFIC_SPECIES,speciesHaystack:speciesHaystack,searchHaystack:searchHaystack,priceClass:priceClass,priceSortKey:priceSortKey,priceGroupLabel:priceGroupLabel,ratingClass:ratingClass,ratingScore:ratingScore,officialLinkLabel:officialLinkLabel};
+window.__pet={esc:esc,linkifyPhones:linkifyPhones,CATEGORIES:CATEGORIES,CAT_LABEL:CAT_LABEL,PETS:PETS,PET_LABEL:PET_LABEL,AREAS:AREAS,BASES:BASES,TOWN_READING:TOWN_READING,KANA_ROWS:KANA_ROWS,TOWN_CENTERS:TOWN_CENTERS,townOf:townOf,kanaRowOf:kanaRowOf,distanceKm:distanceKm,seasonRule:seasonRule,parkJudgement:parkJudgement,openNow:openNow,normalizeKana:normalizeKana,CATEGORY_QUERY:CATEGORY_QUERY,PET_QUERY:PET_QUERY,SPECIFIC_SPECIES:SPECIFIC_SPECIES,speciesHaystack:speciesHaystack,searchHaystack:searchHaystack,priceClass:priceClass,priceSortKey:priceSortKey,priceGroupLabel:priceGroupLabel,ratingClass:ratingClass,ratingScore:ratingScore,officialLinkLabel:officialLinkLabel};
 })();
 </script>
 <script>
@@ -477,17 +511,17 @@ function unknownPetsCount(){return facilities.filter(function(f){return f.pets.l
 
 function renderChips(){
  var c=counts();
- $("catChips").innerHTML=P.CATEGORIES.map(function(cat){return '<button type="button" class="chip" data-cat="'+cat[0]+'" aria-pressed="'+(state.category===cat[0])+'">'+esc(cat[1])+(cat[0]!=="all"?'<span class="n">'+(c[cat[0]]||0)+'件</span>':"")+"</button>";}).join("");
- Array.prototype.forEach.call($("catChips").querySelectorAll("[data-cat]"),function(b){b.onclick=function(){state.category=b.getAttribute("data-cat");state.visible=30;saveUserData();renderAll();};});
- $("petChips").innerHTML=P.PETS.map(function(p){return '<button type="button" class="chip sky" data-pet="'+p[0]+'" aria-pressed="'+(state.pet===p[0])+'">'+esc(p[1])+"</button>";}).join("");
- Array.prototype.forEach.call($("petChips").querySelectorAll("[data-pet]"),function(b){b.onclick=function(){state.pet=b.getAttribute("data-pet");state.visible=30;saveUserData();renderAll();};});
+ $("catSel").innerHTML=P.CATEGORIES.map(function(cat){return '<option value="'+cat[0]+'"'+(state.category===cat[0]?" selected":"")+">"+(cat[0]==="all"?"カテゴリ: すべて":esc(cat[1])+"（"+(c[cat[0]]||0)+"件）")+"</option>";}).join("");
+ $("catSel").onchange=function(e){state.category=e.target.value;state.visible=30;saveUserData();renderAll();};
+ $("petSel").innerHTML=P.PETS.map(function(p){return '<option value="'+p[0]+'"'+(state.pet===p[0]?" selected":"")+">"+(p[0]==="all"?"動物種別: すべて":esc(p[1]))+"</option>";}).join("");
+ $("petSel").onchange=function(e){state.pet=e.target.value;state.visible=30;saveUserData();renderAll();};
  var up=$("unknownPetsRow");
  if(state.pet!=="all"){
   up.innerHTML='<p class="small dim">対応が確認できた施設を表示しています。対応種別が未確認の施設は'+unknownPetsCount()+'件あります。</p><div class="chips"><button type="button" class="chip" id="unknownToggle" aria-pressed="'+state.includeUnknownPets+'">対応種別未確認も末尾に表示（'+unknownPetsCount()+'件）</button></div>';
   $("unknownToggle").onclick=function(){state.includeUnknownPets=!state.includeUnknownPets;state.visible=30;saveUserData();renderAll();};
  }else up.innerHTML="";
  var toggles=[["onlyOpen","今営業中"],["onlyNightHoliday","夜間・休日対応"],["onlyFav","お気に入りのみ"]];
- $("toggleChips").innerHTML=toggles.map(function(t){return '<button type="button" class="chip" data-toggle="'+t[0]+'" aria-pressed="'+state[t[0]]+'">'+t[1]+"</button>";}).join("")+'<button type="button" class="chip" id="locBtn">現在地から距離を測る</button>';
+ $("toggleChips").innerHTML=toggles.map(function(t){return '<button type="button" class="chip" data-toggle="'+t[0]+'" aria-pressed="'+state[t[0]]+'">'+t[1]+"</button>";}).join("");
  Array.prototype.forEach.call($("toggleChips").querySelectorAll("[data-toggle]"),function(b){b.onclick=function(){var k=b.getAttribute("data-toggle");state[k]=!state[k];state.visible=30;saveUserData();renderAll();};});
  $("locBtn").onclick=useCurrentLocation;
 }
@@ -500,13 +534,14 @@ function renderSelects(){
  $("baseSel").innerHTML=opts;
  $("sortSel").value=state.sort;
  var b=base();
- $("baseStatus").innerHTML="距離の基準: <strong>"+esc(b.label)+"</strong>"+(state.baseMode==="town"?"（町名を選ぶとこの基準で近い順に並び替えます。駅・現在地を選ぶとそちらが優先されます）":(state.town?"（"+esc(state.town)+"も選択中です。上の「距離の基準」で町名に戻せます）":""));
+ $("baseStatus").innerHTML=state.town?"距離の基準: <strong>"+esc(b.label)+"</strong>"+(state.baseMode==="town"?"（町名を選ぶとこの基準で近い順に並び替えます。駅・現在地を選ぶとそちらが優先されます）":"（"+esc(state.town)+"も選択中です。上の「距離の基準」で町名に戻せます）"):"";
 }
 function renderTown(){
  var townCounts={};facilities.forEach(function(f){var t=P.townOf(f);if(t)townCounts[t]=(townCounts[t]||0)+1;});
  var towns=Object.keys(townCounts).sort(function(a,b){return (P.TOWN_READING[a]||a).localeCompare(P.TOWN_READING[b]||b,"ja");});
  var shown=state.kanaRow?towns.filter(function(t){return P.kanaRowOf(t)===state.kanaRow;}):towns;
- var html='<p style="margin:0;font-weight:700;font-size:14px">町名から選ぶ（自宅の町名から近い順）</p><div class="chips">';
+ var tsl=$("townSelLabel");if(tsl)tsl.textContent=state.town?"："+state.town+"選択中":"";
+ var html='<div class="chips" style="margin-top:0">';
  html+='<button type="button" class="chip" data-kana="" aria-pressed="'+(!state.kanaRow)+'">すべて</button>';
  P.KANA_ROWS.forEach(function(r){html+='<button type="button" class="chip" data-kana="'+r[0]+'" aria-pressed="'+(state.kanaRow===r[0])+'">'+r[0]+"</button>";});
  html+='</div><div class="chips">';
@@ -573,20 +608,20 @@ function cardHtml(f,now){
  if(P.parkJudgement(f)==="no-hours")h+='<span class="badge grey">時間の定めなし（今営業中判定の対象外）</span>';
  if(season&&season.kind==="unknown")h+='<span class="badge warn">年末年始・お盆の営業は要確認</span>';
  h+="</div><dl>";
- if(f.pets.length>0)h+="<div><dt>対応ペット: </dt><dd>"+esc(f.pets.map(function(p){return P.PET_LABEL[p]||p;}).join("・"))+(f.petsNote?' <span class="dim">（'+esc(f.petsNote)+"）</span>":"")+"</dd></div>";
+ if(f.pets.length>0)h+="<div><dt>対応ペット: </dt><dd>"+esc(f.pets.map(function(p){return P.PET_LABEL[p]||p;}).join("・"))+(f.petsNote?' <span class="dim">（'+P.linkifyPhones(f.petsNote)+"）</span>":"")+"</dd></div>";
  if(f.address)h+="<div><dt>住所: </dt><dd>"+esc(f.address.replace(/（詳細住所未確認）$/,""))+"</dd>"+(dist!=null?' <span class="dim">／ 距離: 約'+(dist<1?Math.round(dist*1000)+"m":dist.toFixed(1)+"km")+"</span>":"")+"</div>";
- if(f.hoursText&&f.hoursText.indexOf("未確認")!==0)h+="<div><dt>営業時間: </dt><dd>"+esc(f.hoursText)+"</dd></div>";
- if(f.priceText)h+="<div><dt>料金目安: </dt><dd>"+esc(f.priceText)+"</dd></div>";
- if(f.rating!=null)h+="<div><dt>"+(P.ratingClass(f)==="reference"?"参考評価: ":"評価: ")+"</dt><dd>★"+esc(f.rating)+(f.ratingCount!=null?"（口コミ"+f.ratingCount+"件）":"")+(f.ratingSource?"／出典: "+esc(f.ratingSource):"")+"</dd></div>";
- if(f.conditionsText)h+="<div><dt>利用条件: </dt><dd>"+esc(f.conditionsText)+"</dd></div>";
- if(f.holidaySeasonText)h+="<div><dt>年末年始・お盆: </dt><dd>"+esc(f.holidaySeasonText)+"</dd></div>";
- if(f.note)h+='<p class="dim" style="margin:0">'+esc(f.note)+"</p>";
+ if(f.hoursText&&f.hoursText.indexOf("未確認")!==0)h+="<div><dt>営業時間: </dt><dd>"+P.linkifyPhones(f.hoursText)+"</dd></div>";
+ if(f.priceText)h+="<div><dt>料金目安: </dt><dd>"+P.linkifyPhones(f.priceText)+"</dd></div>";
+ if(f.rating!=null)h+="<div><dt>"+(P.ratingClass(f)==="reference"?"参考評価: ":"評価: ")+"</dt><dd>★"+esc(f.rating)+(f.ratingCount!=null?"（口コミ"+f.ratingCount+"件）":"")+(f.ratingSource?"／出典: "+P.linkifyPhones(f.ratingSource):"")+"</dd></div>";
+ if(f.conditionsText)h+="<div><dt>利用条件: </dt><dd>"+P.linkifyPhones(f.conditionsText)+"</dd></div>";
+ if(f.holidaySeasonText)h+="<div><dt>年末年始・お盆: </dt><dd>"+P.linkifyPhones(f.holidaySeasonText)+"</dd></div>";
+ if(f.note)h+='<p class="dim" style="margin:0">'+P.linkifyPhones(f.note)+"</p>";
  h+='</dl><div class="card-actions">';
- if(f.phone)h+='<a class="tel" href="tel:'+esc(f.phone.replace(/-/g,""))+'" aria-label="'+esc(f.name)+'に電話する '+esc(f.phone)+'">電話 '+esc(f.phone)+"</a>";
+ if(f.phone)h+='<a class="tel" href="tel:'+esc(f.phone.replace(/-/g,""))+'" target="_blank" rel="noopener" aria-label="'+esc(f.name)+'に電話する '+esc(f.phone)+'">電話 '+esc(f.phone)+"</a>";
  h+='<a href="https://www.google.com/maps/search/?api=1&query='+mapQuery+'" target="_blank" rel="noreferrer">地図</a>';
  if(f.officialUrl)h+='<a href="'+esc(f.officialUrl)+'" target="_blank" rel="noreferrer">'+esc(P.officialLinkLabel(f.officialUrl))+"</a>";
  if(f.sourceUrl&&f.sourceUrl!==f.officialUrl)h+='<a href="'+esc(f.sourceUrl)+'" target="_blank" rel="noreferrer">出典'+(f.sourceLabel?"（"+esc(f.sourceLabel)+"）":"")+"</a>";
- else if(f.sourceUrl&&f.sourceUrl===f.officialUrl&&f.sourceLabel)h+='<span class="src">出典: '+esc(f.sourceLabel)+"</span>";
+ else if(f.sourceUrl&&f.sourceUrl===f.officialUrl&&f.sourceLabel)h+='<span class="src">出典: '+P.linkifyPhones(f.sourceLabel)+"</span>";
  h+="</div></article>";
  return h;
 }
@@ -598,10 +633,13 @@ function renderNotes(){
  var ratedRanked=facilities.filter(function(f){return P.ratingClass(f)==="ranked";}).length;
  var ratedRef=facilities.filter(function(f){return P.ratingClass(f)==="reference";}).length;
  var h="";
- if(state.onlyOpen)h+='<p class="small dim">曜日別営業時間が確認できた'+facilities.filter(function(f){return f.schedule;}).length+"件と、季節ごとの利用時間が公式確認できた公園・ドッグラン"+parkSeasonal+"件を対象に、端末の時刻で判定しています。定休日未確認・不定休の施設は判定対象外です。公園"+parkFacilities.length+"件のうち"+parkNoHours+"件は公式に利用時間の明示がなく「時間の定めなし（判定対象外）」のため表示されません（カードに明記しています）。祝日は、祝日診療・祝休診が確認できた施設だけ判定に反映し、扱いが未確認の施設は判定しません。年末年始（12月29日〜1月3日）とお盆（8月13日〜15日）は、休診・休業や特別営業時間が確認できた施設はその内容で判定し、確認できていない施設は判定対象外として表示しません。カードの「年末年始・お盆」欄もあわせてご確認ください。</p>";
- if(state.sort==="price")h+='<p class="small dim">料金はサービスごとに分けて安い順に並べています（ホテルとトリミング、公園の無料、カフェの単品などを同じ順位に混ぜません）。過去・旧情報の料金や予算目安は「参考料金」として順位の対象外に分け、金額未公表・要問い合わせの施設も下位に表示します。</p>';
- if(state.sort==="rating")h+='<p class="small dim">'+(rated===0?"出典付きで確認できた評価がまだ無いため、距離順で表示しています。":"評価"+rated+"件のうち、出典名と確認時点が明示できた"+ratedRanked+"件だけを順位対象にしています。集計元未明示の掲載評価と2024年調査の評価（計"+ratedRef+"件）は「参考評価」として順位の対象外に分け、下位にまとめて表示します。順位対象の中でも出典が違う評価は同じ順位で比べず、口コミ件数の多い出典から順にグループ表示し、グループ内は評価と口コミ件数を考慮した順序です（口コミ数件の★5.0が、件数の多い★4.3より上に来ないよう補正しています）。")+"</p>";
- $("filterNotes").innerHTML=h;
+ h+="<h3>「今営業中」の判定</h3>";
+ h+='<p>曜日別営業時間が確認できた'+facilities.filter(function(f){return f.schedule;}).length+"件と、季節ごとの利用時間が公式確認できた公園・ドッグラン"+parkSeasonal+"件を対象に、端末の時刻で判定しています。定休日未確認・不定休の施設は判定対象外です。公園"+parkFacilities.length+"件のうち"+parkNoHours+"件は公式に利用時間の明示がなく「時間の定めなし（判定対象外）」のため表示されません（カードに明記しています）。祝日は、祝日診療・祝休診が確認できた施設だけ判定に反映し、扱いが未確認の施設は判定しません。年末年始（12月29日〜1月3日）とお盆（8月13日〜15日）は、休診・休業や特別営業時間が確認できた施設はその内容で判定し、確認できていない施設は判定対象外として表示しません。カードの「年末年始・お盆」欄もあわせてご確認ください。</p>";
+ h+="<h3>料金が安い順の並び</h3>";
+ h+='<p>料金はサービスごとに分けて安い順に並べています（ホテルとトリミング、公園の無料、カフェの単品などを同じ順位に混ぜません）。過去・旧情報の料金や予算目安は「参考料金」として順位の対象外に分け、金額未公表・要問い合わせの施設も下位に表示します。</p>';
+ h+="<h3>評価順の並び</h3>";
+ h+='<p>'+(rated===0?"出典付きで確認できた評価がまだ無いため、距離順で表示しています。":"評価"+rated+"件のうち、出典名と確認時点が明示できた"+ratedRanked+"件だけを順位対象にしています。集計元未明示の掲載評価と2024年調査の評価（計"+ratedRef+"件）は「参考評価」として順位の対象外に分け、下位にまとめて表示します。順位対象の中でも出典が違う評価は同じ順位で比べず、口コミ件数の多い出典から順にグループ表示し、グループ内は評価と口コミ件数を考慮した順序です（口コミ数件の★5.0が、件数の多い★4.3より上に来ないよう補正しています）。")+"</p>";
+ var fna=$("filterNotesAbout");if(fna)fna.innerHTML=h;
 }
 function renderList(){
  var now=new Date();
@@ -646,12 +684,12 @@ function renderEmergency(){
  h+='<div class="chips"><button type="button" class="chip" id="clearChecksBtn">チェックをすべて外す</button></div>';
  if(pets.length)h+=pets.map(function(p){var vet=facilities.filter(function(f){return f.id===p.vetFacilityId;})[0];return "<p>"+esc(p.name)+"（"+esc(p.species)+(p.birthDate?"・"+ageText(p.birthDate):"")+(p.weightKg!=null?"・"+p.weightKg+"kg":"")+"）"+(vet?"／かかりつけ: "+esc(vet.name):"")+"</p>";}).join("");
  h+='<h3>夜間救急（札幌・公式確認済み）</h3><div class="grid2">';
- night.forEach(function(f){var d=distOf(f);h+='<div class="nightcard"><p style="margin:0"><strong>'+esc(f.name)+'</strong></p><p class="small dim">'+esc(f.hoursText||"")+'</p><p class="small dim">'+esc(f.address||"")+(d!=null?"／約"+d.toFixed(0)+"km":"")+"</p>"+(f.holidaySeasonText?'<p class="small dim">年末年始・お盆: '+esc(f.holidaySeasonText)+"</p>":"")+(f.phone?'<a class="tel" href="tel:'+esc(f.phone.replace(/-/g,""))+'" aria-label="'+esc(f.name)+'に電話する '+esc(f.phone)+'">電話する '+esc(f.phone)+"</a>":"")+"</div>";});
+ night.forEach(function(f){var d=distOf(f);h+='<div class="nightcard"><p style="margin:0"><strong>'+esc(f.name)+'</strong></p><p class="small dim">'+P.linkifyPhones(f.hoursText||"")+'</p><p class="small dim">'+esc(f.address||"")+(d!=null?"／約"+d.toFixed(0)+"km":"")+"</p>"+(f.holidaySeasonText?'<p class="small dim">年末年始・お盆: '+P.linkifyPhones(f.holidaySeasonText)+"</p>":"")+(f.phone?'<a class="tel" href="tel:'+esc(f.phone.replace(/-/g,""))+'" target="_blank" rel="noopener" aria-label="'+esc(f.name)+'に電話する '+esc(f.phone)+'">電話する '+esc(f.phone)+"</a>":"")+"</div>";});
  h+='</div><h3>かかりつけ・お気に入りの動物病院</h3>';
  if(favVets.length===0)h+='<p class="dim">動物病院カードの☆でお気に入り登録すると、ここにワンタップ発信が出ます（お気に入りはこの端末内に保存されます）。</p>';
- else{h+='<ul class="rowlist">';favVets.forEach(function(f){h+="<li><span>★ "+esc(f.name)+"</span>"+(f.phone?'<a href="tel:'+esc(f.phone.replace(/-/g,""))+'" aria-label="'+esc(f.name)+'に電話する">'+esc(f.phone)+"</a>":"")+"</li>";});h+="</ul>";}
+ else{h+='<ul class="rowlist">';favVets.forEach(function(f){h+="<li><span>★ "+esc(f.name)+"</span>"+(f.phone?'<a href="tel:'+esc(f.phone.replace(/-/g,""))+'" target="_blank" rel="noopener" aria-label="'+esc(f.name)+'に電話する">'+esc(f.phone)+"</a>":"")+"</li>";});h+="</ul>";}
  h+='<h3>市内で日曜・祝日に診療する動物病院（昼間）</h3><ul class="rowlist">';
- holidayVets.forEach(function(f){h+="<li><span>"+esc(f.name)+"</span>"+(f.phone?'<a href="tel:'+esc(f.phone.replace(/-/g,""))+'" aria-label="'+esc(f.name)+'に電話する">'+esc(f.phone)+"</a>":"")+"</li>";});
+ holidayVets.forEach(function(f){h+="<li><span>"+esc(f.name)+"</span>"+(f.phone?'<a href="tel:'+esc(f.phone.replace(/-/g,""))+'" target="_blank" rel="noopener" aria-label="'+esc(f.name)+'に電話する">'+esc(f.phone)+"</a>":"")+"</li>";});
  h+='</ul><p class="small dim">日曜診療または祝日対応が確認できた病院です。祝日の扱い（祝休診・祝不定など）は病院により異なるため、祝日に行く場合は各病院のカードと電話でご確認ください。</p></section>';
  $("emergencyPanel").innerHTML=h;
  Array.prototype.forEach.call($("emergencyPanel").querySelectorAll("[data-check]"),function(b){b.onclick=function(){var i=Number(b.getAttribute("data-check"));checksState[i]=!checksState[i];b.setAttribute("aria-pressed",checksState[i]);saveUserData();};});
@@ -709,8 +747,8 @@ function renderNotebook(){
  pets.forEach(function(p){
   var vet=facilities.filter(function(f){return f.id===p.vetFacilityId;})[0];
   h+='<article class="petcard"><p style="margin:0"><strong style="font-size:16px">'+esc(p.name)+"</strong> "+esc(p.species)+(p.birthDate?' <span class="dim">'+esc(p.birthDate)+"生まれ（"+U.ageText(p.birthDate)+"）</span>":"")+(p.weightKg!=null?' <span class="dim">'+p.weightKg+"kg</span>":"")+"</p>";
-  if(vet)h+="<p>かかりつけ: "+esc(vet.name)+(vet.phone?' <a href="tel:'+esc(vet.phone.replace(/-/g,""))+'" aria-label="'+esc(vet.name)+'に電話する"><strong>'+esc(vet.phone)+"</strong></a>":"")+"</p>";
-  if(p.memo)h+='<p class="dim">'+esc(p.memo)+"</p>";
+  if(vet)h+="<p>かかりつけ: "+esc(vet.name)+(vet.phone?' <a href="tel:'+esc(vet.phone.replace(/-/g,""))+'" target="_blank" rel="noopener" aria-label="'+esc(vet.name)+'に電話する"><strong>'+esc(vet.phone)+"</strong></a>":"")+"</p>";
+  if(p.memo)h+='<p class="dim">'+P.linkifyPhones(p.memo)+"</p>";
   var items=p.careItems.slice().sort(function(a,b){return a.dueDate<b.dueDate?-1:1;});
   if(items.length===0)h+='<p class="dim">期限の登録はまだありません。</p>';
   else{h+='<ul style="list-style:none;padding:0;display:grid;gap:6px">';items.forEach(function(i){var st=U.dueStatus(i.dueDate);h+='<li><span class="due '+st.cls+'">'+esc(st.label)+"</span> <strong>"+esc(i.label)+'</strong> <span class="dim">'+esc(i.dueDate)+"（"+esc(CARE_LABEL[i.kind]||i.kind)+'）</span> <button type="button" data-delcare="'+i.id+'" data-pet="'+p.id+'" aria-label="'+esc(p.name+"の"+i.label)+'を削除する" style="border:none;background:none;color:var(--red);font-weight:700;text-decoration:underline;min-height:36px">削除</button></li>';});h+="</ul>";}
@@ -781,7 +819,7 @@ function renderPrice(){
   h+='<div class="chips">'+groups.map(function(g){var key=g.kind+":"+g.conditionKey;var active=group&&(group.kind+":"+group.conditionKey===key);return '<button type="button" class="chip" data-pricegroup="'+esc(key)+'" aria-pressed="'+!!active+'">'+esc(glabel(g))+"（"+g.rows.length+"件）</button>";}).join("")+"</div>";
   if(group){
    h+="<table><thead><tr><th>順位</th><th>施設</th><th>料金</th><th>条件・出典</th></tr></thead><tbody>";
-   group.rows.forEach(function(r,i){h+="<tr><td><strong>"+(i+1)+"</strong></td><td><strong>"+esc(r.f.name)+'</strong></td><td class="price">'+r.d.amount.toLocaleString()+"円"+esc(r.d.amountNote||"")+'</td><td class="small dim">'+esc(r.d.conditionLabel)+"／"+esc(r.d.tax)+"／出典: "+esc(r.d.sourceLabel)+"（"+esc(r.d.asOf)+"）</td></tr>";});
+   group.rows.forEach(function(r,i){h+="<tr><td><strong>"+(i+1)+"</strong></td><td><strong>"+esc(r.f.name)+'</strong></td><td class="price">'+r.d.amount.toLocaleString()+"円"+esc(r.d.amountNote||"")+'</td><td class="small dim">'+P.linkifyPhones(r.d.conditionLabel)+"／"+esc(r.d.tax)+"／出典: "+P.linkifyPhones(r.d.sourceLabel)+"（"+esc(r.d.asOf)+"）</td></tr>";});
    h+="</tbody></table>";
    if(group.rows.length===1)h+='<p class="small dim">この条件で確認できた料金は1件だけのため、比較ではなく参考価格です。</p>';
   }
@@ -809,14 +847,14 @@ function renderLost(){
   ["ニャン友ねっとわーく北海道","https://nyantomo.jp/","団体公式サイト。保護猫の譲渡（苫小牧でも譲渡会実績）"]];
  var cityVets=facilities.filter(function(f){return !f.outsideCity&&f.categories.indexOf("vet")>=0&&f.phone;});
  var h="<h2>迷子・保護・譲渡</h2><h3>迷子になったら、まず連絡する先</h3><ul class=\"rowlist\">"
-  +'<li><span>苫小牧保健所（迷子・保護）</span><a href="tel:0144779937" aria-label="苫小牧保健所に電話する">0144-77-9937</a></li>'
-  +'<li><span>苫小牧市 環境生活課（ペット相談）</span><a href="tel:0144326333" aria-label="苫小牧市環境生活課に電話する">0144-32-6333</a></li>'
-  +'<li><span>北海道動物愛護センター あいにきた</span><a href="tel:0113989011" aria-label="あいにきたに電話する">011-398-9011</a></li></ul>'
+  +'<li><span>苫小牧保健所（迷子・保護）</span><a href="tel:0144779937" target="_blank" rel="noopener" aria-label="苫小牧保健所に電話する">0144-77-9937</a></li>'
+  +'<li><span>苫小牧市 環境生活課（ペット相談）</span><a href="tel:0144326333" target="_blank" rel="noopener" aria-label="苫小牧市環境生活課に電話する">0144-32-6333</a></li>'
+  +'<li><span>北海道動物愛護センター あいにきた</span><a href="tel:0113989011" target="_blank" rel="noopener" aria-label="あいにきたに電話する">011-398-9011</a></li></ul>'
   +"<details><summary>市内の動物病院へも連絡する（"+cityVets.length+"件）</summary><ul class=\"rowlist\">"
-  +cityVets.map(function(f){return "<li><span>"+esc(f.name)+'</span><a href="tel:'+esc(f.phone.replace(/-/g,""))+'" aria-label="'+esc(f.name)+'に電話する">'+esc(f.phone)+"</a></li>";}).join("")
+  +cityVets.map(function(f){return "<li><span>"+esc(f.name)+'</span><a href="tel:'+esc(f.phone.replace(/-/g,""))+'" target="_blank" rel="noopener" aria-label="'+esc(f.name)+'に電話する">'+esc(f.phone)+"</a></li>";}).join("")
   +'</ul></details><p class="small dim">保健所のページに掲載がなくても、電話で保護されていないか確認できます。返還手続きは平日8:45-17:30です。</p>'
   +'<h3>公式リンク集（迷子・保護／譲渡／マイクロチップ）</h3><ul class="linklist">'
-  +links.map(function(l){return '<li><a href="'+esc(l[1])+'" target="_blank" rel="noreferrer">'+esc(l[0])+'</a><span class="small dim" style="display:block">'+esc(l[2])+"</span></li>";}).join("")
+  +links.map(function(l){return '<li><a href="'+esc(l[1])+'" target="_blank" rel="noreferrer">'+esc(l[0])+'</a><span class="small dim" style="display:block">'+P.linkifyPhones(l[2])+"</span></li>";}).join("")
   +'</ul><p class="small dim">マイクロチップは、購入時の所有者変更登録のほか、団体や知人から譲り受けた場合も装着・登録が推奨されています。詳しくは環境省公式ページをご覧ください。</p>'
   +"<h3>迷子情報メモを作る</h3>";
  if(pets.length===0)h+='<p class="dim">ペット手帳に登録すると、その情報から迷子情報メモを作れます。</p>';
@@ -846,8 +884,8 @@ function renderData(){
  var h="<h2>データについて</h2>"
  +"<p>施設情報は公式サイト・苫小牧市公式情報・登録事業所一覧をもとに2026年12月11日に調査し、2026年12月12日に確認した内容です。<strong>この共有用ページは2026年12月12日時点の固定データで、自動更新は行われません。</strong>元アプリ側で営業時間・料金・電話・閉店／移転・新規開業・年末年始営業・評価出典などが更新されても、このページには反映されず、再共有されたときに新しい内容になります。お気に入り・ペット手帳・チェックリスト・絞り込み条件・迷子メモの入力はこの端末内に保存されます（外部には送信されません）。ホーム画面ウィジェットには対応していません。</p>"
  +"<p>現在の登録"+facilities.length+"件のうち、電話番号あり"+n(function(f){return f.phone;})+"件、座標あり"+n(function(f){return f.lat!=null;})+"件、営業時間（曜日別）あり"+n(function(f){return f.schedule;})+"件、料金情報あり"+n(function(f){return f.priceText;})+"件（金額確認済みで順位対象"+n(function(f){return P.priceClass(f).kind==="ranked";})+"件、参考料金"+n(function(f){var pc=P.priceClass(f);return pc.kind==="reference"&&pc.label.indexOf("参考料金")===0;})+"件、予算目安"+n(function(f){var pc=P.priceClass(f);return pc.kind==="reference"&&pc.label.indexOf("予算目安")===0;})+"件、要問い合わせ"+n(function(f){var pc=P.priceClass(f);return pc.kind==="ask"&&pc.label==="要問い合わせ";})+"件、金額未公表"+n(function(f){var pc=P.priceClass(f);return pc.kind==="ask"&&pc.label==="金額未公表";})+"件）、評価"+n(function(f){return f.rating!=null;})+"件（順位対象"+n(function(f){return P.ratingClass(f)==="ranked";})+"件・参考評価"+n(function(f){return P.ratingClass(f)==="reference";})+"件）、公園の今営業中判定対象"+parkFacilities.filter(function(f){return P.parkJudgement(f)==="seasonal";}).length+"件・時間の定めなし"+parkFacilities.filter(function(f){return P.parkJudgement(f)==="no-hours";}).length+"件、年末年始・お盆情報あり"+n(function(f){return f.holidaySeasonText;})+"件、対応種別あり"+n(function(f){return f.pets.length>0;})+"件、公式リンクあり"+n(function(f){return f.officialUrl;})+"件（公式サイト"+n(function(f){return f.officialUrl&&P.officialLinkLabel(f.officialUrl)==="公式サイト";})+"件・公式SNS／ブログ"+n(function(f){return f.officialUrl&&P.officialLinkLabel(f.officialUrl).indexOf("公式SNS")===0;})+"件・公式予約／一覧／公的ページ"+n(function(f){return f.officialUrl&&P.officialLinkLabel(f.officialUrl)!=="公式サイト"&&P.officialLinkLabel(f.officialUrl).indexOf("公式SNS")!==0;})+"件）です。確認できていない項目はカードに表示せず、推測で埋めていません。</p>"
- +"<p><strong>最終更新：2026年12月12日 20:17</strong>（ページ更新）／データ時点：2026年12月12日 08:11（元アプリの最終更新）</p>"
- +'<p class="dim">'+esc(REFRESH_SUMMARY)+"</p>";
+ +"<p><strong>最終更新：2026年12月13日 18:51</strong>（ページ更新）／データ時点：2026年12月12日 08:11（元アプリの最終更新）</p>"
+ +'<p class="dim">'+P.linkifyPhones(REFRESH_SUMMARY)+"</p>";
  $("dataSection").innerHTML=h;
 }
 function renderSections(){renderDueBanner();renderNotebook();renderPrice();renderLost();}
