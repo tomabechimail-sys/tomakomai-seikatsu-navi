@@ -1,9 +1,817 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ゴミ・暮らし</title>
-<style>body{margin:0;font-family:sans-serif}header{padding:10px;background:#0e7c86;color:#fff}header a{color:#fff;text-decoration:none;font-weight:bold}iframe{width:100%;height:calc(100dvh - 48px);border:0;display:block}</style>
-</head><body>
-<header><a href="./">← 一覧に戻る</a>　ゴミ・暮らし</header>
-<iframe id="app" src="about:blank"></iframe>
-<script>document.getElementById("app").src="https://muse.ai/s/shan-xiao-mu-shi-gomifen-bie-102c20f8-sxc6xnxnxvzxi1zxu/CR9I9jcuhlR-ucjzmMZC_Bc5yLpGnsCo5-1fz6xwZHU?t="+Date.now();</script>
-</body></html>
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>苫小牧市 ゴミ分別・収集日ナビ（共有用）</title>
+<style>
+:root{color-scheme:light dark;--bg:#e7f4f0;--surface:#fff;--text:#13201c;--dim:#46635b;--border:#c9e2da;--accent:#0f766e;--on-accent:#fff;--accent-soft:#d3ebe3;--warn:#b91c1c}
+@media(prefers-color-scheme:dark){:root{--bg:#0a1e1a;--surface:#122b26;--text:#eaf6f2;--dim:#a9c6bd;--border:#21463d;--accent:#2dd4bf;--on-accent:#04231e;--accent-soft:#173b34;--warn:#fca5a5}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.55}
+main{max-width:48rem;margin:0 auto;padding:0 1rem 4rem}
+button,input{font:inherit}button{cursor:pointer;min-height:2.25rem}
+h2{font-size:1.5rem;font-weight:900;margin:0}h3{font-size:1.125rem;font-weight:900;margin:0}
+.dim{color:var(--dim)}.small{font-size:.875rem}.bold{font-weight:700}.black{font-weight:900}
+.card{background:var(--surface);border-radius:1.5rem;padding:1.25rem;margin-bottom:2rem}
+.townbar{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:1rem 0}
+.townname{font-size:1.5rem;font-weight:900;line-height:1.2}
+.btn{border-radius:999px;border:2px solid var(--accent);background:transparent;color:var(--accent);padding:.5rem 1rem;font-weight:700;flex-shrink:0}
+.btn-solid{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.citybadge{display:inline-block;background:var(--accent);color:var(--on-accent);border-radius:999px;padding:.15rem .7rem;font-size:.8rem;font-weight:900;letter-spacing:.08em}
+.notice{background:var(--accent-soft);border-radius:1rem;padding:.85rem 1rem;margin-bottom:1rem;font-size:.9rem}
+.notice p{margin:.45rem 0}.notice p:first-child{margin-top:0}
+.updatemeta{font-weight:700}
+.clearrow{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:.75rem}
+.clearbtn{border:2px solid var(--warn);background:transparent;color:var(--warn);border-radius:999px;padding:.45rem 1rem;font-weight:900}
+.clearbtn.confirm{background:var(--warn);color:var(--surface)}
+.savenote{margin:.3rem 0 0}
+.gojuon{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;margin-top:.75rem}
+.kana{display:flex;flex-direction:column;align-items:center;justify-content:center;border:0;border-radius:.75rem;padding:.4rem 0;min-height:3.4rem;background:var(--bg);color:var(--text)}
+.kana .k{font-size:1.5rem;font-weight:900;line-height:1}.kana .c{font-size:.75rem;font-weight:700;color:var(--dim);margin-top:.25rem}
+.kana.sel{background:var(--accent);color:var(--on-accent)}.kana.sel .c{color:inherit}
+.kana:disabled{opacity:.4;cursor:default}
+.towns{display:grid;grid-template-columns:1fr;gap:.5rem;list-style:none;padding:0;margin:.5rem 0 0}
+@media(min-width:640px){.towns{grid-template-columns:1fr 1fr}.heroes{grid-template-columns:1fr 1fr!important}.nextgrid{grid-template-columns:1fr 1fr!important}}
+.townbtn{display:flex;width:100%;align-items:center;justify-content:space-between;gap:.5rem;border:0;border-radius:.75rem;padding:.75rem 1rem;text-align:left;background:var(--bg);color:var(--text)}
+.townbtn.sel{background:var(--accent);color:var(--on-accent)}
+.townbtn .n{font-size:1.125rem;font-weight:700;display:block}.townbtn .r{font-size:.875rem;color:var(--dim);display:block}
+.townbtn.sel .r{color:inherit}
+.badge{background:rgba(0,0,0,.15);border-radius:999px;padding:.25rem .6rem;font-size:.875rem;font-weight:900;flex-shrink:0}
+input[type=search]{width:100%;border:1px solid var(--border);border-radius:.75rem;background:var(--bg);color:var(--text);padding:.75rem 1rem;font-size:1rem;margin-top:.5rem}
+.heroes{display:grid;gap:.75rem;margin-bottom:.5rem}
+.hero{border-radius:1.5rem;padding:1.25rem}
+.hero .lab{font-weight:700}.hero .main-name{font-weight:900;line-height:1.15;margin-top:.25rem}
+.pill{display:inline-block;background:rgba(0,0,0,.15);border-radius:999px;padding:.25rem .75rem;font-size:.875rem;font-weight:900;margin-top:.5rem}
+.list{list-style:none;padding:0;margin:0;background:var(--surface);border-radius:1.5rem;overflow:hidden}
+.list li{display:flex;align-items:center;gap:.75rem;border-bottom:1px solid var(--border);padding:.75rem 1rem}
+.list li:last-child{border-bottom:0}
+.dot{height:2.75rem;width:2.75rem;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:.875rem;font-weight:900;flex-shrink:0}
+.nextgrid{display:grid;grid-template-columns:1fr;gap:.5rem;list-style:none;padding:0;margin:0}
+.nextgrid li{display:flex;align-items:center;gap:.75rem;background:var(--surface);border-radius:1rem;padding:.75rem 1rem}
+.swatch{height:1rem;width:1rem;border-radius:999px;flex-shrink:0}
+.cal{background:var(--surface);border-radius:1.5rem;padding:.75rem}
+.calhead{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:.875rem;font-weight:700;color:var(--dim)}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:.25rem}
+.cell{min-height:3.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:.75rem;padding:.25rem .1rem;text-align:center;background:var(--bg);color:var(--dim)}
+.cell .d{font-size:1rem;font-weight:900;line-height:1}.cell .s{font-size:10px;font-weight:700;line-height:1.2;margin-top:.25rem}
+.cell.today{outline:3px solid var(--accent);outline-offset:-3px}
+.legend{display:flex;flex-wrap:wrap;gap:.25rem 1rem;font-size:.875rem;margin-top:.75rem}
+.legend span{display:flex;align-items:center;gap:.35rem}.legend i{height:.75rem;width:.75rem;border-radius:999px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.chip{border:0;border-radius:999px;background:var(--surface);color:var(--text);padding:.4rem .8rem;font-size:.875rem;font-weight:700;min-height:2.25rem}
+.chip.sel{background:var(--accent);color:var(--on-accent)}
+.items{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+.items li{background:var(--surface);border-radius:1rem;padding:1rem}
+.cat{margin-left:auto;border-radius:999px;padding:.25rem .75rem;font-size:.875rem;font-weight:900;flex-shrink:0}
+.nextline{color:var(--accent);font-weight:700;font-size:.875rem;margin-top:.25rem}
+a{color:var(--accent);font-weight:700}
+.links{list-style:none;padding:0;margin:1rem 0 0}.links li{border-top:1px solid var(--border)}
+.links a{display:block;padding:.75rem 0;text-decoration:none}.links a span:first-child{text-decoration:underline}
+.links .desc{display:block;color:var(--dim);font-size:.875rem;font-weight:400}
+ol{padding-left:1.25rem}ol li{margin:.5rem 0}
+input[type=range]{width:100%;min-height:2.25rem;accent-color:var(--accent)}
+.more{width:100%;margin-top:1rem;border-radius:999px;border:2px solid var(--accent);background:transparent;color:var(--accent);padding:.75rem 1.25rem;font-weight:900}
+.flexrow{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.flexrow a{border-radius:999px;padding:.75rem 1.25rem;text-decoration:none}
+[hidden]{display:none!important}
+.jump{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.5rem}
+.jump a{background:var(--surface);border-radius:999px;padding:.5rem .9rem;text-decoration:none;font-size:.9rem}
+input[type=date],input[type=text]{border:1px solid var(--border);border-radius:.75rem;background:var(--bg);color:var(--text);padding:.75rem 1rem;font-size:1rem;max-width:100%}
+.step{color:var(--accent);margin-top:1.75rem}
+.warn{color:var(--warn);font-weight:700}
+.addbtn{border:2px solid var(--accent);background:transparent;color:var(--accent);border-radius:999px;padding:.35rem .9rem;font-weight:700;margin-top:.5rem}
+.largeitem{background:var(--bg);border-radius:1rem;padding:1rem;margin-top:.75rem}
+.qtybtn{border:0;border-radius:999px;background:var(--surface);color:var(--text);width:2.5rem;height:2.5rem;font-weight:900;font-size:1.1rem}
+.qtybtn:disabled{opacity:.4}
+.totalbox{border:2px solid var(--accent);border-radius:1rem;padding:1rem;margin-top:1rem}
+.timeline{list-style:none;padding:0;margin:1rem 0}
+.timeline li{display:flex;gap:.75rem}
+.timeline .rail{display:flex;flex-direction:column;align-items:center}
+.timeline .rail i{width:.85rem;height:.85rem;border-radius:999px;background:var(--accent);margin-top:.35rem;flex-shrink:0}
+.timeline .rail b{width:2px;flex:1;background:var(--border)}
+.timeline .tbody{min-width:0;padding-bottom:1.1rem}
+.tag{display:inline-block;background:var(--accent-soft);border-radius:999px;padding:.1rem .6rem;font-size:.75rem;font-weight:900;margin-left:.5rem;vertical-align:middle}
+.checklist{list-style:none;padding:.25rem 1rem;margin:1rem 0;background:var(--bg);border-radius:1rem}
+.checklist li{border-bottom:1px solid var(--border)}
+.checklist li:last-child{border-bottom:0}
+.checklist label{display:flex;gap:.75rem;align-items:flex-start;padding:.7rem 0;cursor:pointer}
+.checklist input{width:1.35rem;height:1.35rem;margin-top:.15rem;flex-shrink:0;accent-color:var(--accent)}
+.done{text-decoration:line-through;color:var(--dim)}
+.daterow{display:grid;gap:1rem;margin-top:1rem}
+@media(min-width:640px){.daterow{grid-template-columns:1fr 1fr}}
+.manualrow{display:flex;gap:.5rem;margin-top:.75rem}
+.manualrow input{flex:1;min-width:0}
+.sitefooter{margin-top:2rem;border-top:1px solid var(--border);padding-top:1rem;color:var(--dim);font-size:.875rem}
+.sitefooter p{margin:.5rem 0}
+</style>
+</head>
+<body><div id="seikatsu-navi-back" style="position:fixed;top:0;left:0;right:0;height:44px;background:#0e7c86;color:#fff;z-index:99999;display:flex;align-items:center;padding:0 14px;font-family:sans-serif"><a href="./" style="color:#fff;text-decoration:none;font-weight:bold;font-size:15px">← 一覧に戻る</a></div><style>body{padding-top:44px !important}</style>
+<main>
+  <div class="townbar">
+    <div><span class="citybadge">苫小牧</span><p class="small dim" style="margin:.35rem 0 0">苫小牧市・お住まいの地区</p><p class="townname" id="townName" style="margin:0">未設定</p><p class="small dim" id="savedNote" style="margin:.15rem 0 0" hidden>この端末に保存済み・次回もこの地区で表示されます</p></div>
+    <button type="button" class="btn" id="pickerToggle" aria-expanded="true">地区を選ぶ</button>
+  </div>
+  
+  <div class="notice">
+    <p><strong>共有用ページです。</strong>収集カレンダーは2026年4月〜2027年3月分です。この共有用ページは自動更新されません。再共有されるまで下記のデータ時点の内容が表示され、公式情報の自動確認とホーム画面ウィジェットもありません。最新情報は下の公式リンクでご確認ください。</p>
+    <p class="updatemeta" id="updateMeta">最終更新：2026年12月12日 20:23（ページ）／データ時点：2026年12月12日（時刻は未確認）</p>
+    <p>選んだ地区・大型ごみ申込リスト（品目・大きさ・個数）・大型ごみの希望日・引っ越しの日付・チェック状態は、この端末内に保存されます。外部には送信されません。初期状態は未入力です。名前・住所・電話番号などの個人情報は入力しないでください。検索語など、保存されない項目には入力欄の近くに「保存されません」と表示しています。</p>
+    <div class="clearrow">
+      <button type="button" class="clearbtn js-clear-saved">保存した内容をすべて消去</button>
+      <span class="small bold" id="storageStatus" aria-live="polite"></span>
+    </div>
+    <p class="small">消去すると、地区・大型ごみ申込リスト・希望日・引っ越しの日付・チェック状態がこの端末から消え、初期状態に戻ります。</p>
+  </div>
+  <nav class="jump" aria-label="ページ内メニュー">
+    <a href="#collection">収集日</a><a href="#sorting">分別検索</a><a href="#large-navi">大型ごみ申込ナビ</a><a href="#moving">引っ越しプラン</a><a href="#official">公式情報</a>
+  </nav>
+
+  <section class="card" id="picker" aria-label="地区の選択">
+    <h3>1. 町名の最初の文字を選ぶ</h3>
+    <p class="small dim">お住まいの町名の読み方の、最初の文字を押してください（例：明野新町 →「あ」）。数字はその文字から始まる地区の数です。選んだ地区はこの端末内に保存されます。外部には送信されません。50音の選択自体は保存されません。</p>
+    <div class="gojuon" id="gojuon" role="group" aria-label="50音表"></div>
+    <div id="kanaResult"></div>
+    <div style="margin-top:1.25rem;border-top:1px solid var(--border);padding-top:1rem">
+      <label for="townSearch" class="bold">見つからないときは、町名・よみがなで検索</label>
+      <p class="small dim savenote">検索語は保存されません。再読込すると消えます。</p>
+      <input id="townSearch" type="search" placeholder="例：明野、あけの、ぬまのはた">
+      <div id="townSearchResult"></div>
+    </div>
+  </section>
+
+  <section id="collection" aria-label="収集日" style="margin-bottom:2rem"></section>
+
+  <section class="card" id="yearEnd" aria-label="年末年始">
+    <h2 style="font-size:1.25rem">年末年始の収集（2026〜2027年）</h2>
+    <ul style="padding-left:1.25rem">
+      <li><strong>12月29日（火）</strong> 通常収集（カレンダーどおり）</li>
+      <li><strong>12月30日（水）〜1月3日（日）</strong> 収集はお休み</li>
+      <li><strong>1月4日（月）以降</strong> 通常収集（カレンダーどおり）</li>
+    </ul>
+    <p class="small dim">年末はごみの量が多く収集時間が変わる場合があります。収集日は朝8時45分までに出してください。</p>
+    <a href="https://www.city.tomakomai.hokkaido.jp/kurashi/gomi/oshirase/gomishuushuu.html" target="_blank" rel="noreferrer">公式案内を開く</a>
+  </section>
+
+  <section id="sorting" aria-label="分別検索" style="margin-bottom:2rem">
+    <h2>分別検索</h2>
+    <p class="small dim">苫小牧市公式「ごみの分別検索表」の全684品目（うち大型ごみ120品目）から探せます。ひらがなの読みでも検索できます（例：でんち、かさ、すぷれーかん）。「燃やせるごみ」「燃やせないごみ」は有料の市指定ごみ袋を使います。40Lの指定袋に入らないものは大型ごみです。</p>
+    <label for="itemSearch" class="bold">品目名</label>
+    <p class="small dim savenote">検索語と区分の絞り込みは保存されません。再読込すると消えます。</p>
+    <input id="itemSearch" type="search" placeholder="例：スプレー缶、布団、でんち、かさ" style="background:var(--surface)">
+    <div class="chips" id="popular" aria-label="よく調べる品目"></div>
+    <div class="chips" id="catChips" aria-label="分別区分で絞り込み"></div>
+    <div id="itemResult" style="margin-top:1rem"></div>
+  </section>
+
+  <section class="card" id="large-navi" aria-label="大型ごみ申込ナビ">
+    <h2>大型ごみ申込ナビ</h2>
+    <p>最大の指定ごみ袋（40L）に入らないもので、最大の辺・径が2m以下、重さ100kg未満のものが対象です。品目を選んで料金を計算し、そのまま申込み手順まで確認できます。</p>
+    <p class="small dim">申込リスト（品目・大きさ・個数）と希望日は、この端末内に保存されます。外部には送信されません。消去はページ上部の「保存した内容をすべて消去」からできます。名前・住所・電話番号などの個人情報は入力しないでください。</p>
+
+    <h3 class="step">ステップ1　品目を選ぶ</h3>
+    <label for="largeSearch" class="bold">大型ごみの品目を検索（公式分別検索表・全120品目）</label>
+    <p class="small dim savenote">検索語は保存されません。再読込すると消えます。追加した品目は保存されます。</p>
+    <input id="largeSearch" type="search" placeholder="例：自転車、たんす、ベッド" style="background:var(--bg)">
+    <div id="largeSearchResult"></div>
+    <p class="small dim savenote">手入力の文字は、「追加」を押すまでは保存されません。追加した品目名はこの端末内に保存されます。</p>
+    <div class="manualrow">
+      <label for="largeManual" class="bold" style="align-self:center">手入力</label>
+      <input id="largeManual" type="text" placeholder="一覧にない品目（例：食器棚）">
+      <button type="button" class="btn" id="largeManualAdd">追加</button>
+    </div>
+    <p class="small dim">上の「分別検索」で大型ごみの品目を見つけたときも、「申込ナビに追加」からここへ入れられます。スプリング入りソファー・ベッドマットレス、ピアノ、家電リサイクル品（テレビ・冷蔵庫・冷凍庫・洗濯機・エアコン・衣類乾燥機）は市では収集しません。自転車は申込み前に防犯登録の削除手続きが必要です。</p>
+
+    <h3 class="step">ステップ2　料金を計算する</h3>
+    <div id="largeList"></div>
+    <div id="largeTotal"></div>
+
+    <h3 class="step">ステップ3　希望収集日から申込み時期を逆算する</h3>
+    <label for="largeDesired" class="bold">出したい希望日</label>
+    <p class="small dim savenote">希望日はこの端末内に保存されます。外部には送信されません。</p>
+    <div style="margin-top:.5rem"><input id="largeDesired" type="date"></div>
+    <div id="largeGuideline"></div>
+
+    <h3 class="step">ステップ4　申し込んで出す</h3>
+    <ol>
+      <li>大型ごみ・せん定枝収集センターへ電話申込（平日8:45〜17:15、祝日も受付、1回10点まで）。住所・氏名・電話番号・品目・個数を伝えると、収集日・出す場所・受付番号が案内されます。</li>
+      <li>市内のスーパー・コンビニ等で手数料シール（1枚300円）を必要枚数分買う（1m以下は1点につき1枚、1mを超え2m以下は2枚）。</li>
+      <li>シールに受付番号を書いて見やすいところに貼り、収集日の朝8時45分までに案内された場所へ出す。立会いは不要です。</li>
+    </ol>
+    <div class="flexrow">
+      <a href="tel:0144753790" class="btn btn-solid" style="border:2px solid var(--accent)">申込電話 0144-75-3790</a>
+      <a href="https://www.city.tomakomai.hokkaido.jp/kurashi/gomi/dashikata/ogatagomi-yuryo.html" target="_blank" rel="noreferrer" class="btn">公式案内を開く</a>
+    </div>
+    <p class="small dim">目や耳の不自由な方はFAX（0144-71-3650）でも申し込めます。せん定枝は同じセンターへの電話申込で無料収集です。捨てる前に、ジモティーなどでの譲渡も公式に案内されています。</p>
+    <p class="small dim">料金・電話番号・受付時間の出典：苫小牧市公式（確認日 2026年12月12日）。申込期限は公式に定めの掲載がないため、推測せず目安として表示しています。公式で確認できないことは、上の公式案内・申込電話でご確認ください。</p>
+  </section>
+
+  <section class="card" id="moving" aria-label="引っ越しプラン">
+    <h2>引っ越しプラン</h2>
+    <p id="movingIntro">転出日・転入日を入れると、設定した地区の収集日から逆算して「いつまでに何のごみを出すか」と主な手続きを日付付きで表示します。どちらか一方だけでも使えます。</p>
+    <p class="small dim">転出日・転入日とチェック状態は、この端末内に保存されます。外部には送信されません。消去はページ上部の「保存した内容をすべて消去」からできます。</p>
+    <div class="daterow">
+      <div>
+        <label for="moveOut" class="bold">転出日（今の家を出る日）</label>
+        <div style="margin-top:.5rem"><input id="moveOut" type="date" style="width:100%"></div>
+      </div>
+      <div>
+        <label for="moveIn" class="bold">転入日（新しい家に入る日）</label>
+        <div style="margin-top:.5rem"><input id="moveIn" type="date" style="width:100%"></div>
+      </div>
+    </div>
+    <div id="movingResult"></div>
+    <p class="small dim">転出届・転入届・転居届の期限は、転出・転入（転居）した日から14日目が期限です。14日目が市役所の休日（土曜・日曜・国民の祝日・年末年始12月29日〜1月3日）に当たる場合は、翌開庁日を期限として表示します。祝日の判定は2026年・2027年分に対応しています（それ以外の年は土日・年末年始のみで判定するため、祝日は公式でご確認ください）。</p>
+    <p class="small dim">転出届・転入届・転居届の期限と収集日の出典：苫小牧市公式（確認日 2026年12月12日）。それ以外の手続きの期限は公式で一律に確認できないため「窓口・公式ページで確認」と表示しています。住所変更の窓口は市役所1階窓口サービス課ほか（平日8時45分〜17時15分、年末年始・祝日を除く）、問い合わせ 0144-32-6297。日付とチェック状態は、この端末内に保存されます。外部には送信されません。</p>
+  </section>
+
+  <section class="card" id="official" aria-label="公式情報" style="margin-bottom:0">
+    <h2>公式情報</h2>
+    <p class="small dim">収集日は苫小牧市公式ごみ収集カレンダー（2026年4月〜2027年3月）、分別は公式分別検索表に基づきます。この共有用ページは自動更新されません。再共有されるまでデータ時点の内容が表示され、公式情報の自動確認とホーム画面ウィジェットもありません。選んだ地区・大型ごみ申込リスト・希望日・引っ越しの日付・チェック状態は、この端末内に保存されます。外部には送信されません。</p>
+    <p class="updatemeta small" id="updateMetaFooter">最終更新：2026年12月12日 20:23（ページ）／データ時点：2026年12月12日（時刻は未確認）</p>
+    <ul class="links" id="officialLinks"></ul>
+    <p class="small dim">問い合わせ：ゼロごみ推進課 0144-55-4077／大型ごみ・せん定枝収集センター 0144-75-3790。収集日・分別は変更される場合があります。迷ったら公式ページでご確認ください。</p>
+    <p class="dim" style="font-size:.75rem" id="dataMeta"></p>
+  </section>
+
+  <footer class="sitefooter" aria-label="運営・免責">
+    <p>運営：苫小牧生活ナビ（苫小牧市等の公的機関とは関係のない非公式ページです）。</p>
+    <p class="updatemeta" id="updateMetaSiteFooter">最終更新：2026年12月12日 20:23（ページ）／データ時点：2026年12月12日（時刻は未確認）</p>
+    <p>掲載情報はデータ時点のもので正確性・網羅性を保証しません。この共有用ページは自動更新されません。最新の公式情報でご確認ください。</p>
+    <div class="clearrow">
+      <button type="button" class="clearbtn js-clear-saved">保存した内容をすべて消去</button>
+      <span class="small bold storage-status" aria-live="polite"></span>
+    </div>
+    <p>訂正・削除、権利に関するご連絡は苫小牧生活ナビのSNSアカウントのDMへお願いします。</p>
+    <p>※このページはブラウザで開くWebアプリです。インストールは不要ですが、利用にはインターネット接続が必要です（通信料はご利用者様のご負担となります）。圏外・機内モードでは使えません。</p>
+  </footer>
+</main>
+<script>
+"use strict";
+/* 再構築時は PAGE_UPDATED_AT を実際の再構築時刻（日本時間、YYYY年M月D日 HH:MM）に更新する。
+   DATA_AS_OF はデータを実際に確認した日付のみ。確認時刻が不明な場合は時刻を付けない。 */
+var PAGE_UPDATED_AT="2026年12月12日 20:23";
+var DATA_AS_OF="2026年12月12日（時刻は未確認）";
+var DATA = {"towns":[{"name":"青葉町","pattern":11},{"name":"明野新町","pattern":3},{"name":"明野元町","pattern":4},{"name":"あけぼの町","pattern":5},{"name":"旭町","pattern":10},{"name":"有明町","pattern":11},{"name":"泉町","pattern":8},{"name":"一本松町","pattern":5},{"name":"糸井鉄南","pattern":11},{"name":"糸井鉄北（280番地～353番地・400番地～）","pattern":15},{"name":"糸井鉄北（370番地～399番地）","pattern":16},{"name":"入船町","pattern":5},{"name":"植苗","pattern":1},{"name":"有珠の沢町","pattern":14},{"name":"ウトナイ北","pattern":1},{"name":"ウトナイ南","pattern":1},{"name":"永福町","pattern":12},{"name":"王子町","pattern":10},{"name":"大町","pattern":10},{"name":"音羽町","pattern":5},{"name":"表町","pattern":10},{"name":"柏木町","pattern":16},{"name":"春日町","pattern":7},{"name":"川沿町","pattern":16},{"name":"木場町","pattern":7},{"name":"錦西町","pattern":19},{"name":"啓北町","pattern":14},{"name":"小糸井町","pattern":11},{"name":"光洋町","pattern":12},{"name":"寿町","pattern":10},{"name":"幸町","pattern":11},{"name":"栄町","pattern":10},{"name":"桜木町","pattern":13},{"name":"桜坂町","pattern":15},{"name":"三光町","pattern":4},{"name":"汐見町","pattern":10},{"name":"清水町","pattern":7},{"name":"しらかば町","pattern":13},{"name":"白金町","pattern":11},{"name":"新開町","pattern":4},{"name":"新富町","pattern":12},{"name":"新中野町","pattern":6},{"name":"新明町","pattern":5},{"name":"末広町","pattern":6},{"name":"澄川町","pattern":17},{"name":"住吉町","pattern":7},{"name":"青雲町","pattern":17},{"name":"大成町","pattern":11},{"name":"高丘東","pattern":8},{"name":"高砂町","pattern":10},{"name":"拓勇西町","pattern":2},{"name":"拓勇東町","pattern":2},{"name":"樽前","pattern":19},{"name":"東開町","pattern":5},{"name":"ときわ町","pattern":17},{"name":"豊川町1丁目","pattern":14},{"name":"豊川町2.3.4丁目","pattern":15},{"name":"錦岡","pattern":19},{"name":"※うぐいす団地","pattern":19},{"name":"錦町","pattern":10},{"name":"日新町","pattern":15},{"name":"沼ノ端","pattern":5},{"name":"沼ノ端中央","pattern":1},{"name":"のぞみ町","pattern":18},{"name":"花園町","pattern":15},{"name":"浜町","pattern":11},{"name":"はまなす町","pattern":16},{"name":"日の出町","pattern":5},{"name":"日吉町","pattern":12},{"name":"双葉町","pattern":5},{"name":"船見町","pattern":5},{"name":"北栄町","pattern":1},{"name":"北星町","pattern":19},{"name":"北光町","pattern":11},{"name":"本幸町","pattern":11},{"name":"本町","pattern":11},{"name":"松風町","pattern":14},{"name":"美沢","pattern":1},{"name":"美園町","pattern":8},{"name":"緑町","pattern":10},{"name":"港町","pattern":10},{"name":"美原町","pattern":17},{"name":"宮の森町","pattern":16},{"name":"宮前町","pattern":18},{"name":"見山町","pattern":14},{"name":"明徳町","pattern":18},{"name":"もえぎ町","pattern":18},{"name":"元中野町","pattern":6},{"name":"元町","pattern":11},{"name":"矢代町","pattern":11},{"name":"柳町","pattern":5},{"name":"山手町","pattern":11},{"name":"弥生町","pattern":11},{"name":"勇払","pattern":1},{"name":"若草町","pattern":10}],"patterns":{"1":"CNB..PB.GB..PBC.B..PB.GB..PB.GB..PBCNB..PB.GB..PBC.B..PB.GB..PBCNB..PB.GB..PBC.B..PB.GB..PBCNB..PB.GB..PBC.B..PB.GB..PB.GB..PBCNB..PB.GB..PBC.B..PB.GB..PBCNB..PB.GB..PBC.B..PB.GB..PB.NB..PBCGB..PB..B..PBCGB..PB.GB..PBCNB..PB.GB..PBC.B..PB.GB..PBCNB..PB.GB..PBC.B..PB.GB..PB.....PBCNB..PB.GB..PBC.B..PB.GB..PBCNB..PB.GB..PBC.B..PB.GB..PBCNB..PB.GB..PBC.B..PB.GB..PB.","2":"..B..PBCGB..PB.NB..PBCGB..PB.GB..PB..B..PBCGB..PB.NB..PBCGB..PB..B..PBCGB..PB.NB..PBCGB..PB..B..PBCGB..PB.NB..PBCGB..PB.GB..PB..B..PBCGB..PB.NB..PBCGB..PB..B..PBCGB..PB.NB..PBCGB..PB..B..PB.GB..PBCNB..PB.GB..PBCGB..PB..B..PBCGB..PB.NB..PBCGB..PB..B..PBCGB..PB.NB..PBCGB..PB.....PB..B..PBCGB..PB.NB..PBCGB..PB..B..PBCGB..PB.NB..PBCGB..PB..B..PBCGB..PB.NB..PBCGB..PB.","3":"CPB...B.PB..GBCPB...BNPB..GB.PB...BCPB..GB.PB...BCPB..GBNPB...BCPB..GB.PB...BCPB..GBNPB..GBCPB...B.PB..GBCPB...BNPB..GB.PB...BCPB..GB.PB...BCPB..GBNPB..GBCPB...B.PB..GBCPB...BNPB..GB.PB...BCPB..GB.PB...BCPB..GBNPB...BCPB..GB.PB...BCPB..GBNPB..GBCPB...B.PB..GBCPB...BNPB..GB......BCPB..GB.PB...BCPB..GBNPB...BCPB..GB.PB...BCPB..GBNPB...BCPB..GB.PB...BCPB..GBNPB..GB.","4":".PB..CBNPB..GB.PB..CB.PB..GB.PB..CB.PB..GBNPB..CB.PB..GB.PB..CB.PB..GBNPB..CB.PB..GB.PB..GB.PB..CBNPB..GB.PB..CB.PB..GB.PB..CB.PB..GBNPB..CB.PB..GB.PB..GB.PB..CBNPB..GB.PB..CB.PB..GB.PB..CB.PB..GBNPB..CB.PB..GB.PB..CB.PB..GBNPB..CB.PB..GB.PB..GB.PB..CBNPB..GB.PB..CB.PB..GB.....CB.PB..GBNPB..CB.PB..GB.PB..CB.PB..GBNPB..CB.PB..GB.PB..CB.PB..GBNPB..CB.PB..GB.PB..GB.","5":".BP..BNGBP..BC.BP..B.GBP..BCGBP..BN.BP..BCGBP..B..BP..BCGBP..BN.BP..BCGBP..B..BP..BCGBP..B..BP..BNGBP..BC.BP..B.GBP..BCGBP..BN.BP..BCGBP..B..BP..BCGBP..BN.BP..BCGBP..B..BP..BCGBP..B.GBP..BN.BP..BCGBP..B..BP..BCGBP..BN.BP..BCGBP..B..BP..BCGBP..BN.BP..BCGBP..B..BP..BCGBP..B......BN.BP..BCGBP..B..BP..BCGBP..BN.BP..BCGBP..B..BP..BCGBP..BN.BP..BCGBP..B..BP..BCGBP..B.G","6":"CBP..B.GBP..B.CBP..BNGBP..B.GBP..B.CBP..B.GBP..BNCBP..B.GBP..B.CBP..B.GBP..BNCBP..B.GBP..B.CBP..B.GBP..B.CBP..BNGBP..B.GBP..B.CBP..B.GBP..BNCBP..B.GBP..B.CBP..B.GBP..BNCBP..B.GBP..B.GBP..B.CBP..B.GBP..BNCBP..B.GBP..B.CBP..B.GBP..BNCBP..B.GBP..B.CBP..B.GBP..BNCBP..B.GBP..B......B.CBP..B.GBP..BNCBP..B.GBP..B.CBP..B.GBP..BNCBP..B.GBP..B.CBP..B.GBP..BNCBP..B.GBP..B.G","7":"PGB..CBPNB...BPGB..CBP.B...BPGB..CBPGB...BPNB..CBPGB...BP.B..CBPGB...BPNB..CBPGB...BP.B...BPGB..CBPNB...BPGB..CBP.B...BPGB..CBPGB...BPNB..CBPGB...BP.B...BPGB..CBPNB...BPGB..CBP.B...BPGB..CBPNB...BPGB..CBP.B...BPGB..CBPGB...BPNB..CBPGB...BP.B...BPGB..CBPNB...BPGB..CBP.B...B.....CBPGB...BPNB..CBPGB...BP.B..CBPGB...BPNB..CBPGB...BP.B..CBPGB...BPNB..CBPGB...BP.B...BP","8":"PGB...BP.B..CBPGB...BPNB..CBPGB...BPGB..CBP.B...BPGB..CBPNB...BPGB..CBP.B...BPGB..CBPNB...BPGB...BP.B..CBPGB...BPNB..CBPGB...BPGB..CBP.B...BPGB..CBPNB...BPGB...BP.B..CBPGB...BPNB..CBPGB...BP.B..CBPGB...BPNB..CBPGB...BPGB..CBP.B...BPGB..CBPNB...BPGB...BP.B..CBPGB...BPNB..CB......BPGB..CBP.B...BPGB..CBPNB...BPGB..CBP.B...BPGB..CBPNB...BPGB..CBP.B...BPGB..CBPNB...BP","10":"PGB...BPCB...BPGB...BPCB..NBPGB...BPGB...BPCB...BPGB..NBPCB...BPGB...BPCB...BPGB..NBPCB...BPGB...BPCB...BPGB...BPCB..NBPGB...BPGB...BPCB...BPGB..NBPCB...BPGB...BPCB...BPGB...BPCB..NBPGB...BPCB...BPGB...BPCB..NBPGB...BPGB...BPCB...BPGB..NBPCB...BPGB...BPCB...BPGB...BPCB..NB......BPGB...BPCB...BPGB..NBPCB...BPGB...BPCB...BPGB..NBPCB...BPGB...BPCB...BPGB..NBPCB...BP","11":"PGB...BPCB..NBPGB...BPCB...BPGB...BPGB..NBPCB...BPGB...BPCB...BPGB..NBPCB...BPGB...BPCB...BPGB...BPCB..NBPGB...BPCB...BPGB...BPGB..NBPCB...BPGB...BPCB...BPGB...BPCB..NBPGB...BPCB...BPGB...BPCB..NBPGB...BPCB...BPGB...BPGB..NBPCB...BPGB...BPCB...BPGB...BPCB..NBPGB...BPCB...B......BPGB..NBPCB...BPGB...BPCB...BPGB..NBPCB...BPGB...BPCB...BPGB..NBPCB...BPGB...BPCB...BP","12":".PB...BCPB..GB.PB..NBCPB..GB.PB...B.PB..GBCPB..NB.PB..GBCPB...B.PB..GBCPB..NB.PB..GBCPB..GB.PB...BCPB..GB.PB..NBCPB..GB.PB...B.PB..GBCPB..NB.PB..GBCPB..GB.PB...BCPB..GB.PB..NBCPB..GB.PB...B.PB..GBCPB..NB.PB..GBCPB...B.PB..GBCPB..NB.PB..GBCPB..GB.PB...BCPB..GB.PB..NBCPB..GB......B.PB..GBCPB..NB.PB..GBCPB...B.PB..GBCPB..NB.PB..GBCPB...B.PB..GBCPB..NB.PB..GBCPB..GB.","13":"CPB..NB.PB..GBCPB...B.PB..GB.PB..NBCPB..GB.PB...BCPB..GB.PB..NBCPB..GB.PB...BCPB..GB.PB..GBCPB..NB.PB..GBCPB...B.PB..GB.PB..NBCPB..GB.PB...BCPB..GB.PB..GBCPB..NB.PB..GBCPB...B.PB..GB.PB..NBCPB..GB.PB...BCPB..GB.PB..NBCPB..GB.PB...BCPB..GB.PB..GBCPB..NB.PB..GBCPB...B.PB..GB.....NBCPB..GB.PB...BCPB..GB.PB..NBCPB..GB.PB...BCPB..GB.PB..NBCPB..GB.PB...BCPB..GB.PB..GB.","14":"NBG..BPCB...BP.BG..BPCB...BP.BG..BPNB...BPCBG..BP.B...BPCBG..BPNBG..BPCB...BP.BG..BPCB...BPNBG..BPCB...BP.BG..BPCB...BP.BG..BPNBG..BPCB...BP.BG..BPCB...BPNBG..BPCB...BP.BG..BPCB...BP.BG..BPNB...BPCBG..BP.B...BPCBG..BPNBG..BPCB...BP.BG..BPCB...BPNBG..BPCB...BP.BG..BPCB...BP.....BPNBG..BPCB...BP.BG..BPCB...BPNBG..BPCB...BP.BG..BPCB...BPNBG..BPCB...BP.BG..BPCB...BP.","15":"NBG..BP.BC..BP.BG..BP.BC..BP.BG..BPNBC..BP.BG..BP.BC..BP.BG..BPNBG..BP.BC..BP.BG..BP.BC..BPNBG..BP.BC..BP.BG..BP.BC..BP.BG..BPNBG..BP.BC..BP.BG..BP.BC..BPNBG..BP.BC..BP.BG..BP.BC..BP.BG..BPNBC..BP.BG..BP.BC..BP.BG..BPNBG..BP.BC..BP.BG..BP.BC..BPNBG..BP.BC..BP.BG..BP.BC..BP.....BPNBG..BP.BC..BP.BG..BP.BC..BPNBG..BP.BC..BP.BG..BP.BC..BPNBG..BP.BC..BP.BG..BP.BC..BP.","16":".BG..BP.BC..BPNBG..BP.BC..BP.BG..BP.BC..BP.BG..BPNBC..BP.BG..BP.BG..BP.BC..BPNBG..BP.BC..BP.BG..BP.BC..BPNBG..BP.BC..BP.BG..BP.BG..BP.BC..BPNBG..BP.BC..BP.BG..BP.BC..BPNBG..BP.BC..BP.BG..BP.BC..BP.BG..BPNBC..BP.BG..BP.BG..BP.BC..BPNBG..BP.BC..BP.BG..BP.BC..BPNBG..BP.BC..BP.....BP.BG..BP.BC..BPNBG..BP.BC..BP.BG..BP.BC..BPNBG..BP.BC..BP.BG..BP.BC..BPNBG..BP.BC..BP.","17":".B...BPGBC..BPNB...BPGBC..BPGB...BP.BC..BPGB...BPNBC..BPGB...BP.B...BPGBC..BPNB...BPGBC..BP.B...BPGBC..BPNB...BPGBC..BPGB...BP.B...BPGBC..BPNB...BPGBC..BP.B...BPGBC..BPNB...BPGBC..BPGB...BP.BC..BPGB...BPNBC..BPGB...BP.B...BPGBC..BPNB...BPGBC..BP.B...BPGBC..BPNB...BPGBC..BP.....BP.B...BPGBC..BPNB...BPGBC..BP.B...BPGBC..BPNB...BPGBC..BP.B...BPGBC..BPNB...BPGBC..BPG","18":".BP..BCGBP..B..BP..BCGBP..BNGBP..BC.BP..B.GBP..BC.BP..BNGBP..BC.BP..B.GBP..BC.BP..BNGBP..B..BP..BCGBP..B..BP..BCGBP..BNGBP..BC.BP..B.GBP..BC.BP..BNGBP..BC.BP..B.GBP..BC.BP..BNGBP..B.GBP..BC.BP..B.GBP..BC.BP..BNGBP..BC.BP..B.GBP..BC.BP..BNGBP..BC.BP..B.GBP..BC.BP..BNGBP..B......BC.BP..B.GBP..BC.BP..BNGBP..BC.BP..B.GBP..BC.BP..BNGBP..BC.BP..B.GBP..BC.BP..BNGBP..B.G","19":"CBP..B.GBP..BNCBP..B.GBP..B.GBP..B.CBP..BNGBP..B.CBP..B.GBP..B.CBP..BNGBP..B.CBP..B.GBP..B.CBP..B.GBP..BNCBP..B.GBP..B.GBP..B.CBP..BNGBP..B.CBP..B.GBP..B.CBP..BNGBP..B.CBP..B.GBP..B.GBP..B.CBP..BNGBP..B.CBP..B.GBP..B.CBP..BNGBP..B.CBP..B.GBP..B.CBP..BNGBP..B.CBP..B.GBP..B......B.CBP..BNGBP..B.CBP..B.GBP..B.CBP..BNGBP..B.CBP..B.GBP..B.CBP..BNGBP..B.CBP..B.GBP..B.G"},"items":[["ペットボトル","","資源","中をすすいで、キャップとラベルは「プラスチック」へ"],["びん","飲料・食品用","資源","中をすすぐ。割れたびんは「燃やせないごみ」"],["モバイルバッテリー","","有害ごみ","「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["アイロン","コンセントタイプ、バッテリーを外せるタイプ","燃やせないごみ","回収拠点 あり バッテリーは有害ごみ"],["アイロン","バッテリーを外せないタイプ","有害ごみ","「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["アイロン台","","大型ごみ",""],["アクリル板","","プラスチック",""],["アコーディオンカーテン","","大型ごみ",""],["アダプター（電源用）","","燃やせないごみ","回収拠点 あり"],["圧縮袋","","プラスチック","50㎝以内にする"],["圧力鍋","","燃やせないごみ","回収拠点 あり"],["油","廃食油","燃やせるごみ","回収拠点 あり"],["油（食用以外の廃油）","エンジンオイル等","燃やせるごみ","凝固剤で固める ☆液体は収集できません"],["油こし紙","","燃やせるごみ",""],["油こし容器（金属製）","","燃やせないごみ",""],["油取り紙","","燃やせるごみ",""],["網戸","","大型ごみ","☆2枚まで1点（大きさにより料金が異なる）"],["網戸の網 （グラスファイバー製）","","燃やせないごみ",""],["網戸の網・ ゴムパッキン","","燃やせるごみ",""],["アルバム","","燃やせるごみ","金属は取り外して「燃やせないごみ」へ"],["アルミサッシ","","大型ごみ","☆2枚まで1点"],["アルミ製容器","鍋焼きうどん等","燃やせるごみ",""],["アルミホイル","","燃やせるごみ",""],["アルミマット","","燃やせるごみ","指定袋に入らないものは大型ごみ"],["安全靴","","燃やせないごみ",""],["安全ピン","","燃やせないごみ","紙などで包み「キケン」と書く"],["アンテナ","","大型ごみ","指定袋に入るものは「燃やせないごみ」"],["アンテナコード","","燃やせないごみ","回収拠点 あり"],["アンプ","コンセントタイプ、バッテリーを外せるタイプ","燃やせないごみ","回収拠点 あり 電池・バッテリーは有害ごみ"],["アンプ","バッテリーを外せないタイプ","有害ごみ","「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["ETC機器","","燃やせないごみ","回収拠点 あり"],["衣装ケース","一段式","大型ごみ","☆2個まで1点"],["衣装ケース","多段式","大型ごみ","☆1個で1点"],["石類","石、コンクリート、レンガ、など","燃やせないごみ","他のごみと別の指定袋で出す"],["いす・座いす","","大型ごみ","スプリングの入っていないもの"],["いす・ソファー","スプリング入り","収集しません","収集運搬業許可業者 に依頼"],["一輪車","作業用、遊具","大型ごみ",""],["一升瓶","","資源",""],["一斗缶","","燃やせないごみ",""],["イヤホン","有線","燃やせないごみ","回収拠点 あり"],["イヤホン","ワイヤレス","有害ごみ","「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["イヤリング・ピアス","","燃やせないごみ",""],["衣類","","燃やせるごみ","回収拠点 あり"],["衣類乾燥機","家電リサイクル法対象","収集しません","収集運搬業許可業者 に依頼"],["入れ歯","","燃やせるごみ",""],["色紙","いろがみ・しきし","紙類","金色・銀色の色紙は「燃やせるごみ」"],["インクカートリッジ","","燃やせないごみ","店頭回収あり"],["インクジェット紙","","紙類",""],["インターホン","","燃やせないごみ","回収拠点 あり 電池は有害ごみ"],["ウィンドブレーカー","","燃やせるごみ","回収拠点 あり"],["植木ハサミ","","燃やせないごみ","紙などで包み「キケン」と書く"],["ウエストポーチ","","燃やせるごみ",""],["ウォーターサーバー","本体","大型ごみ","フロン使用のものはメーカー・取扱店に依頼"],["ウォーターサーバー","ボトル","資源","メーカー回収を確認 PETマークなしは「プラスチック」へ"],["ウォッシャー液","容器","プラスチック","軽くすすぐ"],["浮き輪","ビニール製","プラスチック","プラスチック単体のもの"],["ウッドカーペット","","大型ごみ","2m以上のものは収集対象外"],["腕時計","","燃やせないごみ","電池・バッテリーは有害ごみ"],["腕時計","電池・バッテリーを外せないタイプ","有害ごみ","「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["ウレタンマット","","大型ごみ","☆2組まで1点 1ｍ以内に折りたたみ縛る"],["運動靴","","燃やせるごみ",""],["エアーポンプ","水槽用","燃やせないごみ",""],["エアコン","家電リサイクル法対象","収集しません","収集運搬業許可業者 に依頼"],["S字フック","","燃やせないごみ","プラスチック単体のものは「プラスチック」へ"],["SDカード","","燃やせないごみ",""],["枝","","燃やせるごみ","申込により無料収集"],["枝切り鋏","","燃やせないごみ","指定袋に入らないものは大型ごみ 紙で包み「キケン」と書く"],["エプロン","","燃やせるごみ","回収拠点 あり"],["絵本","","紙類",""],["MD（ミニディスク）","","燃やせないごみ",""],["LED電球","","燃やせないごみ",""],["塩化カルシウム","","燃やせるごみ",""],["塩化ビニール管","","プラスチック",""],["縁台","","大型ごみ",""],["延長コード","","燃やせないごみ","回収拠点 あり"],["えんぴつ","","燃やせるごみ",""],["えんぴつ削り","","燃やせないごみ",""],["オイル","オイルエレメント","燃やせないごみ",""],["オイル","オイル缶","燃やせないごみ","中身が空のもの"],["大型クッション・抱き枕","","大型ごみ",""],["オーディオ機器","","大型ごみ","回収拠点 あり"],["オーディオラック","","大型ごみ",""],["オートバイ","","収集しません","廃棄二輪車取扱店に依頼"],["オーブントースター","","燃やせないごみ","回収拠点 あり"],["置き型IHコンロ","","燃やせないごみ","回収拠点 あり"],["おしゃぶり","","燃やせるごみ",""],["落ち葉","","燃やせるごみ","ボランティア清掃のものは無料"],["斧","","燃やせないごみ","紙で包み「キケン」と書く"],["帯","","燃やせるごみ",""],["おまる","","燃やせないごみ",""],["おむつ","","燃やせるごみ","「燃やせるごみ」の日に、透明・半透明の別袋で出す 汚物はトイレに流す"],["おむつ","おむつカバー","燃やせるごみ",""],["おりがみ","","紙類","金色・銀色の折り紙は「燃やせるごみ」"],["折り込み広告","","紙類",""],["オルガン","","大型ごみ",""],["オルゴール","","燃やせないごみ",""],["温度計","","燃やせないごみ",""],["カーオーディオ","","燃やせないごみ","回収拠点 あり"],["カーテン","布・化学繊維","燃やせるごみ","回収拠点 あり"],["カーテン","ビニール","プラスチック","50cm以内にする 金属は取り外す"],["ガーデンフェンス","50cmを超えるもの","大型ごみ",""],["カーテンレール","","大型ごみ","☆大半が棒状及び管状の品目をまとめて1点"],["カード類","クレジットカード等","燃やせるごみ",""],["カーナビ機器","","燃やせないごみ","回収拠点 あり"],["カーペット","","大型ごみ","☆1m以内に折りたたみ縛る"],["カーペット","タイルカーペット","燃やせるごみ",""],["カーペット","電気カーペット","燃やせないごみ",""],["カーペットローラー","粘着テープ","燃やせるごみ",""],["カーペットローラー","本体","燃やせないごみ",""],["カーボン紙","","紙類",""],["貝殻","","燃やせるごみ",""],["介護用ベッド","スプリングが入っていないもの","大型ごみ",""],["介護用ポータブルトイレ","本体","燃やせないごみ",""],["懐中電灯","電池・バッテリーを外せるタイプ","燃やせないごみ","回収拠点 あり 電池・バッテリーは有害ごみ"],["懐中電灯","電池・バッテリーを外せないタイプ","有害ごみ","「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["懐中時計","","燃やせないごみ","電池・バッテリーは有害ごみ"],["紙ねんど","","燃やせるごみ",""],["買い物かご","プラスチック製","プラスチック",""],["カイロ","使い捨て","燃やせるごみ",""],["カイロ","金属製","燃やせないごみ",""],["カイロ","充電式","有害ごみ","「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["鏡","","燃やせないごみ","紙などで包み「キケン」と書く"],["鍵","","燃やせないごみ",""],["かき氷機","","燃やせないごみ",""],["学習机","","大型ごみ","☆1セット（机・そで・棚）で1点"],["掛け軸","","燃やせるごみ",""],["傘","","大型ごみ","☆大半が棒状及び管状の品目をまとめて1点"],["傘","折りたたみ","燃やせないごみ",""],["火災報知器","家庭用","燃やせないごみ","電池は有害ごみ"],["加湿器","コンセントタイプ、電池・バッテリーを外せるタイプ","燃やせないごみ","回収拠点 あり 電池・バッテリーは有害ごみ"],["加湿器","電池・バッテリーを外せないタイプ","有害ごみ","「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["ガス缶・カセットボンベ","","有害ごみ","使い切り 「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["ガスホース","ゴム製","燃やせるごみ",""],["ガスボンベ","プロパン","収集しません","取扱店に依頼"],["ガス湯沸かし器","","燃やせないごみ",""],["ガスコンロ ガステーブル","","大型ごみ",""],["カセットコンロ","","燃やせないごみ",""],["カセットテープ","","燃やせるごみ",""],["カセットデッキ","","燃やせないごみ","回収拠点 あり"],["ガソリン","","収集しません","取扱店に依頼"],["ガソリン","携帯缶","燃やせないごみ","中身を空にする"],["カタログ類","","紙類",""],["活性炭","","燃やせるごみ",""],["カッター","","燃やせないごみ","紙などで包み「キケン」と書く"],["蚊取り線香","","燃やせるごみ",""],["蚊取り線香","電気式","燃やせないごみ","回収拠点 あり 電池・バッテリーは有害ごみ"],["金網","","燃やせないごみ",""],["かなづち","","燃やせないごみ","他のごみと別の指定袋で出す"],["画板","","大型ごみ",""],["画びょう 押しピン","","燃やせないごみ","紙などで包み「キケン」と書く"],["壁紙","","紙類",""],["釜","","燃やせないごみ",""],["鎌","","燃やせないごみ","紙などで包み「キケン」と書く"],["紙","汚れたもの","燃やせるごみ",""],["紙","きれいなもの","紙類",""],["紙コップ・紙皿","","紙類","汚れたものは「燃やせるごみ」"],["カミソリ","","燃やせないごみ","紙などで包み「キケン」と書く"],["紙パック","飲料用","資源","軽くすすぐ"],["紙袋","","紙類",""],["ガムテープ 粘着テープ ビニールテープ","","燃やせるごみ",""],["カメラ・デジタルカメラ","","燃やせないごみ","回収拠点 あり 電池・バッテリーは有害ごみ"],["カメラ・デジタルカメラ","フィルム","燃やせないごみ",""],["カメラ・デジタルカメラ","ネガ","プラスチック",""],["カメラのバッテリー","","有害ごみ","「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["画用紙","","紙類",""],["カラーコーン","","大型ごみ",""],["カラーボックス","","大型ごみ",""],["ガラス","","燃やせないごみ","紙などで包み「キケン」と書く"],["瓦礫","がれき","燃やせないごみ","他のごみとは混ぜないで別の指定袋で出す"],["カレンダー","","紙類","金属は取り外して「燃やせないごみ」"],["革製品","衣類、小物等","燃やせるごみ",""],["瓦","","燃やせないごみ",""],["缶","飲食用","資源","軽くすすぐ"],["缶","オイル・ペンキ等","燃やせないごみ","中身を空にする"],["缶","スプレー缶","有害ごみ","使い切り 「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["缶","錆びた缶","燃やせないごみ",""],["換気扇","","燃やせないごみ",""],["換気扇","交換用フィルター","燃やせるごみ","金属の付いているものは「燃やせないごみ」へ"],["缶切り","","燃やせないごみ","紙で包み「キケン」と書く"],["緩衝材","プチプチ","プラスチック",""],["緩衝材","紙製","紙類",""],["乾燥剤","","燃やせるごみ",""],["缶詰","容器（缶）","資源","軽くすすぐ"],["缶詰","ふた（金属製）","資源","軽くすすぐ"],["観葉植物 植木 鉢植え","","燃やせるごみ",""],["木","樹木の幹、枝","燃やせるごみ","直径12cm以下、 長さ50cm以下のもの"],["木","せん定枝","燃やせるごみ","申込により無料収集"],["キーボード","楽器","大型ごみ",""],["キーボード","パソコン、ワープロ用","燃やせないごみ","回収拠点 あり"],["ギター","","大型ごみ","☆ギター・ケースで1点"],["木づち","","燃やせるごみ",""],["キッチンタイマー","","燃やせないごみ","電池は有害ごみ"],["着物、浴衣","","燃やせるごみ",""],["脚立","","燃やせないごみ","指定袋に入らないものは大型ごみ"],["キャリアー","","大型ごみ",""],["キャンプ・アウトドア用品","いす付きテーブル","大型ごみ",""],["キャンプ・アウトドア用品","テント・タープ類","燃やせないごみ",""],["急須","","燃やせないごみ",""],["牛乳","容器（びん）","資源","軽くすすぐ"],["牛乳","紙パック","資源","集団回収 あり 軽くすすいで開いてひもで縛る"],["牛乳","容器（プラスチック）","プラスチック","軽くすすぐ"],["教科書","","紙類",""],["鏡台 ドレッサー","","大型ごみ",""],["霧吹き","プラスチック製","プラスチック",""],["金庫","耐火金庫","収集しません","収集運搬業許可業者 に依頼"],["金庫","手提げ金庫","燃やせないごみ",""],["金属製品","","燃やせないごみ",""],["空気入れ","","燃やせないごみ",""],["空気清浄機","コンセントタイプ、電池・バッテリーを外せるタイプ","燃やせないごみ","回収拠点 あり 電池・バッテリーは有害ごみ"],["空気清浄機","電池・バッテリーを外せないタイプ","有害ごみ","「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["空気清浄機","交換用フィルター","燃やせるごみ",""],["クーラーボックス","","燃やせないごみ","指定袋に入らないものは大型ごみ"],["くぎ・ネジ","","燃やせないごみ","紙などで包み「キケン」と書く"],["草刈り機","エンジン付き","大型ごみ",""],["草・草花","","燃やせるごみ","ボランティア清掃のものは無料"],["薬","医薬品","燃やせるごみ",""],["果物ナイフ","","燃やせないごみ","紙などで包み「キケン」と書く"],["口紅の容器","","プラスチック",""],["くつ","スニーカー・革靴・長靴","燃やせるごみ","金属が付属しているものは「燃やせないごみ」"],["くつ","靴の中敷き","燃やせるごみ",""],["靴下","","燃やせるごみ",""],["クッション","本体、カバー","燃やせるごみ",""],["グラスウール","","燃やせないごみ",""],["クラフト紙","","紙類",""],["クリアファイル","","プラスチック",""],["クリーニングのビニールカバー","","プラスチック",""],["クリスタルガラス","","燃やせないごみ",""],["クリスマスツリー","","大型ごみ",""],["クリスマスツリー","電飾（飾り）","燃やせないごみ",""],["クリップ","金属製","燃やせないごみ",""],["クリップペンシル","","燃やせるごみ",""],["車いす","","大型ごみ",""],["車のホイール","","燃やせないごみ","アルミ製のものは 集団回収 へ"],["クレヨン","","燃やせるごみ",""],["グロー球","グローランプ","燃やせないごみ",""],["グローブ","バイク用などの革製、野球用","燃やせるごみ",""],["蛍光管","","燃やせないごみ","回収拠点 あり"],["蛍光ペン","","燃やせるごみ",""],["珪藻土マット","","燃やせないごみ",""],["携帯電話","","燃やせないごみ","回収拠点 あり バッテリーは有害ごみ"],["ゲーム機・コントローラー","電池・バッテリーを外せるタイプ","燃やせないごみ","回収拠点 あり"],["ゲーム機・コントローラー","電池・バッテリーを外せないタイプ","有害ごみ","「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["ゲームソフト","ROMカセット","燃やせないごみ","回収拠点 あり"],["ゲームソフト","CD・DVD","プラスチック",""],["毛皮","","燃やせるごみ",""],["消しゴム","","燃やせるごみ",""],["下駄","","燃やせるごみ",""],["下駄箱","","大型ごみ",""],["ケチャップ・マヨネーズの容器","","プラスチック","軽くすすぐ"],["血圧計","デジタル式","燃やせないごみ","回収拠点 あり 電池・バッテリーは有害ごみ"],["血圧計","水銀式","有害ごみ","「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["毛抜き","","燃やせないごみ",""],["鍵盤ハーモニカ","","燃やせないごみ",""],["剣山","","燃やせないごみ","紙などで包み「キケン」と書く"],["顕微鏡","","燃やせないごみ",""],["鯉のぼり","一式","大型ごみ",""],["高圧洗浄機","家庭用","燃やせないごみ","指定袋に入らないものは大型ごみ"],["工具類","ペンチ、スパナ、ハンマーなど","燃やせないごみ","他のごみとは混ぜないで別の有料指定ごみ袋で出す"],["ゴーグル","","燃やせるごみ",""],["コードリール","","燃やせないごみ",""],["コード類","","燃やせないごみ",""],["コードレス電話","","燃やせないごみ","回収拠点 あり 電池・バッテリーは有害ごみ"],["コーヒー","カプセル","プラスチック",""],["コーヒー","紙フィルター","燃やせるごみ",""],["コーヒーメーカー","","燃やせないごみ","回収拠点 あり 電池・バッテリーは有害ごみ"],["氷枕","","燃やせるごみ","金属は取り外す"],["黒板","","燃やせないごみ","指定袋に入らないものは大型ごみ"],["黒板消し","","燃やせるごみ",""],["ござ","","燃やせるごみ",""],["コタツテーブル","","大型ごみ",""],["コタツ毛布","","燃やせるごみ",""],["コピー用紙","","紙類",""],["ゴム製品","","燃やせるごみ",""],["ゴムホース","","燃やせるごみ",""],["ゴムボート","","大型ごみ",""],["コルク・コルクマット","","燃やせるごみ",""],["コルク抜き","","燃やせないごみ",""],["ゴルフ用品","一式","大型ごみ",""],["ゴルフ用品","クラブ","大型ごみ","☆大半が棒状及び管状の品目をまとめて1点"],["ゴルフ用品","ゴルフボール","燃やせないごみ",""],["ゴルフ用品","バッグ","燃やせるごみ","指定袋に入らないものは大型ごみ"],["コンタクトレンズ","","燃やせるごみ",""],["コンパス","","燃やせないごみ","紙などで包み「キケン」と表示"],["コンパネ","","大型ごみ","☆2枚まで1点（大きさで料金が異なります）"],["サーキュレーター","コンセントタイプ、電池・バッテリーを外せるタイプ","燃やせないごみ","回収拠点 あり 電池・バッテリーは有害ごみ"],["サーキュレーター","電池・バッテリーを外せないタイプ","有害ごみ","「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["サーフボード","","大型ごみ",""],["サイドボード","","大型ごみ",""],["財布","","燃やせるごみ",""],["サインペン・マーカーペン","","燃やせるごみ",""],["作業服","","燃やせるごみ","回収拠点 あり"],["雑誌","","紙類","集団回収 ・ 回収拠点 あり"],["殺虫剤","スプレー缶","有害ごみ","「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["座布団","","燃やせるごみ",""],["サンダル","","燃やせるごみ",""],["三輪車","","大型ごみ",""],["シーツ","","燃やせるごみ","回収拠点 あり"],["CD・DVD・BD","","プラスチック",""],["CD・DVD・BDプレーヤー","コンセントタイプ、電池バッテリーを外せるタイプ","燃やせないごみ","回収拠点 あり 電池・バッテリーは有害ごみ"],["シール","","燃やせるごみ",""],["シール","台紙（紙製）","紙類",""],["ジーンズ","","燃やせるごみ","回収拠点 あり"],["磁石（マグネット）","","燃やせないごみ",""],["七輪（しちりん）","","燃やせないごみ",""],["湿気とりシート","","燃やせるごみ",""],["室内機（エアコン）","家電リサイクル法対象","収集しません","収集運搬業許可業者 に依頼"],["湿布薬","","燃やせるごみ",""],["湿布薬","はがしたフィルム","プラスチック",""],["湿布薬","袋（アルミ加工）","燃やせるごみ",""],["自転車","","大型ごみ",""],["自動車部品","工具","燃やせないごみ","他のごみに混ぜないで、別の指定ごみ袋で出す"],["自動車部品","マフラー","大型ごみ",""],["自動車部品","バンパー","大型ごみ",""],["竹刀・木刀","","大型ごみ","☆大半が棒状及び管状の品目をまとめて1点"],["芝刈り機","","大型ごみ",""],["シャープペンシル","","燃やせないごみ",""],["シャープペンシル","芯","燃やせるごみ",""],["充電式電池","","有害ごみ","「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["写真","","紙類",""],["写真","ネガ","プラスチック",""],["シャンプー・リンス","容器・キャップ・ポンプ","プラスチック","軽くすすぐ"],["シャンプー・リンス","詰替用袋","プラスチック","軽くすすぐ"],["充電器","","燃やせないごみ","回収拠点 あり モバイルバッテリーは有害ごみ"],["朱肉","","燃やせるごみ","金属が付いていないもの"],["ジョイントマット","","プラスチック",""],["消火器","","収集しません","消火器リサイクル推進センターへ依頼"],["障子（しょうじ）","","大型ごみ","☆2枚まで1点"],["消臭剤","容器（プラスチック）","プラスチック","軽くすすぐ"],["消臭剤","電気式","燃やせないごみ","回収拠点 あり"],["消臭剤","スプレー缶","有害ごみ","「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["照明器具","","燃やせないごみ","回収拠点 あり"],["食品トレイ","プラスチック製","プラスチック","軽くすすぐ"],["食卓テーブル","","大型ごみ","☆イスは別途"],["除湿機","デシカント式","燃やせないごみ","回収拠点 あり"],["除湿機","ハイブリッド式・コンプレッサー式","収集しません","メーカー・取扱店に依頼"],["除湿機","フロンを使用しているもの","収集しません","メーカー・取扱店に依頼"],["食器乾燥機","","燃やせないごみ",""],["食器棚","","大型ごみ",""],["シリカゲル","乾燥剤","燃やせるごみ",""],["シリコンスチーマー","","燃やせるごみ",""],["新聞紙","","燃やせるごみ","集団回収 ・ 回収拠点 あり"],["水槽","一式","大型ごみ",""],["水槽","ろ過機、照明器具","燃やせないごみ",""],["水中メガネ","","燃やせるごみ",""],["炊飯器","","燃やせないごみ","回収拠点 あり"],["水平器","","燃やせないごみ",""],["スイミングキャップ","","燃やせるごみ",""],["スーツケース","","大型ごみ",""],["スキー","一式","大型ごみ","☆板、ストック、ビンディング、ブーツで1点"],["スキー","ストックのみ","大型ごみ","☆大半が棒状及び管状の品目をまとめて1点"],["スキー","ウエア、グローブ","燃やせるごみ",""],["スキー","キャリアー","大型ごみ",""],["スケート靴","","燃やせないごみ",""],["スケートボード","","燃やせないごみ","指定袋に入らないものは大型ごみ"],["スケッチブック","","紙類","金属は取り外す"],["スコップ","","燃やせないごみ","指定袋に入らないものは大型ごみ"],["ステレオ","一式","大型ごみ",""],["ステレオ","単品","燃やせないごみ",""],["ストーブ","","大型ごみ","燃料は抜く"],["ストーブ","ポータブル","燃やせないごみ","燃料は抜く 回収拠点 あり"],["砂・土・泥","","燃やせないごみ",""],["スノーダンプ","","大型ごみ",""],["スノーボード","一式","大型ごみ","☆板、金具、ブーツで1点"],["スノーボード","ウエア、グローブ","燃やせるごみ",""],["スノーボード","ブーツ","燃やせるごみ",""],["スピーカー","有料指定袋に入らないもの","大型ごみ",""],["スピーカー","コンセントタイプ、電池・バッテリーを外せるタイプ","燃やせないごみ","回収拠点 あり 電池・バッテリーは有害ごみ"],["スピーカー","電池・バッテリーを外せないタイプ","有害ごみ","「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["スプレー缶","","有害ごみ","「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["スポンジ","他の素材と一体のもの","燃やせるごみ",""],["スポンジ","プラスチック単体","プラスチック",""],["炭（すみ）","木炭・石炭","燃やせるごみ","水に浸して完全に火が消えてから出す"],["スリッパ","","燃やせるごみ",""],["すり鉢","","燃やせないごみ",""],["生理用品","","燃やせるごみ",""],["石鹸・洗顔料（固形）","","燃やせるごみ",""],["瀬戸物","","燃やせないごみ",""],["セロハンテープ","","燃やせるごみ",""],["セロハンテープ","芯（紙製）","紙類",""],["セロハンテープ","刃（金属製）","燃やせないごみ",""],["線香","","燃やせるごみ","完全に火を消してから出す"],["洗剤","外箱（紙製）","紙類","軽くすすぐ"],["洗剤","詰め替え容器（プラスチック製）","プラスチック","軽くすすぐ"],["洗車ブラシ","","プラスチック","金属がついているものは「燃やせないごみ」"],["洗濯機","家電リサイクル法対象","収集しません","収集運搬業許可業者 へ依頼"],["洗濯ばさみ","","燃やせないごみ",""],["栓抜き","","燃やせないごみ",""],["扇風機","有料指定袋に入らないもの","大型ごみ",""],["扇風機","コンセントタイプ、電池・バッテリーを外せるタイプ","燃やせないごみ","回収拠点 あり 電池・バッテリーは有害ごみ"],["扇風機","電池・バッテリーを外せないタイプ","有害ごみ","「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["洗面化粧台","","大型ごみ",""],["造花","プラスチック製","プラスチック","金属等がついていないもの"],["雑巾（ぞうきん）","","燃やせるごみ",""],["双眼鏡","","燃やせないごみ",""],["掃除機","コンセントタイプ、電池・バッテリーを外せるタイプ","燃やせないごみ","回収拠点 あり 電池・バッテリーは有害ごみ"],["掃除機","電池・バッテリーを外せないタイプ","有害ごみ","「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["掃除機","紙パック","燃やせるごみ",""],["ぞうり","","燃やせるごみ",""],["ソファー・ソファーベット","","大型ごみ","スプリングが入ったものは販売店または 収集運搬業許可業者 に依頼"],["そり","","プラスチック","指定袋に入らないものは大型ごみ"],["体温計","水銀式","有害ごみ","「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["体温計","デジタル式","燃やせないごみ","電池は有害ごみ"],["体温計","ケース（プラスチック）","プラスチック",""],["タイヤ","自転車用","燃やせないごみ",""],["タイヤ","自動車・バイク用","収集しません","収集運搬業許可業者 ・取扱店に依頼"],["体重計","","燃やせないごみ","電池・バッテリーは有害ごみ"],["タオル・タオルケット","","燃やせるごみ","回収拠点 あり"],["卓上コンロ","","燃やせないごみ","ボンベは外す"],["竹ぼうき","","大型ごみ","☆大半が棒状及び管状の品目をまとめて1点"],["たたみ","","大型ごみ","☆2枚まで1点"],["煙草（たばこ）","","燃やせるごみ","完全に火が消えてから出す"],["煙草（たばこ）","外箱（紙製） 内包装（銀紙）","燃やせるごみ",""],["煙草（たばこ）","外装フィルム","プラスチック",""],["タブレット・スマートフォン","","有害ごみ","回収拠点 あり 「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["たまご","殻","燃やせるごみ",""],["たまご","パック（プラスチック）","プラスチック",""],["たまご","パック（紙製）","紙類",""],["単行本","","紙類","集団回収 ・ 回収拠点 あり"],["炭酸ガスシリンダー","","収集しません","メーカー・取扱店に依頼"],["たんす","","大型ごみ",""],["ダンベル","金属製","燃やせないごみ","他のごみに混ぜないで、別の指定ごみ袋で出す"],["ダンベル","プラスチック製","プラスチック",""],["ダンボール","","燃やせるごみ","集団回収 ・ 回収拠点 あり"],["チェーンソー","電気式・エンジン式","大型ごみ",""],["地球儀","","燃やせないごみ",""],["チャイルドシート","","大型ごみ",""],["茶たんす","","大型ごみ",""],["ちょうし","","燃やせないごみ",""],["チョーク","","燃やせるごみ",""],["チラシ","","紙類","集団回収 ・ 回収拠点 あり"],["注射器・針","","収集しません","医療機関に相談"],["ついたて","","大型ごみ",""],["杖（つえ）","","大型ごみ","☆大半が棒状及び管状の品目をまとめて1点"],["机","","大型ごみ","☆イスは別途"],["漬物石","","燃やせないごみ","他のごみと混ぜないで、別の指定袋で出す"],["つめ切り","","燃やせないごみ",""],["つり具","釣竿","大型ごみ","☆大半が棒状及び管状の品目をまとめて1点"],["つり具","リール・電動リール","燃やせないごみ","釣り糸は取り除く"],["つり具","テグス","プラスチック",""],["つり具","つりばり・毛ばり・ルアー類","燃やせないごみ",""],["つり具","竿立て","大型ごみ",""],["つり具","おもり","燃やせないごみ",""],["つるはし","","大型ごみ",""],["ティッシュペーパー","","燃やせるごみ",""],["テーブル","","大型ごみ","☆イスは別途"],["デスクマット","","プラスチック","プラスチック単体のもの"],["デッキブラシ","","大型ごみ",""],["テレビ","ブラウン管","収集しません","家電リサイクル法対象 収集運搬業許可業者 に依頼"],["テレビ","液晶","収集しません","家電リサイクル法対象 収集運搬業許可業者 に依頼"],["テレビ","プラズマ","収集しません","家電リサイクル法対象 収集運搬業許可業者 に依頼"],["テレビ","車載用、携帯型テレビ","燃やせないごみ","電池・バッテリーは有害ごみ"],["テレビ台","","大型ごみ",""],["テレホンカード","","プラスチック",""],["電気カーペット","","燃やせないごみ",""],["電気シェーバー","コンセントタイプ、電池・バッテリーを外せるタイプ","燃やせないごみ","回収拠点 あり"],["電気シェーバー","電池・バッテリーを外せないタイプ","有害ごみ","「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["電気コタツ","一式","大型ごみ",""],["電気毛布","","燃やせないごみ",""],["電球","","燃やせないごみ",""],["電子レンジ","","燃やせないごみ","回収拠点 あり"],["電卓（計算機）","","燃やせないごみ","回収拠点 あり 電池は有害ごみ"],["点滴パック","","プラスチック","針は医療機関へ返却 チューブは取り外して「燃やせるごみ」へ"],["電池・乾電池","","有害ごみ","「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["電話機","","燃やせないごみ","回収拠点 あり"],["ドア","","大型ごみ",""],["ドアノブ","","燃やせないごみ",""],["砥石","","燃やせないごみ",""],["トイレットペーパー","","燃やせるごみ",""],["トイレットペーパー","芯（紙製）","紙類",""],["陶器","","燃やせないごみ",""],["豆腐（とうふ）","パック（プラスチック）","プラスチック","軽くすすぐ"],["灯油","","収集しません","取扱店に依頼"],["灯油タンク","携帯缶","燃やせないごみ","燃料は空にする"],["灯油タンク","90リットルタンク","大型ごみ","燃料は空にする"],["灯油タンク","ホームタンク","大型ごみ","２ｍを超えるものは収集できません"],["灯油タンク","ポリタンク","プラスチック","軽くすすぐ"],["灯油ポンプ","電動式","燃やせないごみ","電池・バッテリーは有害ごみ"],["灯油ポンプ","プラスチック製","プラスチック","軽くすすぐ"],["トースター","","燃やせないごみ","回収拠点 あり"],["時計","","燃やせないごみ","電池・バッテリーは有害ごみ"],["トタン板・波板・ブリキ板","","大型ごみ","☆2枚まで1点"],["ドライヤー","","燃やせないごみ","回収拠点 あり"],["ドラム缶","","大型ごみ",""],["塗料","","燃やせるごみ","布、紙に染み込ませる"],["塗料","缶、びん","燃やせないごみ","中は空にする"],["塗料","スプレー缶","有害ごみ","「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["トレーニングマシーン","","大型ごみ",""],["トロフィー","","燃やせないごみ","指定袋に入らないものは大型ごみ"],["ナイフ類","","燃やせないごみ","紙などで包み「キケン」と書く"],["鍋類","","燃やせないごみ",""],["鍋つかみ","","燃やせるごみ",""],["生ごみ","","燃やせるごみ",""],["鉛","","燃やせないごみ",""],["縄（なわ）","","燃やせるごみ",""],["なわとび","金属が付いたもの","燃やせないごみ",""],["なわとび","ビニール製","プラスチック",""],["ニッパー（工具）","","燃やせないごみ","紙などで包み「キケン」と書く"],["ぬいぐるみ","","燃やせるごみ","回収拠点 あり"],["ぬい針","金属製","燃やせないごみ","紙などで包み「キケン」と書く"],["布切れ","","燃やせるごみ",""],["ぬりえ","","紙類",""],["ネクタイ","","燃やせるごみ","回収拠点 への持込みは無料"],["寝袋（シュラフ）","","燃やせるごみ",""],["ねんど（工作用）","","燃やせるごみ",""],["農具（くわ、すき等）","","大型ごみ",""],["ノート","","紙類","金属は取り外す"],["のこぎり","","燃やせないごみ","紙などで包み「キケン」と書く"],["のり（工作用）","","燃やせるごみ",""],["葉","","燃やせるごみ","ボランティア清掃のものは無料"],["ハーモニカ","","燃やせないごみ",""],["灰","","燃やせるごみ","完全に火が消えてから出す"],["灰皿","","燃やせないごみ",""],["パイプいす","","大型ごみ",""],["はがき類","","紙類",""],["はかり（計量器）","","燃やせないごみ",""],["はかり（計量器）","デジタル式","燃やせないごみ","電池・バッテリーは有害ごみ"],["バケツ","金属が付いたもの","燃やせないごみ",""],["バケツ","プラスチック単体","プラスチック","汚れを取りのぞく"],["はさみ","","燃やせないごみ","紙などで包み「キケン」と書く"],["ハシゴ・脚立","","大型ごみ","2m未満のもの"],["バスマット","","燃やせるごみ",""],["パソコン","液晶ディスプレイ","収集しません","メーカー又は、パソコン3R推進協会に依頼 （ 回収拠点 あり）"],["パソコン","CRTディスプレイ","収集しません","メーカー又は、パソコン3R推進協会に依頼"],["パソコン","デスクトップ","収集しません","メーカー又は、パソコン3R推進協会に依頼 （ 回収拠点 あり）"],["パソコン","ノートパソコン","収集しません","メーカー又は、パソコン3R推進協会に依頼 （ 回収拠点 あり）"],["パソコン","キーボード","燃やせないごみ","回収拠点 あり"],["パソコン","周辺機器","燃やせないごみ","回収拠点 あり"],["バッテリー","車両用","収集しません","メーカー・取扱店に依頼"],["バット（野球用）","","大型ごみ","☆大半が棒状及び管状の品目をまとめて1点"],["発泡スチロール","","プラスチック","汚れを取り除く"],["バドミントン","シャトル（はね）","燃やせるごみ",""],["花火","","燃やせるごみ","水に浸してから出す"],["針","","燃やせないごみ","紙などで包み「キケン」と書く"],["針金（はりがね）","","燃やせないごみ",""],["ハロゲンヒーター","","大型ごみ",""],["ハンカチ","","燃やせるごみ",""],["はんだごて","","燃やせないごみ",""],["パンフレット","","紙類",""],["ピアノ","","収集しません","専門業者に依頼"],["ビール","缶","資源","軽くすすぐ"],["ビール","びん","資源","軽くすすぐ"],["ビール","包紙（６缶パック）","紙類",""],["ビー玉","","燃やせないごみ",""],["ビーチボール","","プラスチック",""],["ひげそり","","燃やせないごみ","紙などで包み「キケン」と書く"],["ビデオテープ","","燃やせるごみ",""],["ビデオデッキ","","燃やせないごみ","回収拠点 あり"],["ビニールホース","","燃やせるごみ",""],["火バサミ","","燃やせないごみ",""],["FAX(ファクシミリ）","","燃やせないごみ","回収拠点 あり"],["FAX(ファクシミリ）","インクリボン","燃やせるごみ",""],["FAX(ファクシミリ）","感熱紙","紙類",""],["風船","","燃やせるごみ",""],["プール","幼児用玩具","プラスチック","プラスチック単体のもの ５０ｃｍ以内にして出す"],["ふすま","","大型ごみ",""],["仏壇","","大型ごみ",""],["ふとん（布団）","","大型ごみ","☆1m以内に折りたたみ、ひもで縛る 2枚まで1点"],["ふとん（布団）","ふとんカバー","燃やせるごみ",""],["ふとん乾燥機","","燃やせないごみ","回収拠点 あり"],["フライパン","","燃やせないごみ",""],["ブラインド","","大型ごみ",""],["ブルーシート","","燃やせるごみ","金属は取り外して「燃やせないごみ」へ"],["フロッピーディスク","","燃やせないごみ",""],["ベッド・２段ベッド","","大型ごみ","スプリングの入っていないもの"],["ベッドマット","スプリングなし","大型ごみ",""],["ペットの砂","","燃やせるごみ",""],["ペットのふん","","燃やせるごみ","他のごみと混ぜて出す"],["ペットフード","容器（缶）","資源","軽くすすぐ"],["ペットフード","容器（プラスチック）","プラスチック","軽くすすぐ"],["ヘッドホン","有線、電池・バッテリーを外せるタイプ","燃やせないごみ","回収拠点 あり"],["ヘッドホン","電池・バッテリーを外せないタイプ","有害ごみ","「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["ベニヤ板","","大型ごみ","☆2枚まで1点（大きさで料金が異なります"],["ベビー用品","ベビーサークル","大型ごみ",""],["ベビー用品","ベビーバス","大型ごみ",""],["ベビー用品","ベビーベット","大型ごみ",""],["ベビー用品","ベビーラック","大型ごみ",""],["ベビー用品","歩行器","大型ごみ",""],["ベビー用品","ベビーカー（乳母車）","大型ごみ",""],["ベルト","","燃やせるごみ",""],["ベルト","バックル（留め具）","燃やせないごみ",""],["ヘルメット","","燃やせないごみ",""],["便座","","燃やせないごみ","指定袋に入らないものは大型ごみ"],["ホイール（自動車用）","","燃やせないごみ",""],["望遠鏡","","燃やせないごみ",""],["ほうき","","大型ごみ","☆大半が棒状及び管状の品目をまとめて1点"],["帽子","","燃やせるごみ","回収拠点 あり"],["包帯","","燃やせるごみ",""],["防虫剤","衣類用","燃やせるごみ",""],["包丁","","燃やせないごみ","紙などで包み「キケン」と書く"],["ポータブルオーディオプレイヤー","コンセントタイプ、電池・バッテリーを外せるタイプ","燃やせないごみ","回収拠点 あり"],["ポータブルオーディオプレイヤー","電池・バッテリーを外せないタイプ","有害ごみ","「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["ボール","野球、サッカー、テニス、バスケ等","燃やせるごみ",""],["ボールペン","本体、芯","燃やせないごみ",""],["ホッチキス","本体、針","燃やせないごみ",""],["ホットプレート・保温プレート・ロースター","","燃やせないごみ","回収拠点 あり"],["哺乳びん","びん（ガラス製）","燃やせないごみ",""],["哺乳びん","びん・キャップ（プラスチック）","プラスチック",""],["哺乳びん","乳首（ニプル）","燃やせるごみ",""],["保冷剤","","燃やせるごみ",""],["ホワイトボード","","燃やせないごみ",""],["本棚","","大型ごみ",""],["ボンベ","卓上、携帯ボンベ","有害ごみ","「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["ボンベ","プロパン・酸素ボンベ","収集しません","メーカー・取扱店に依頼"],["麻雀用具","パイ（プラスチック製）","プラスチック",""],["麻雀用具","パイケース","燃やせないごみ",""],["麻雀用具","卓・台","大型ごみ",""],["マイク","有線、電池・バッテリーを外せるタイプ","燃やせないごみ","回収拠点 あり 電池・バッテリーは有害ごみ"],["マイク","電池・バッテリーを外せないタイプ","有害ごみ","「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["巻尺（メジャー）","","燃やせないごみ",""],["枕","","燃やせるごみ",""],["マジックペン マジックインキ","","燃やせるごみ",""],["マッサージチェア","","大型ごみ","スプリング入りは対象外"],["マッチ","","燃やせるごみ","水に浸してから出す"],["マットレス","スプリングなし","大型ごみ",""],["マットレス","スプリング入り","収集しません","収集運搬業許可業者 に依頼"],["万年筆","","燃やせないごみ",""],["ミキサー","コンセントタイプ、電池・バッテリーを外せるタイプ","燃やせないごみ","回収拠点 あり 電池・バッテリーは有害ごみ"],["ミシン","","燃やせないごみ","回収拠点 あり"],["ミルク缶","","資源",""],["虫取りあみ","竹製","燃やせるごみ","有料指定ごみ袋に入らないものは大型ごみ"],["虫取りあみ","プラスチック製","プラスチック","５０ｃｍ以上は大型ごみ"],["虫ピン","","燃やせないごみ","紙などで包み「キケン」と表示"],["虫メガネ","ガラスレンズ","燃やせないごみ","割れ物は紙などで包み「キケン」等と書く"],["虫メガネ","プラスチック製","プラスチック","プラスチック単体のもの"],["メガネ","","燃やせないごみ",""],["目覚まし時計","","燃やせないごみ","電池は有害ごみ"],["木材類","","燃やせるごみ",""],["餅つき器","","燃やせないごみ","回収拠点 あり"],["物干し竿一式","","大型ごみ","☆支柱・台・竿2本まで1点"],["物干し竿一式","竿のみ","大型ごみ","☆大半が棒状及び管状の品目をまとめて１点"],["やかん","","燃やせないごみ",""],["焼肉用アミ","","燃やせないごみ","指定袋に入らないものは大型ごみ"],["野菜","","燃やせるごみ",""],["野菜","容器（ポリ袋）","プラスチック",""],["野菜","容器（ネット）","プラスチック",""],["野菜","容器（トレイ）","プラスチック",""],["やすり","紙やすり","燃やせるごみ",""],["やすり","金属製","燃やせないごみ",""],["遊具","すべり台・ブランコ等","大型ごみ",""],["床暖パネル","","大型ごみ",""],["雪かきスコップ","","大型ごみ",""],["洋服","","燃やせるごみ","回収拠点 あり"],["ライター","","有害ごみ","「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["ラケット","テニス、バドミントン","大型ごみ",""],["ラジオ","コンセントタイプ、電池・バッテリーを外せるタイプ","燃やせないごみ","回収拠点 あり 電池・バッテリーは有害ごみ"],["ラジオ","電池・バッテリーを外せないタイプ","有害ごみ","「燃やせるごみ」の日に、透明・半透明の別袋で出す"],["ラジコン","本体","燃やせないごみ","回収拠点 あり 電池・バッテリーは有害ごみ"],["ラップ","","プラスチック",""],["ラップ","紙箱・芯","紙類",""],["ラップ","刃（金属製）","燃やせないごみ",""],["ラミネート","","燃やせるごみ",""],["ランタン（ランプ）","","燃やせないごみ","電池・バッテリーは有害ごみ"],["ランチジャー","","燃やせないごみ",""],["ランドセル","","燃やせないごみ",""],["リモコン","","燃やせないごみ","回収拠点 あり 電池・バッテリーは有害ごみ"],["リヤカー","","大型ごみ",""],["リュックサック","","燃やせるごみ",""],["ルーター・モデム","","燃やせないごみ","回収拠点 あり"],["冷却シート","","燃やせるごみ",""],["冷却シート","はがしたフィルム","プラスチック",""],["冷却シート","袋（アルミ加工）","燃やせるごみ",""],["冷蔵庫・冷凍庫","家電リサイクル法対象","収集しません","収集運搬業許可業者 ・取扱店に依頼"],["レコード","","プラスチック",""],["レジ袋（ビニール袋）","","プラスチック",""],["レジャーシート","","プラスチック","金属は取り外す"],["レシート","","紙類",""],["レトルト食品のパック","","プラスチック","軽くすすぐ"],["レンジ台","","大型ごみ",""],["ろうそく","","燃やせるごみ","完全に火が消えてから出す"],["ろうそく","箱（紙製）","紙類",""],["ローラースケート","","燃やせないごみ",""],["ロッカー","","大型ごみ",""],["ワープロ","","燃やせないごみ","回収拠点 あり"],["ワイパー","","燃やせないごみ",""],["ワイヤーブラシ","","燃やせないごみ",""],["ワイヤーロープ","","燃やせないごみ","他のごみとは混ぜないで別の指定袋で出す"],["ワイン","びん","資源","軽くすすぐ"],["ワイン","紙パック","資源","軽くすすぐ"],["ワイン","オープナー","燃やせないごみ",""],["輪ゴム","","燃やせるごみ",""],["ワックス","固形","燃やせるごみ",""],["ワックス","スポンジ","燃やせるごみ",""],["わりばし","","燃やせるごみ",""],["腕章","","燃やせるごみ",""]],"itemReadings":{"ETC機器":"いーてぃーしーきき","LED電球":"えるいーでぃーでんきゅう","S字フック":"えすじふっく","いす・座いす":"いす ざいす","えんぴつ削り":"えんぴつけずり","かき氷機":"かきごおりき","すり鉢":"すりばち","つめ切り":"つめきり","つり具":"つりぐ","ぬい針":"ぬいばり","ねんど（工作用）":"ねんど こうさくよう","のり（工作用）":"のり こうさくよう","はかり（計量器）":"はかり けいりょうき","はがき類":"はがきるい","ふとん乾燥機":"ふとんかんそうき","ふとん（布団）":"ふとん","アイロン台":"あいろんだい","アクリル板":"あくりるばん あくりるいた","アダプター（電源用）":"あだぷたー でんげんよう","アルミ製容器":"あるみせいようき","インクジェット紙":"いんくじぇっとし いんくじぇっとがみ","ウォッシャー液":"うぉっしゃーえき","オーディオ機器":"おーでぃおきき","カタログ類":"かたろぐるい","カード類":"かーどるい","カーナビ機器":"かーなびきき","カーボン紙":"かーぼんし かーぼんがみ","ガス湯沸かし器":"がすゆわかしき","ガス缶・カセットボンベ":"がすかん かせっとぼんべ","ガムテープ 粘着テープ ビニールテープ":"がむてーぷ ねんちゃくてーぷ びにーるてーぷ","キャンプ・アウトドア用品":"きゃんぷ あうとどあようひん","クラフト紙":"くらふとし くらふとがみ","グロー球":"ぐろーきゅう","ケチャップ・マヨネーズの容器":"けちゃっぷ まよねーず ようき","ゲーム機・コントローラー":"げーむき こんとろーらー","コタツ毛布":"こたつもうふ","コピー用紙":"こぴーようし","コルク抜き":"こるくぬき","コードレス電話":"こーどれすでんわ","コード類":"こーどるい","ゴム製品":"ごむせいひん","ゴルフ用品":"ごるふようひん","スケート靴":"すけーとぐつ すけーとくつ","スプレー缶":"すぷれーかん","テレビ台":"てれびだい","トタン板・波板・ブリキ板":"とたんいた なみいた ぶりきいた","ドラム缶":"どらむかん","ナイフ類":"ないふるい","ニッパー（工具）":"にっぱー こうぐ","ハシゴ・脚立":"はしご きゃたつ","バット（野球用）":"ばっと やきゅうよう","ビー玉":"びーだま","ベッド・２段ベッド":"べっど にだんべっど","ベニヤ板":"べにやいた","ベビー用品":"べびーようひん","ペットの砂":"ぺっと すな","ホイール（自動車用）":"ほいーる じどうしゃよう","ホットプレート・保温プレート・ロースター":"ほっとぷれーと ほおんぷれーと ろーすたー","ミルク缶":"みるくかん","レジ袋（ビニール袋）":"れじぶくろ びにーるぶくろ","レトルト食品のパック":"れとるとしょくひん ぱっく","レンジ台":"れんじだい","一升瓶":"いっしょうびん","一斗缶":"いっとかん","一輪車":"いちりんしゃ","七輪（しちりん）":"しちりん","万年筆":"まんねんひつ","三輪車":"さんりんしゃ","下駄":"げた","下駄箱":"げたばこ","乾燥剤":"かんそうざい","介護用ベッド":"かいごようべっど","介護用ポータブルトイレ":"かいごようぽーたぶるといれ","仏壇":"ぶつだん","体温計":"たいおんけい","体重計":"たいじゅうけい","作業服":"さぎょうふく","便座":"べんざ","保冷剤":"ほれいざい","傘":"かさ","充電器":"じゅうでんき","充電式電池":"じゅうでんしきでんち","入れ歯":"いれば","写真":"しゃしん","冷却シート":"れいきゃくしーと","冷蔵庫・冷凍庫":"れいぞうこ れいとうこ","剣山":"けんざん","加湿器":"かしつき","包丁":"ほうちょう","包帯":"ほうたい","卓上コンロ":"たくじょうこんろ","単行本":"たんこうぼん","双眼鏡":"そうがんきょう","口紅の容器":"くちべに ようき","哺乳びん":"ほにゅうびん","圧力鍋":"あつりょくなべ","圧縮袋":"あっしゅくぶくろ","地球儀":"ちきゅうぎ","塗料":"とりょう","塩化カルシウム":"えんかかるしうむ","塩化ビニール管":"えんかびにーるかん","壁紙":"かべがみ","大型クッション・抱き枕":"おおがたくっしょん だきまくら","学習机":"がくしゅうづくえ","安全ピン":"あんぜんぴん","安全靴":"あんぜんぐつ","室内機（エアコン）":"しつないき えあこん","寝袋（シュラフ）":"しんぐぶくろ ねぶくろ しゅらふ","工具類":"こうぐるい","巻尺（メジャー）":"まきじゃく めじゃー","布切れ":"ぬのきれ","帯":"おび","帽子":"ぼうし","床暖パネル":"ゆかだんぱねる","座布団":"ざぶとん","延長コード":"えんちょうこーど","急須":"きゅうす","懐中時計":"かいちゅうどけい","懐中電灯":"かいちゅうでんとう","扇風機":"せんぷうき","折り込み広告":"おりこみこうこく","掃除機":"そうじき","掛け軸":"かけじく","換気扇":"かんきせん","携帯電話":"けいたいでんわ","教科書":"きょうかしょ","斧":"おの","新聞紙":"しんぶんし","時計":"とけい","望遠鏡":"ぼうえんきょう","木":"き","木づち":"きづち","木材類":"もくざいるい","本棚":"ほんだな","朱肉":"しゅにく","机":"つくえ","杖（つえ）":"つえ","枕":"まくら","果物ナイフ":"くだものないふ","枝":"えだ","枝切り鋏":"えだきりばさみ","栓抜き":"せんぬき","植木ハサミ":"うえきはさみ","殺虫剤":"さっちゅうざい","毛抜き":"けぬき","毛皮":"けがわ","水中メガネ":"すいちゅうめがね","水平器":"すいへいき","水槽":"すいそう","氷枕":"こおりまくら","油":"あぶら","油こし容器（金属製）":"あぶらこしようき きんぞくせい","油こし紙":"あぶらこしがみ","油取り紙":"あぶらとりがみ","油（食用以外の廃油）":"あぶら しょくよういがい はいゆ","注射器・針":"ちゅうしゃき はり","洋服":"ようふく","洗剤":"せんざい","洗濯ばさみ":"せんたくばさみ","洗濯機":"せんたくき","洗車ブラシ":"せんしゃぶらし","洗面化粧台":"せんめんけしょうだい","活性炭":"かっせいたん","浮き輪":"うきわ","消しゴム":"けしごむ","消火器":"しょうかき","消臭剤":"しょうしゅうざい","温度計":"おんどけい","湿布薬":"しっぷやく","湿気とりシート":"しっけとりしーと","漬物石":"つけものいし","瀬戸物":"せともの","火バサミ":"ひばさみ","火災報知器":"かさいほうちき","灯油":"とうゆ","灯油タンク":"とうゆたんく","灯油ポンプ":"とうゆぽんぷ","灰":"はい","灰皿":"はいざら","炊飯器":"すいはんき","炭酸ガスシリンダー":"たんさんがすしりんだー","炭（すみ）":"すみ","点滴パック":"てんてきぱっく","焼肉用アミ":"やきにくようあみ","煙草（たばこ）":"たばこ","照明器具":"しょうめいきぐ","牛乳":"ぎゅうにゅう","物干し竿一式":"ものほしざおいっしき","珪藻土マット":"けいそうどまっと","瓦":"かわら","瓦礫":"がれき","生ごみ":"なまごみ","生理用品":"せいりようひん","画びょう 押しピン":"がびょう おしぴん","画板":"がばん","画用紙":"がようし","発泡スチロール":"はっぽうすちろーる","目覚まし時計":"めざましどけい","着物、浴衣":"きもの ゆかた","石類":"いしるい","石鹸・洗顔料（固形）":"せっけん せんがんりょう こけい","砂・土・泥":"すな つち どろ","砥石":"といし","磁石（マグネット）":"じしゃく まぐねっと","空気入れ":"くうきいれ","空気清浄機":"くうきせいじょうき","竹ぼうき":"たけぼうき","竹刀・木刀":"しない ぼくとう","紙":"かみ","紙ねんど":"かみねんど","紙コップ・紙皿":"かみこっぷ かみざら","紙パック":"かみぱっく","紙袋":"かみぶくろ","絵本":"えほん","網戸":"あみど","網戸の網 （グラスファイバー製）":"あみど あみ ぐらすふぁいばーせい","網戸の網・ ゴムパッキン":"あみど あみ ごむぱっきん","線香":"せんこう","緩衝材":"かんしょうざい","縁台":"えんだい","縄（なわ）":"なわ","缶":"かん","缶切り":"かんきり","缶詰":"かんづめ","置き型IHコンロ":"おきがたあいえいちこんろ","脚立":"きゃたつ","腕時計":"うでどけい","腕章":"わんしょう","自動車部品":"じどうしゃぶひん","自転車":"じてんしゃ","色紙":"いろがみ しきし","芝刈り機":"しばかりき","花火":"はなび","茶たんす":"ちゃたんす","草・草花":"くさ くさばな","草刈り機":"くさかりき","落ち葉":"おちば","葉":"は","薬":"くすり","虫ピン":"むしぴん","虫メガネ":"むしめがね","虫取りあみ":"むしとりあみ","蚊取り線香":"かとりせんこう","蛍光ペン":"けいこうぺん","蛍光管":"けいこうかん","血圧計":"けつあつけい","衣装ケース":"いしょうけーす","衣類":"いるい","衣類乾燥機":"いるいかんそうき","観葉植物 植木 鉢植え":"かんようしょくぶつ うえき はちうえ","豆腐（とうふ）":"とうふ","貝殻":"かいがら","財布":"さいふ","買い物かご":"かいものかご","車いす":"くるまいす","車のホイール":"くるま ほいーる","輪ゴム":"わごむ","農具（くわ、すき等）":"のうぐ くわ すき","造花":"ぞうか","遊具":"ゆうぐ","運動靴":"うんどうぐつ","野菜":"やさい","金属製品":"きんぞくせいひん","金庫":"きんこ","金網":"かなあみ","釜":"かま","針":"はり","針金（はりがね）":"はりがね","鉛":"なまり","鍋つかみ":"なべつかみ","鍋類":"なべるい","鍵":"かぎ","鍵盤ハーモニカ":"けんばんはーもにか","鎌":"かま","鏡":"かがみ","鏡台 ドレッサー":"きょうだい どれっさー","防虫剤":"ぼうちゅうざい","除湿機":"じょしつき","陶器":"とうき","障子（しょうじ）":"しょうじ","雑巾（ぞうきん）":"ぞうきん","雑誌":"ざっし","雪かきスコップ":"ゆきかきすこっぷ","電卓（計算機）":"でんたく けいさんき","電子レンジ":"でんしれんじ","電気カーペット":"でんきかーぺっと","電気コタツ":"でんきこたつ","電気シェーバー":"でんきしぇーばー","電気毛布":"でんきもうふ","電池・乾電池":"でんち かんでんち","電球":"でんきゅう","電話機":"でんわき","霧吹き":"きりふき","革製品":"かわせいひん","靴下":"くつした","顕微鏡":"けんびきょう","風船":"ふうせん","食卓テーブル":"しょくたくてーぶる","食品トレイ":"しょくひんとれい","食器乾燥機":"しょっきかんそうき","食器棚":"しょっきだな","餅つき器":"もちつきき","高圧洗浄機":"こうあつせんじょうき","鯉のぼり":"こいのぼり","麻雀用具":"まーじゃんようぐ","黒板":"こくばん","黒板消し":"こくばんけし"},"condReadings":{"50cmを超えるもの":"ごじゅっせんち こえるもの","いす付きテーブル":"いすつきてーぶる","すべり台・ブランコ等":"すべりだい ぶらんこ","せん定枝":"せんていえだ せんていし","つりばり・毛ばり・ルアー類":"つりばり けばり るあーるい","びん（ガラス製）":"びん がらすせい","ふた（金属製）":"ふた きんぞくせい","ろ過機、照明器具":"ろかき しょうめいきぐ","エンジンオイル等":"えんじんおいる","エンジン付き":"えんじんつき","オイル・ペンキ等":"おいる ぺんき","オイル缶":"おいるかん","クレジットカード等":"くれじっとかーど","ゴム製":"ごむせい","スニーカー・革靴・長靴":"すにーかー かわぐつ ながぐつ","スプリング入り":"すぷりんぐいり","スプレー缶":"すぷれーかん","テント・タープ類":"てんと たーぷるい","デシカント式":"でしかんとしき","デジタル式":"でじたるしき","ハイブリッド式・コンプレッサー式":"はいぶりっどしき こんぷれっさーしき","バイク用などの革製、野球用":"ばいくよう かわせい やきゅうよう","バックル（留め具）":"ばっくる とめぐ","パイ（プラスチック製）":"ぱい ぷらすちっくせい","パソコン、ワープロ用":"ぱそこん わーぷろよう","パック（紙製）":"ぱっく かみせい","ビニール製":"びにーるせい","ブラウン管":"ぶらうんかん","プラスチック単体":"ぷらすちっくたんたい","プラスチック製":"ぷらすちっくせい","プロパン・酸素ボンベ":"ぷろぱん さんそぼんべ","ベビーカー（乳母車）":"べびーかー うばぐるま","リール・電動リール":"りーる でんどうりーる","一式":"いっしき","一段式":"いちだんしき","乳首（ニプル）":"ちくび にぷる","乾燥剤":"かんそうざい","交換用フィルター":"こうかんようふぃるたー","作業用、遊具":"さぎょうよう ゆうぐ","使い捨て":"つかいすて","充電式":"じゅうでんしき","刃（金属製）":"は きんぞくせい","包紙（６缶パック）":"つつみがみ ろっかんぱっく","医薬品":"いやくひん","卓・台":"たく だい","卓上、携帯ボンベ":"たくじょう けいたいぼんべ","単品":"たんぴん","台紙（紙製）":"だいし かみせい","周辺機器":"しゅうへんきき","固形":"こけい","外箱（紙製）":"そとばこ かみせい","外箱（紙製） 内包装（銀紙）":"そとばこ かみせい ないほうそう ぎんがみ","外装フィルム":"がいそうふぃるむ","多段式":"ただんしき","家庭用":"かていよう","家電リサイクル法対象":"かでんりさいくるほうたいしょう","容器":"ようき","容器・キャップ・ポンプ":"ようき きゃっぷ ぽんぷ","容器（びん）":"ようき びん","容器（トレイ）":"ようき とれい","容器（ネット）":"ようき ねっと","容器（プラスチック）":"ようき ぷらすちっく","容器（ポリ袋）":"ようき ぽりぶくろ","容器（缶）":"ようき かん","工具":"こうぐ","布・化学繊維":"ぬの かがくせんい","幼児用玩具":"ようじようがんぐ","廃食油":"はいしょくゆ","感熱紙":"かんねつし","手提げ金庫":"てさげきんこ","折りたたみ":"おりたたみ","携帯缶":"けいたいかん","有線":"ゆうせん","木炭・石炭":"もくたん せきたん","本体":"ほんたい","本体、カバー":"ほんたい かばー","本体、芯":"ほんたい しん","本体、針":"ほんたい はり","楽器":"がっき","樹木の幹、枝":"じゅもく みき えだ","歩行器":"ほこうき","殻":"から","水槽用":"すいそうよう","水銀式":"すいぎんしき","汚れたもの":"よごれたもの","液晶":"えきしょう","液晶ディスプレイ":"えきしょうでぃすぷれい","石、コンクリート、レンガ、など":"いし こんくりーと れんが","竹製":"たけせい","竿のみ":"さお","竿立て":"さおたて","箱（紙製）":"はこ かみせい","粘着テープ":"ねんちゃくてーぷ","紙やすり":"かみやすり","紙パック":"かみぱっく","紙フィルター":"かみふぃるたー","紙箱・芯":"かみばこ しん","紙製":"かみせい","缶":"かん","缶、びん":"かん びん","耐火金庫":"たいかきんこ","自動車・バイク用":"じどうしゃ ばいくよう","自転車用":"じてんしゃよう","芯":"しん","芯（紙製）":"しん かみせい","衣類、小物等":"いるい こもの","衣類用":"いるいよう","袋（アルミ加工）":"ふくろ あるみかこう","詰め替え容器（プラスチック製）":"つめかえようき ぷらすちっくせい","詰替用袋":"つめかえようぶくろ","車両用":"しゃりょうよう","車載用、携帯型テレビ":"しゃさいよう けいたいがたてれび","野球、サッカー、テニス、バスケ等":"やきゅう さっかー てにす ばすけ","金属が付いたもの":"きんぞく ついたもの","金属製":"きんぞくせい","釣竿":"つりざお","錆びた缶":"さびたかん","鍋焼きうどん等":"なべやきうどん","電動式":"でんどうしき","電気カーペット":"でんきかーぺっと","電気式":"でんきしき","電気式・エンジン式":"でんきしき えんじんしき","電飾（飾り）":"でんしょく かざり","靴の中敷き":"くつ なかじき","飲料用":"いんりょうよう","飲食用":"いんしょくよう"},"townReadings":{"青葉町":"あおばちょう","明野新町":"あけのしんまち","明野元町":"あけのもとまち","あけぼの町":"あけぼのちょう","旭町":"あさひまち","有明町":"ありあけちょう","泉町":"いずみちょう","一本松町":"いっぽんまつちょう","糸井鉄南":"いといてつなん","糸井鉄北（280番地～353番地・400番地～）":"いといてつほく","糸井鉄北（370番地～399番地）":"いといてつほく","入船町":"いりふねちょう","植苗":"うえなえ","有珠の沢町":"うすのさわちょう","ウトナイ北":"うとないきた","ウトナイ南":"うとないみなみ","※うぐいす団地":"うぐいすだんち","永福町":"えいふくちょう","王子町":"おうじまち","大町":"おおまち","音羽町":"おとわちょう","表町":"おもてまち","柏木町":"かしわぎちょう","春日町":"かすがちょう","川沿町":"かわぞえちょう","木場町":"きばちょう","錦西町":"きんせいちょう","啓北町":"けいほくちょう","小糸井町":"こいといちょう","光洋町":"こうようちょう","寿町":"ことぶきちょう","幸町":"さいわいちょう","栄町":"さかえまち","桜木町":"さくらぎちょう","桜坂町":"さくらざかちょう","三光町":"さんこうちょう","汐見町":"しおみちょう","清水町":"しみずちょう","しらかば町":"しらかばちょう","白金町":"しろがねちょう","新開町":"しんかいちょう","新富町":"しんとみちょう","新中野町":"しんなかのちょう","新明町":"しんめいちょう","末広町":"すえひろちょう","澄川町":"すみかわちょう","住吉町":"すみよしちょう","青雲町":"せいうんちょう","大成町":"たいせいちょう","高丘東":"たかおかひがし","高砂町":"たかさごちょう","拓勇西町":"たくゆうにしまち","拓勇東町":"たくゆうひがしまち","樽前":"たるまえ","東開町":"とうかいちょう","ときわ町":"ときわちょう","豊川町1丁目":"とよかわちょう1ちょうめ","豊川町2.3.4丁目":"とよかわちょう2・3・4ちょうめ","錦岡":"にしきおか","錦町":"にしきまち","日新町":"にっしんちょう","沼ノ端":"ぬまのはた","沼ノ端中央":"ぬまのはたちゅうおう","のぞみ町":"のぞみちょう","花園町":"はなぞのちょう","浜町":"はまちょう","はまなす町":"はまなすちょう","日の出町":"ひのでちょう","日吉町":"ひよしちょう","双葉町":"ふたばちょう","船見町":"ふなみちょう","北栄町":"ほくえいちょう","北星町":"ほくせいちょう","北光町":"ほっこうちょう","本幸町":"ほんこうちょう","本町":"ほんちょう","松風町":"まつかぜちょう","美沢":"みさわ","美園町":"みそのちょう","緑町":"みどりまち","港町":"みなとまち","美原町":"みはらまち","宮の森町":"みやのもりちょう","宮前町":"みやまえちょう","見山町":"みやまちょう","明徳町":"めいとくちょう","もえぎ町":"もえぎちょう","元中野町":"もとなかのちょう","元町":"もとまち","矢代町":"やしろちょう","柳町":"やなぎちょう","山手町":"やまてちょう","弥生町":"やよいちょう","勇払":"ゆうふつ","若草町":"わかくさちょう"}};
+var START="2026-04-01", END="2027-03-31";
+var CATS={
+ B:{name:"燃やせるごみ",short:"燃やせる",bg:"#f5d90a",fg:"#1a1a1a",howTo:"市指定ごみ袋（有料）に入れて出す。有害ごみ（スプレー缶・電池など）とおむつ類は、透明・半透明の別袋で同じ日に出せます。"},
+ N:{name:"燃やせないごみ",short:"燃やせない",bg:"#0099d8",fg:"#ffffff",howTo:"市指定ごみ袋（有料）に入れて出す。月1回の収集です。"},
+ C:{name:"缶・びん・ペットボトル・紙パック",short:"缶・びん等",bg:"#b8568a",fg:"#ffffff",howTo:"中をすすいで、透明・半透明の袋に入れて出す。月2回の収集です。"},
+ G:{name:"紙類",short:"紙類",bg:"#3d7a33",fg:"#ffffff",howTo:"紙類の収集日に出す。新聞紙・ダンボールは地域の集団回収や拠点回収も利用できます。"},
+ P:{name:"プラスチック",short:"プラ",bg:"#e86a00",fg:"#ffffff",howTo:"汚れを取り除いて、透明・半透明の袋に入れて出す。汚れが取れないものは「燃やせるごみ」へ。"}};
+var ORDER=["B","P","C","G","N"];
+var GOJUON=[["あ","い","う","え","お"],["か","き","く","け","こ"],["さ","し","す","せ","そ"],["た","ち","つ","て","と"],["な","に","ぬ","ね","の"],["は","ひ","ふ","へ","ほ"],["ま","み","む","め","も"],["や","","ゆ","","よ"],["ら","り","る","れ","ろ"],["わ","","を","","ん"]];
+var WD=["日","月","火","水","木","金","土"];
+var OFFICIAL=[
+ ["ごみ収集カレンダー（公式）","町名ごとのPDFカレンダー 2026年4月〜2027年3月","https://www.city.tomakomai.hokkaido.jp/kurashi/gomi/pamphlet/2026-karennda.html"],
+ ["ごみの分別検索表（公式）","品目ごとの分別区分と備考","https://www.city.tomakomai.hokkaido.jp/kurashi/gomi/dashikata/bumbetsukensaku.html"],
+ ["年末年始のごみ収集（公式）","年末年始の休止期間の案内","https://www.city.tomakomai.hokkaido.jp/kurashi/gomi/oshirase/gomishuushuu.html"],
+ ["大型ごみの出し方（公式）","申込方法・手数料シール・せん定枝","https://www.city.tomakomai.hokkaido.jp/kurashi/gomi/dashikata/ogatagomi-yuryo.html"],
+ ["住所変更の手続き（公式）","転出届・転入届・転居届の期限と窓口","https://www.city.tomakomai.hokkaido.jp/kurashi/jumin/idou/juminhenko.html"],
+ ["LINE「苫小牧ごみナビ」（公式）","LINEで分別検索・収集日通知ができます","https://www.city.tomakomai.hokkaido.jp/kurashi/gomi/dashikata/app.html"],
+ ["クリーンとまこまい（公式パンフレット）","分別の詳しい解説","https://www.city.tomakomai.hokkaido.jp/kurashi/gomi/pamphlet/kurintoma.html"],
+ ["小型電子機器の回収拠点（公式）","ドライヤー・炊飯器などの持ち込み先","https://www.city.tomakomai.hokkaido.jp/kurashi/gomi/dashikata/kyoten/kogatadenshikiki.html"],
+ ["資源物の回収拠点（公式）","新聞・ダンボール・古着などの持ち込み先","https://www.city.tomakomai.hokkaido.jp/kurashi/gomi/dashikata/kyoten/shigenka.html"]];
+var POPULAR=["スプレー缶","ふとん","電池","傘","ペットボトル","ダンボール","自転車","テレビ","衣類","マットレス"];
+var SORTCATS=["燃やせるごみ","燃やせないごみ","プラスチック","紙類","資源","有害ごみ","大型ごみ","収集しません"];
+var ALIASES={"段ボール":["ダンボール"],"だんぼーる":["ダンボール"],"かばん":["鞄","バッグ"],"バッグ":["鞄"],"布団":["ふとん"],"ふとん":["布団"],"ゴミ":["ごみ"],"粗大ごみ":["大型ごみ"],"粗大ゴミ":["大型ごみ"],"そだいごみ":["大型ごみ"],"そだい":["大型ごみ"]};
+var CATREAD={"燃やせるごみ":"もやせるごみ","燃やせないごみ":"もやせないごみ","プラスチック":"ぷらすちっく","紙類":"かみるい","資源":"しげん","有害ごみ":"ゆうがいごみ","大型ごみ":"おおがたごみ","収集しません":"しゅうしゅうしません"};
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function parseDate(s){var p=s.split("-").map(Number);return new Date(p[0],p[1]-1,p[2]);}
+function toStr(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function addDays(s,n){var d=parseDate(s);d.setDate(d.getDate()+n);return toStr(d);}
+function diffDays(a,b){return Math.round((parseDate(b)-parseDate(a))/86400000);}
+function fmt(s){var d=parseDate(s);return (d.getMonth()+1)+"月"+d.getDate()+"日（"+WD[d.getDay()]+"）";}
+function todayJst(){var parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",hour12:false}).formatToParts(new Date());var g=function(t){var p=parts.find(function(x){return x.type===t;});return p?p.value:"";};return{date:g("year")+"-"+g("month")+"-"+g("day"),hour:Number(g("hour"))%24};}
+function rel(today,s){var d=diffDays(today,s);return d===0?"今日":d===1?"明日":d===2?"あさって":d+"日後";}
+function reading(name){return DATA.townReadings[name]||"";}
+function displayName(name){return name.replace(/^※/,"");}
+
+var state={town:null,kana:null,townQuery:"",query:"",category:"",visible:60,calOffset:0,pickerOpen:true,largeItems:[],largeQuery:"",largeDesired:"",moveOut:"",moveIn:"",checks:{}};
+var LS_KEY="tomakomai-gomi-share-v1";
+function hasSavedData(){
+ return !!(state.town||state.largeItems.length||state.largeDesired||state.moveOut||state.moveIn||Object.keys(state.checks).some(function(k){return !!state.checks[k];}));
+}
+function updateStorageStatus(msg){
+ var text=msg||(hasSavedData()?"この端末内に保存済みの内容があります。":"保存済みの内容はありません。");
+ var top=document.getElementById("storageStatus");
+ if(top)top.textContent=text;
+ document.querySelectorAll(".storage-status").forEach(function(el){el.textContent=text;});
+}
+function saveLocal(){
+ state.saved=false;
+ try{
+  var payload=JSON.stringify({town:state.town,largeItems:state.largeItems,largeDesired:state.largeDesired,moveOut:state.moveOut,moveIn:state.moveIn,checks:state.checks});
+  localStorage.setItem(LS_KEY,payload);
+  state.saved=localStorage.getItem(LS_KEY)===payload;
+ }catch(e){}
+ updateStorageStatus(state.saved?undefined:"この端末では保存できませんでした。再読込すると入力が消える場合があります。");
+}
+function clearSaved(){
+ try{localStorage.removeItem(LS_KEY);}catch(e){}
+ state.town=null;state.kana=null;state.townQuery="";state.query="";state.category="";state.visible=60;state.calOffset=0;state.pickerOpen=true;
+ state.largeItems=[];state.largeQuery="";state.largeDesired="";state.moveOut="";state.moveIn="";state.checks={};state.saved=false;
+ ["townSearch","itemSearch","largeSearch","largeManual","largeDesired","moveOut","moveIn"].forEach(function(id){
+  var el=document.getElementById(id);if(el)el.value="";
+ });
+ renderPicker();renderCollection();renderItems();renderLargeAll();renderMoving();
+ updateStorageStatus("保存した内容を消去しました。初期状態に戻っています。");
+}
+function loadLocal(){
+ try{
+  var raw=localStorage.getItem(LS_KEY);if(!raw)return;
+  var v=JSON.parse(raw);
+  if(!v)return;
+  if(typeof v.town==="string"&&DATA.towns.some(function(t){return t.name===v.town;})){
+   state.town=v.town;state.pickerOpen=false;state.saved=true;
+   var r=reading(v.town);if(r)state.kana=r[0];
+  }
+  if(Array.isArray(v.largeItems))state.largeItems=v.largeItems.filter(function(i){return i&&typeof i.name==="string";}).map(function(i){return{name:i.name,cond:typeof i.cond==="string"?i.cond:"",cm:Math.min(250,Math.max(30,Number(i.cm)||80)),qty:Math.min(20,Math.max(1,Number(i.qty)||1))};});
+  var dateOk=function(s){return typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s);};
+  if(dateOk(v.largeDesired))state.largeDesired=v.largeDesired;
+  if(dateOk(v.moveOut))state.moveOut=v.moveOut;
+  if(dateOk(v.moveIn))state.moveIn=v.moveIn;
+  if(v.checks&&typeof v.checks==="object"){
+   ["large","tenshutsu","tennyu","kokuho","kodomo","suido","denki","yubin","menkyo","ginko","gomi-last","seiso"].forEach(function(id){
+    if(v.checks[id]===true)state.checks[id]=true;
+   });
+  }
+  if(hasSavedData())state.saved=true;
+ }catch(e){}
+}
+function schedule(){if(!state.town)return null;var t=DATA.towns.find(function(x){return x.name===state.town;});return t?DATA.patterns[String(t.pattern)]:null;}
+function codeOn(pat,s){var i=diffDays(START,s);if(i<0||i>=pat.length)return null;var c=pat[i];return CATS[c]?c:null;}
+function nextOf(pat,from,code){var d=from;for(var i=0;i<400;i++){if(codeOn(pat,d)===code)return d;d=addDays(d,1);}return null;}
+
+/* ---- town picker ---- */
+var counts={};DATA.towns.forEach(function(t){var r=reading(t.name);if(r)counts[r[0]]=(counts[r[0]]||0)+1;});
+var collator=new Intl.Collator("ja");
+function byReading(a,b){return collator.compare(reading(a.name)||a.name,reading(b.name)||b.name);}
+function townBtn(t){
+ var sel=state.town===t.name;
+ return '<li><button type="button" class="townbtn'+(sel?" sel":"")+'" data-town="'+esc(t.name)+'" aria-pressed="'+sel+'"><span><span class="n">'+esc(displayName(t.name))+'</span><span class="r">'+esc(reading(t.name))+(t.name==="※うぐいす団地"?"（錦岡491〜493番地の一部）":"")+'</span></span>'+(sel?'<span class="badge">選択中</span>':"")+"</button></li>";
+}
+function renderGojuon(){
+ var html="";
+ GOJUON.forEach(function(row){row.forEach(function(cell){
+  if(!cell){html+='<div aria-hidden="true"></div>';return;}
+  var n=counts[cell]||0, sel=state.kana===cell&&!state.townQuery;
+  html+='<button type="button" class="kana'+(sel?" sel":"")+'" data-kana="'+cell+'" '+(n===0?"disabled":"")+' aria-pressed="'+sel+'" aria-label="'+(n>0?"「"+cell+"」から始まる町名（"+n+"地区）":"「"+cell+"」から始まる町名はありません")+'"><span class="k">'+cell+'</span><span class="c">'+(n>0?n+"地区":"なし")+"</span></button>";
+ });});
+ document.getElementById("gojuon").innerHTML=html;
+}
+function renderKanaResult(){
+ var el=document.getElementById("kanaResult");
+ if(state.townQuery){el.innerHTML="";return;}
+ if(!state.kana){el.innerHTML='<p class="bold" style="background:var(--bg);border-radius:.75rem;padding:.75rem 1rem;margin-top:1.25rem">まず上の50音表で、町名の最初の文字を押してください。全'+DATA.towns.length+"地区あります。</p>";return;}
+ var list=DATA.towns.filter(function(t){return reading(t.name)[0]===state.kana;}).sort(byReading);
+ el.innerHTML='<div id="step2" style="margin-top:1.25rem"><h3>2. 「'+state.kana+"」から始まる町名を選ぶ（"+list.length+'地区）</h3><ul class="towns">'+list.map(townBtn).join("")+'</ul><p class="small dim">同じ町名でも番地で収集日が違う地区（糸井鉄北・豊川町）は、番地の範囲まで表示しています。</p></div>';
+}
+function renderTownSearch(){
+ var el=document.getElementById("townSearchResult"), q=(state.townQuery||"").trim();
+ if(!q){el.innerHTML="";return;}
+ var nq=q.replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60);}).replace(/[\s　]/g,"");
+ var list=DATA.towns.filter(function(t){return t.name.indexOf(q)>=0||reading(t.name).indexOf(nq)>=0;}).sort(byReading);
+ el.innerHTML='<div style="margin-top:1rem"><h3>「'+esc(q)+"」の検索結果（"+list.length+"地区）</h3>"+
+  (list.length?'<ul class="towns">'+list.map(townBtn).join("")+"</ul>":'<p class="dim">該当する町名がありません。上の50音表からも選べます。</p>')+"</div>";
+}
+function renderPicker(){renderGojuon();renderKanaResult();renderTownSearch();
+ document.getElementById("picker").hidden=!state.pickerOpen;
+ var tg=document.getElementById("pickerToggle");
+ tg.textContent=state.town?"地区を変更":"地区を選ぶ";tg.setAttribute("aria-expanded",String(state.pickerOpen));
+ document.getElementById("townName").textContent=state.town?displayName(state.town):"未設定";
+ var sn=document.getElementById("savedNote");
+ sn.hidden=!state.town;
+ sn.textContent=state.saved?"この端末内に保存済み・次回もこの地区で表示されます。外部には送信されません":"この端末では地区を保存できませんでした。開き直すと未設定に戻る場合があります";
+}
+
+/* ---- collection ---- */
+function hero(label,date,code,main){
+ var info=code?CATS[code]:null;
+ var style=info?'style="background:'+info.bg+";color:"+info.fg+'"':'style="background:var(--surface)"';
+ var body=info?'<p class="main-name" style="font-size:'+(main?"2.25rem":"1.5rem")+'">'+info.name+"</p>"+
+   (code==="B"?'<p class="bold" style="margin:.25rem 0 0">＋ 有害ごみ・おむつ類（別袋）</p>':"")+
+   '<p class="small" style="font-weight:500;margin:.5rem 0 0">'+info.howTo+'</p><span class="pill">朝8時45分までに出す</span>'
+  :'<p class="main-name" style="font-size:'+(main?"2.25rem":"1.5rem")+'">'+(date>END?"新年度カレンダーで確認":"収集はありません")+'</p>'+(date>END?'<p class="small" style="font-weight:500;margin:.5rem 0 0">このページの収集日は2027年3月31日までです。公式サイトで最新のカレンダーをご確認ください。</p>':"");
+ return '<div class="hero" '+style+'><p class="lab" style="margin:0;font-size:'+(main?"1.125rem":"1rem")+'">'+label+" "+fmt(date)+"</p>"+body+"</div>";
+}
+function renderCollection(){
+ var el=document.getElementById("collection"), pat=schedule();
+ if(!pat){el.innerHTML='<div class="card" style="text-align:center;margin-bottom:0"><p class="bold" style="font-size:1.125rem">まず、上の50音表からお住まいの町名を選んでください</p><p class="small dim">選ぶと、今日・明日の収集区分と今後の収集日が表示されます。選んだ地区はこの端末内に保存され、次回もそのまま表示されます。外部には送信されません。</p></div>';return;}
+ var tj=todayJst(), today=tj.date, tomorrow=addDays(today,1), evening=tj.hour>=18;
+ var beyond=today<START||today>END, html="";
+ if(beyond){
+  html='<div class="card"><p class="black" style="font-size:1.25rem;margin:0">新年度の収集カレンダーを確認中です</p><p class="small dim">このページの収集日は2027年3月31日まで（2026年度公式カレンダー）です。公式サイトで最新のカレンダーをご確認ください。</p><a href="https://www.city.tomakomai.hokkaido.jp/kurashi/gomi/pamphlet/2026-karennda.html" target="_blank" rel="noreferrer">公式ごみ収集カレンダーを開く</a></div>';
+ }else{
+  html='<div class="heroes">'+(evening?hero("明日",tomorrow,codeOn(pat,tomorrow),true)+hero("今日",today,codeOn(pat,today),false)
+                                     :hero("今日",today,codeOn(pat,today),true)+hero("明日",tomorrow,codeOn(pat,tomorrow),false))+"</div>";
+  if(evening)html+='<p class="small bold dim">夕方のため、明日の収集を大きく表示しています。出し忘れ防止に、今のうちに準備を。</p>';
+  var up=[],d=today;
+  for(var i=0;i<400&&up.length<8;i++){var c=codeOn(pat,d);if(c)up.push({date:d,code:c});d=addDays(d,1);}
+  html+='<h2 style="font-size:1.25rem;margin:1.75rem 0 .5rem">今後の収集日</h2><ul class="list">'+up.map(function(x){var info=CATS[x.code];
+    return '<li><span class="dot" style="background:'+info.bg+";color:"+info.fg+'" aria-hidden="true">'+info.short.slice(0,2)+'</span><span><span class="bold" style="display:block">'+fmt(x.date)+'<span class="small dim" style="margin-left:.5rem">'+rel(today,x.date)+'</span></span><span class="small dim" style="display:block">'+info.name+"</span></span></li>";}).join("")+"</ul>";
+  html+='<h2 style="font-size:1.25rem;margin:1.75rem 0 .5rem">区分ごとの次回収集日</h2><ul class="nextgrid">'+ORDER.map(function(code){var info=CATS[code],n=nextOf(pat,today,code);
+    return '<li><span class="swatch" style="background:'+info.bg+'" aria-hidden="true"></span><span><span class="bold" style="display:block">'+info.name+'</span><span class="small dim" style="display:block">'+(n?fmt(n)+"（"+rel(today,n)+"）":"期間内なし")+"</span></span></li>";}).join("")+"</ul>";
+  html+=renderCalendar(pat,today);
+ }
+ el.innerHTML=html;
+ var prev=document.getElementById("calPrev"),next=document.getElementById("calNext");
+ if(prev)prev.addEventListener("click",function(){state.calOffset--;renderCollection();});
+ if(next)next.addEventListener("click",function(){state.calOffset++;renderCollection();});
+}
+function renderCalendar(pat,today){
+ var td=parseDate(today), mi=function(d){return d.getFullYear()*12+d.getMonth();};
+ var minOff=mi(parseDate(START))-mi(td), maxOff=mi(parseDate(END))-mi(td);
+ var off=Math.min(Math.max(state.calOffset,minOff),maxOff); state.calOffset=off;
+ var view=new Date(td.getFullYear(),td.getMonth()+off,1), y=view.getFullYear(), m=view.getMonth();
+ var first=new Date(y,m,1).getDay(), dim=new Date(y,m+1,0).getDate(), cells="";
+ for(var i=0;i<first;i++)cells+="<div></div>";
+ for(var day=1;day<=dim;day++){var ds=toStr(new Date(y,m,day)),code=codeOn(pat,ds),info=code?CATS[code]:null;
+  cells+='<div class="cell'+(ds===today?" today":"")+'" aria-label="'+fmt(ds)+" "+(info?info.name:"収集なし")+'"'+(info?' style="background:'+info.bg+";color:"+info.fg+'"':"")+'><span class="d">'+day+"</span>"+(info?'<span class="s">'+info.short+"</span>":"")+"</div>";}
+ var canPrev=off>minOff, canNext=off<maxOff;
+ return '<div style="margin-top:1.75rem"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem"><h2 style="font-size:1.25rem">'+y+"年"+(m+1)+'月のカレンダー</h2><div style="display:flex;gap:.5rem"><button type="button" id="calPrev" aria-label="前の月" '+(canPrev?"":"disabled")+' style="border:0;border-radius:999px;background:var(--surface);color:var(--text);padding:.5rem 1rem;font-weight:700'+(canPrev?"":";opacity:.4")+'">← 前月</button><button type="button" id="calNext" aria-label="次の月" '+(canNext?"":"disabled")+' style="border:0;border-radius:999px;background:var(--surface);color:var(--text);padding:.5rem 1rem;font-weight:700'+(canNext?"":";opacity:.4")+'">次月 →</button></div></div>'+
+ '<div class="cal"><div class="calhead">'+WD.map(function(w){return "<div style='padding:.25rem 0'>"+w+"</div>";}).join("")+'</div><div class="calgrid">'+cells+'</div>'+
+ '<div class="legend">'+ORDER.map(function(code){return '<span><i style="background:'+CATS[code].bg+'"></i>'+CATS[code].name+"</span>";}).join("")+"</div>"+
+ '<p class="small dim">公式カレンダーは2026年4月〜2027年3月分です。この期間の外の月は表示できません。'+(!canPrev?"（表示中の月が最初の月です）":"")+(!canNext?"（表示中の月が最後の月です）":"")+"</p></div>";
+}
+
+/* ---- sorting search (same scoring as original) ---- */
+var SMALL={"ぁ":"あ","ぃ":"い","ぅ":"う","ぇ":"え","ぉ":"お","っ":"つ","ゃ":"や","ゅ":"ゆ","ょ":"よ","ゎ":"わ"};
+function normalize(s){return String(s).replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60);})
+ .replace(/[ぁぃぅぇぉっゃゅょゎ]/g,function(c){return SMALL[c]||c;})
+ .replace(/[\s　・･\-ー、,。（）()]/g,"").toLowerCase();}
+function searchItems(query,category){
+ var q=normalize(query), terms=[q].concat((ALIASES[query.trim()]||[]).map(normalize)).filter(Boolean), out=[];
+ DATA.items.forEach(function(it){
+  var name=it[0],cond=it[1],cat=it[2],note=it[3];
+  if(category&&cat!==category)return;
+  if(!terms.length){out.push({name:name,cond:cond,cat:cat,note:note,score:0});return;}
+  var nName=normalize(name);
+  var nameReadings=(DATA.itemReadings[name]||"").split(" ").filter(Boolean).map(normalize);
+  var condReading=normalize(DATA.condReadings[cond]||"");
+  var primary=[nName].concat(nameReadings);
+  var combined=[normalize(name+cond),normalize(cond+name)];
+  primary.forEach(function(r){if(condReading){combined.push(r+condReading);combined.push(condReading+r);}});
+  combined.push(normalize(cond));combined.push(condReading);
+  combined=combined.filter(Boolean);
+  var catHay=[normalize(cat),normalize(CATREAD[cat]||"")].filter(Boolean);
+  var score=-1;
+  terms.forEach(function(t){
+   if(primary.some(function(h){return h===t;}))score=Math.max(score,100);
+   else if(primary.some(function(h){return h.indexOf(t)===0;}))score=Math.max(score,80);
+   else if(primary.some(function(h){return h.indexOf(t)>=0;}))score=Math.max(score,60);
+   else if(combined.some(function(h){return h===t||h.indexOf(t)===0;}))score=Math.max(score,50);
+   else if(combined.some(function(h){return h.indexOf(t)>=0;}))score=Math.max(score,40);
+   else if(catHay.some(function(h){return h===t||h.indexOf(t)>=0;}))score=Math.max(score,20);
+  });
+  if(score>=0)out.push({name:name,cond:cond,cat:cat,note:note,score:score});
+ });
+ out.sort(function(a,b){return b.score-a.score;});
+ return out;
+}
+function sortCode(cat){return{"燃やせるごみ":"B","燃やせないごみ":"N","資源":"C","紙類":"G","プラスチック":"P","有害ごみ":"B"}[cat]||null;}
+function sortColor(cat){
+ if(cat==="有害ごみ")return{bg:"#6a1b9a",fg:"#fff"};
+ if(cat==="大型ごみ")return{bg:"#795548",fg:"#fff"};
+ if(cat==="収集しません")return{bg:"#424242",fg:"#fff"};
+ var c=sortCode(cat);return c?{bg:CATS[c].bg,fg:CATS[c].fg}:{bg:"#616161",fg:"#fff"};
+}
+function renderItems(){
+ var res=searchItems(state.query,state.category), el=document.getElementById("itemResult");
+ document.getElementById("popular").innerHTML=POPULAR.map(function(p){return '<button type="button" class="chip" data-pop="'+esc(p)+'">'+esc(p)+"</button>";}).join("");
+ document.getElementById("catChips").innerHTML='<button type="button" class="chip'+(state.category===""?" sel":"")+'" data-cat="" aria-pressed="'+(state.category==="")+'">すべての区分</button>'+
+  SORTCATS.map(function(c){var col=sortColor(c),sel=state.category===c;
+   return '<button type="button" class="chip" data-cat="'+esc(c)+'" aria-pressed="'+sel+'"'+(sel?' style="background:'+col.bg+";color:"+col.fg+'"':"")+">"+esc(c)+"</button>";}).join("");
+ if(!res.length){el.innerHTML='<div class="card" style="margin-bottom:0"><p class="bold">「'+esc(state.query)+'」は分別検索表に見つかりませんでした。</p><p class="small dim">言い換え（例：段ボール→ダンボール）で探すか、ゼロごみ推進課（0144-55-4077）へお問い合わせください。LINE「苫小牧ごみナビ」でも分別検索ができます。</p></div>';return;}
+ var pat=schedule(), today=todayJst().date, shown=res.slice(0,state.visible);
+ el.innerHTML='<p class="small dim">全'+res.length+"件中"+shown.length+'件を表示</p><ul class="items">'+shown.map(function(it){
+  var col=sortColor(it.cat), code=sortCode(it.cat);
+  var noDay=it.name==="ウォーターサーバー"&&it.cond==="ボトル";
+  var next=pat&&code&&!noDay?nextOf(pat,today,code):null;
+  var extra="";
+  if(next)extra='<p class="nextline">次回収集：'+fmt(next)+"（"+rel(today,next)+"）"+(it.cat==="有害ごみ"?" 燃やせるごみの日に、透明・半透明の別袋で":it.cat==="資源"?" 缶・びん・ペットボトル・紙パックの日":" "+CATS[code].name+"の日")+"</p>";
+  if(noDay)extra='<p class="nextline">収集日は決まっていません。まずメーカー回収をご確認ください。</p>';
+  else if(pat&&code&&!next&&today<=END)extra='<p class="nextline">次回収集はこのページの期間（2027年3月31日まで）内にはありません。新年度カレンダーをご確認ください。</p>';
+  if(it.cat==="大型ごみ")extra+='<p class="nextline">電話申込が必要です</p><button type="button" class="addbtn" data-add-large data-name="'+esc(it.name)+'" data-cond="'+esc(it.cond)+'">申込ナビに追加</button>';
+  return "<li><div style='display:flex;flex-wrap:wrap;align-items:center;gap:.5rem'><span class='black' style='font-size:1.125rem'>"+esc(it.name)+"</span>"+
+   (it.cond?'<span class="small dim">（'+esc(it.cond)+"）</span>":"")+
+   '<span class="cat" style="background:'+col.bg+";color:"+col.fg+'">'+esc(it.cat)+"</span></div>"+
+   (it.note?'<p class="small" style="margin:.25rem 0 0">'+esc(it.note)+"</p>":"")+extra+"</li>";
+ }).join("")+"</ul>"+
+ (shown.length<res.length?'<button type="button" class="more" id="moreBtn">もっと見る（残り'+(res.length-shown.length)+"件）</button>":"");
+ var mb=document.getElementById("moreBtn");
+ if(mb)mb.addEventListener("click",function(){state.visible+=60;renderItems();});
+}
+
+/* ---- large garbage navi + moving plan ---- */
+var HOLIDAYS={
+ "2026-01-01":"元日","2026-01-12":"成人の日","2026-02-11":"建国記念の日","2026-02-23":"天皇誕生日","2026-03-20":"春分の日","2026-04-29":"昭和の日","2026-05-03":"憲法記念日","2026-05-04":"みどりの日","2026-05-05":"こどもの日","2026-05-06":"振替休日","2026-07-20":"海の日","2026-08-11":"山の日","2026-09-21":"敬老の日","2026-09-22":"国民の休日","2026-09-23":"秋分の日","2026-10-12":"スポーツの日","2026-11-03":"文化の日","2026-11-23":"勤労感謝の日",
+ "2027-01-01":"元日","2027-01-11":"成人の日","2027-02-11":"建国記念の日","2027-02-23":"天皇誕生日","2027-03-21":"春分の日","2027-03-22":"振替休日","2027-04-29":"昭和の日","2027-05-03":"憲法記念日","2027-05-04":"みどりの日","2027-05-05":"こどもの日","2027-07-19":"海の日","2027-08-11":"山の日","2027-09-20":"敬老の日","2027-09-23":"秋分の日","2027-10-11":"スポーツの日","2027-11-03":"文化の日","2027-11-23":"勤労感謝の日"};
+function fmtFull(s){var d=parseDate(s);return d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日（"+WD[d.getDay()]+"）";}
+function isYearEndPause(s){var md=s.slice(5);return md>="12-30"||md<="01-03";}
+function cityClosedReason(s){
+ var d=parseDate(s),md=s.slice(5),reasons=[];
+ if(d.getDay()===0)reasons.push("日曜日");
+ if(d.getDay()===6)reasons.push("土曜日");
+ if(HOLIDAYS[s])reasons.push("国民の祝日（"+HOLIDAYS[s]+"）");
+ if(md>="12-29"||md<="01-03")reasons.push("年末年始（12月29日〜1月3日）");
+ return reasons.join("・");
+}
+function deadlineInfo(dateStr){
+ var base=addDays(dateStr,14),rolled=base,guard=0;
+ while(cityClosedReason(rolled)&&guard++<15)rolled=addDays(rolled,1);
+ var y=Number(base.slice(0,4));
+ return{base:base,rolled:rolled,reason:cityClosedReason(base),holidayCovered:(y===2026||y===2027)};
+}
+function deadlineText(dateStr){
+ var di=deadlineInfo(dateStr),t=fmtFull(di.rolled);
+ if(di.rolled!==di.base)t+="（14日目の"+fmtFull(di.base)+"が市役所休日："+di.reason+"のため、翌開庁日へ繰り下げ）";
+ if(!di.holidayCovered)t+=" ※祝日判定は2026・2027年対応のため、この年の祝日は公式でご確認ください";
+ return t;
+}
+function backToWeekday(s){
+ var d=s,guard=0;
+ while(guard++<15){var day=parseDate(d).getDay();if(day!==0&&day!==6&&!isYearEndPause(d))return d;d=addDays(d,-1);}
+ return d;
+}
+function largeFee(cm){return cm<=100?300:cm<=200?600:null;}
+function addLargeItem(name,cond){
+ state.largeItems.push({name:name,cond:cond||"",cm:80,qty:1});
+ saveLocal();renderLargeList();
+}
+function renderLargeSearch(){
+ var res=searchItems(state.largeQuery,"大型ごみ"),el=document.getElementById("largeSearchResult");
+ if(!res.length){el.innerHTML='<p class="small dim">「'+esc(state.largeQuery)+'」は大型ごみの品目に見つかりませんでした。上の分別検索で区分を確認するか、手入力で追加してください。</p>';return;}
+ var shown=res.slice(0,24);
+ el.innerHTML='<p class="small dim">大型ごみに該当する品目 全'+res.length+'件中'+shown.length+'件（押すと申込リストに追加）</p><div class="chips" style="margin-top:0">'+
+  shown.map(function(it){return '<button type="button" class="chip" data-add-large data-name="'+esc(it.name)+'" data-cond="'+esc(it.cond)+'" aria-label="'+esc(it.name+(it.cond?"（"+it.cond+"）":""))+'を申込リストに追加">＋ '+esc(it.name)+(it.cond?"（"+esc(it.cond)+"）":"")+"</button>";}).join("")+"</div>";
+}
+function largeTotals(){
+ var qty=0,fee=0,over=false;
+ state.largeItems.forEach(function(i){qty+=i.qty;var f=largeFee(i.cm);if(f===null)over=true;else fee+=f*i.qty;});
+ return{qty:qty,fee:fee,stickers:Math.round(fee/300),over:over};
+}
+function renderLargeTotal(){
+ var el=document.getElementById("largeTotal");
+ if(!state.largeItems.length){el.innerHTML="";return;}
+ var t=largeTotals();
+ el.innerHTML='<div class="totalbox"><p class="black" style="font-size:1.25rem;margin:0">合計 '+t.fee.toLocaleString()+'円（'+t.qty+'点・300円シール'+t.stickers+'枚）</p>'+
+  '<p class="small dim" style="margin:.35rem 0 0">1m以下は1点300円、1mを超え2m以下は1点600円です。手数料シールは300円の1種類で、市内のスーパー・コンビニ等で買えます。'+(t.over?"対象外の品目は合計に含まれていません。":"")+"</p>"+
+  (t.qty>10?'<p class="warn" style="margin:.35rem 0 0">申込みは1回につき10点までです。'+t.qty+'点あるので、申込みを分ける必要があります。</p>':"")+"</div>";
+}
+function renderLargeList(){
+ var el=document.getElementById("largeList");
+ if(!state.largeItems.length){
+  el.innerHTML='<p class="bold" style="background:var(--bg);border-radius:.75rem;padding:.75rem 1rem">まだ品目がありません。ステップ1で品目を追加すると、ここで合計料金を計算できます。</p>';
+  renderLargeTotal();return;
+ }
+ el.innerHTML=state.largeItems.map(function(i,idx){
+  var f=largeFee(i.cm);
+  return '<div class="largeitem"><div style="display:flex;justify-content:space-between;gap:.5rem;align-items:flex-start">'+
+   '<p class="black" style="font-size:1.125rem;margin:0">'+esc(i.name)+(i.cond?' <span class="small dim">（'+esc(i.cond)+"）</span>":"")+"</p>"+
+   '<button type="button" class="chip" data-large-del="'+idx+'" aria-label="'+esc(i.name)+'を申込リストから削除">削除</button></div>'+
+   '<label class="bold" for="largeCm'+idx+'">一番長い辺・直径：<span id="largeCmVal'+idx+'">'+i.cm+"</span>cm</label>"+
+   '<input id="largeCm'+idx+'" type="range" min="30" max="250" step="5" value="'+i.cm+'" data-large-cm="'+idx+'">'+
+   '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:.75rem"><span class="bold">個数</span>'+
+   '<button type="button" class="qtybtn" data-large-qty="'+idx+':-1" aria-label="'+esc(i.name)+'の個数を減らす"'+(i.qty<=1?" disabled":"")+'>−</button>'+
+   '<span class="black" style="font-size:1.125rem;min-width:3rem;text-align:center">'+i.qty+'点</span>'+
+   '<button type="button" class="qtybtn" data-large-qty="'+idx+':1" aria-label="'+esc(i.name)+'の個数を増やす"'+(i.qty>=20?" disabled":"")+'>＋</button>'+
+   '<span class="black" id="largeFee'+idx+'" style="font-size:1.125rem;margin-left:auto">'+(f===null?"対象外":(f*i.qty).toLocaleString()+"円")+"</span></div>"+
+   (f===null?'<p class="warn small" style="margin:.35rem 0 0">2mを超えるものは市の大型ごみ収集の対象外です（合計料金には含めていません）。市が許可した収集運搬業者へご相談ください。</p>':"")+
+   "</div>";
+ }).join("");
+ renderLargeTotal();
+}
+function renderLargeGuideline(){
+ var el=document.getElementById("largeGuideline"),desired=state.largeDesired,today=todayJst().date;
+ if(!desired){el.innerHTML='<p class="small dim">希望日を入れると、申込み時期の目安を表示します。</p>';return;}
+ var guide=backToWeekday(addDays(desired,-7)),wd=parseDate(desired).getDay();
+ el.innerHTML='<div style="background:var(--bg);border-radius:1rem;padding:1rem;margin-top:.75rem">'+
+  '<p class="black" style="margin:0">希望日：'+fmtFull(desired)+"</p>"+
+  (desired<today?'<p class="warn">希望日が過去になっています。日付を直してください。</p>':"")+
+  "<p>苫小牧市公式ページには「収集日の何日前までに申し込む」という申込期限の定めは掲載されていません。収集日は、電話で申し込んだときにセンターから案内されます（希望日どおりになるとは限りません）。</p>"+
+  "<p><strong>アプリの目安（公式ルールではありません）：</strong>希望日の1週間前、<strong>"+fmtFull(guide)+"</strong>までに電話で申し込むと、希望日に間に合う可能性が高くなります。月曜日・大型連休・年休（年末年始）は大変混み合うと公式に案内されています。</p>"+
+  '<ul class="small" style="padding-left:1.25rem;margin:0">'+
+  "<li>申込受付は平日8時45分〜17時15分（祝日も受付）です。土日は受け付けていないため、目安日は平日に寄せています（年末年始の通常収集休止期間に当たる場合もその前に寄せています）。</li>"+
+  ((wd===0||wd===6)?"<li>希望日が土日です。収集できる曜日は申込時にセンターでご確認ください。</li>":"")+
+  (isYearEndPause(desired)?"<li>希望日は年末年始の通常収集休止期間（12月30日〜1月3日）です。大型ごみの受付・収集がこの期間どうなるかは公式ページに明記がないため、早めに電話でご確認ください。</li>":"")+
+  "<li>申込み時には住所・氏名・電話番号・品目・個数を伝え、収集日・出す場所・受付番号を控えてください。</li></ul></div>";
+}
+function renderLargeAll(){renderLargeSearch();renderLargeList();renderLargeGuideline();}
+
+/* ---- moving plan ---- */
+function lastOf(pat,from,code){var d=from;for(var i=0;i<400;i++){if(codeOn(pat,d)===code)return d;d=addDays(d,-1);}return null;}
+function minusOneMonth(s){
+ var d=parseDate(s),day=d.getDate();
+ d.setDate(1);d.setMonth(d.getMonth()-1);
+ var last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+ d.setDate(Math.min(day,last));return toStr(d);
+}
+function buildPlan(){
+ var timeline=[],checklist=[],moveOut=state.moveOut,moveIn=state.moveIn,pat=schedule();
+ if(moveOut){
+  timeline.push({date:minusOneMonth(moveOut),title:"転出届が出せるようになる日",desc:"転出届は転出予定日の1か月前から出せます（転出先の市区町村が決まっていれば可）。窓口のほか郵送・マイナポータルでも可能です。窓口で出す場合は開庁日（平日、年末年始・祝日を除く）にご注意ください。",official:true});
+  timeline.push({date:backToWeekday(addDays(moveOut,-14)),title:"大型ごみの品目を決めて電話申込（目安）",desc:"公式に申込期限の定めはありません。収集日は申込時に案内されるため、転出日の2週間前までに申し込むのがアプリの目安です。上の「大型ごみ申込ナビ」で料金を計算できます。",official:false});
+  if(pat){
+   if(moveOut>END){
+    timeline.push({date:moveOut,title:"収集日はカレンダー期間外のため未確定",desc:"このページの公式カレンダーは"+fmtFull(END)+"までです。転出日がその後のため、最終収集日は表示できません。公式カレンダーでご確認ください。",official:true});
+   }else if(moveOut>=START){
+    ORDER.forEach(function(code){
+     var last=lastOf(pat,moveOut,code);
+     if(last)timeline.push({date:last,title:CATS[code].name+"の最終収集日（転出前）",desc:(code==="B"?"有害ごみ・おむつ類もこの日に別袋で出せます。大掃除で出る燃やせるごみはこの日までに出し切りましょう。":code==="N"?"月1回しかないため、出し忘れると転出まで出せません。大掃除の燃やせないごみはこの日を目標に。":code==="C"?"缶・びん・ペットボトル・紙パックの最終日です。":CATS[code].howTo)+" 朝8時45分まで。",official:true});
+    });
+    if(!codeOn(pat,moveOut))timeline.push({date:moveOut,title:"転出日当日は通常収集なし",desc:isYearEndPause(moveOut)?"年末年始の収集休止期間（12月30日〜1月3日）です。ごみは休止前の最終収集日に出し切るか、転出先のルールで出してください。":"転出日当日に出せる通常収集はありません。前日までの最終収集日に出し切ってください。",official:true});
+   }
+  }
+  timeline.push({date:moveOut,title:"転出日（引っ越し当日）",desc:"出し残しのごみがないか最終確認を。指定ごみ袋の余りは転出先では使えない場合があります。",official:false});
+  var od=deadlineInfo(moveOut);
+  timeline.push({date:od.rolled,title:"転出届の期限",desc:"転出届は引越し前にあらかじめ（転出後14日以内も含む）出す決まりです。期限は"+deadlineText(moveOut)+"です。14日を過ぎた場合も必ず届け出てください。",official:true});
+ }
+ if(moveIn){
+  timeline.push({date:moveIn,title:"転入日（新居での生活開始）",desc:"新しい地区の収集日は、上の地区設定を新しい町名に変えると確認できます（市外へ転出する場合は転出先のルールに従ってください）。",official:false});
+  if(pat){
+   if(moveIn>END){
+    timeline.push({date:moveIn,title:"収集日はカレンダー期間外のため未確定",desc:"このページの公式カレンダーは"+fmtFull(END)+"までです。転入日がその後のため、最初の収集日は表示できません。公式カレンダーでご確認ください。",official:true});
+   }else{
+    ORDER.forEach(function(code){
+     var first=nextOf(pat,moveIn<START?START:moveIn,code);
+     if(first)timeline.push({date:first,title:CATS[code].name+"の最初の収集日（転入後）",desc:"引っ越しの梱包材などはこの日に。朝8時45分まで。",official:true});
+    });
+   }
+  }
+  var idl=deadlineInfo(moveIn);
+  timeline.push({date:idl.rolled,title:"転入届・転居届の期限",desc:"転入届（市外から）と転居届（市内での転居）は、転入・転居した日から14日以内です。期限は"+deadlineText(moveIn)+"です。引越し前の届出は受け付けられません。14日を過ぎた場合も必ず届け出てください。",official:true});
+ }
+ timeline.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0;});
+ checklist=[
+  {id:"large",label:"大型ごみの品目確定と電話申込（0144-75-3790）",when:moveOut?"目安："+fmtFull(backToWeekday(addDays(moveOut,-14)))+"まで（公式期限なし）":"転出日の2週間前までが目安（公式期限なし）"},
+  {id:"tenshutsu",label:"転出届（市外へ出る場合）",when:moveOut?fmtFull(minusOneMonth(moveOut))+"から可能・期限 "+deadlineText(moveOut)+"（公式）":"転出予定日の1か月前から可能（公式）"},
+  {id:"tennyu",label:"転入届／転居届とマイナンバーカードの住所変更",when:moveIn?"期限 "+deadlineText(moveIn)+"（転入・転居から14日以内、公式）":"転入・転居した日から14日以内（公式）"},
+  {id:"kokuho",label:"国民健康保険・介護保険・各種医療助成の手続き",when:"期限は窓口・公式ページで確認"},
+  {id:"kodomo",label:"児童手当・子ども医療・保育園／学校の転校手続き",when:"期限は窓口・公式ページで確認"},
+  {id:"suido",label:"水道（上下水道）の使用開始・中止",when:"期限は窓口・公式ページで確認"},
+  {id:"denki",label:"電気・ガス・インターネットの開始／解約",when:"各事業者に確認"},
+  {id:"yubin",label:"郵便の転送届（e転居など）",when:"郵便局・公式ページで確認"},
+  {id:"menkyo",label:"運転免許証・車検証などの住所変更",when:"期限は窓口・公式ページで確認"},
+  {id:"ginko",label:"銀行・クレジットカード・保険の住所変更",when:"各事業者に確認"},
+  {id:"gomi-last",label:"ごみの最終収集日に出し切る（"+(state.town?displayName(state.town):"地区未設定")+"）",when:moveOut?"転出日 "+fmtFull(moveOut)+" までに（計画表参照）":"転出日を入れると最終収集日が出ます"},
+  {id:"seiso",label:"大掃除ごみの分別（燃やせる／燃やせない／資源／大型）",when:"転入日 "+(moveIn?fmtFull(moveIn):"未入力")+" の前に分別検索で確認"}
+ ];
+ return{timeline:timeline,checklist:checklist};
+}
+function planCopyText(plan){
+ var lines=["引っ越しプラン（苫小牧市 ゴミ分別・収集日ナビ）"];
+ if(state.town)lines.push("地区："+displayName(state.town));
+ if(state.moveOut)lines.push("転出日："+fmtFull(state.moveOut));
+ if(state.moveIn)lines.push("転入日："+fmtFull(state.moveIn));
+ lines.push("","■ 日付順の計画");
+ plan.timeline.forEach(function(t){lines.push("・"+fmtFull(t.date)+" "+t.title+(t.official?"（公式）":"（目安）"));lines.push("　"+t.desc);});
+ lines.push("","■ 手続きチェックリスト");
+ plan.checklist.forEach(function(c){lines.push((state.checks[c.id]?"☑":"☐")+" "+c.label+"｜"+c.when);});
+ lines.push("","出典：苫小牧市公式（確認日 2026年12月12日）。祝日判定は2026・2027年対応。");
+ return lines.join("\n");
+}
+function renderMoving(){
+ var el=document.getElementById("movingResult"),today=todayJst().date;
+ document.getElementById("movingIntro").textContent="転出日・転入日を入れると、"+(state.town?"設定中の地区（"+displayName(state.town)+"）":"設定した地区")+"の収集日から逆算して「いつまでに何のごみを出すか」と主な手続きを日付付きで表示します。どちらか一方だけでも使えます。";
+ if(!state.moveOut&&!state.moveIn){
+  el.innerHTML=(!schedule()?'<p class="bold" style="background:var(--bg);border-radius:.75rem;padding:.75rem 1rem;margin-top:1rem">収集日の逆算には地区設定が必要です。上の「地区を選ぶ」から町名を設定してください（手続きチェックリストは地区なしでも表示されます）。</p>':"")+
+   '<p class="bold" style="background:var(--bg);border-radius:.75rem;padding:.75rem 1rem;margin-top:1rem">転出日または転入日を入れると、ここに日付付きの計画とチェックリストが表示されます。</p>';
+  return;
+ }
+ var plan=buildPlan(),done=plan.checklist.filter(function(c){return state.checks[c.id];}).length;
+ var html="";
+ if(!schedule())html+='<p class="bold" style="background:var(--bg);border-radius:.75rem;padding:.75rem 1rem;margin-top:1rem">収集日の逆算には地区設定が必要です。上の「地区を選ぶ」から町名を設定してください（手続きチェックリストは地区なしでも表示されます）。</p>';
+ if(state.moveOut&&state.moveIn&&state.moveIn<state.moveOut)html+='<p class="warn">転入日が転出日より前になっています。日付をご確認ください。</p>';
+ if(state.moveOut&&state.moveOut<today)html+='<p class="small bold dim">転出日が過去の日付です。計画はその日付基準で表示しています。</p>';
+ html+='<h3 class="step">日付順の計画</h3><ol class="timeline">'+plan.timeline.map(function(t,i){
+  return '<li><div class="rail" aria-hidden="true"><i></i>'+(i<plan.timeline.length-1?"<b></b>":"")+'</div><div class="tbody">'+
+   '<p class="black" style="margin:0">'+fmtFull(t.date)+'<span class="tag">'+(t.official?"公式":"目安")+"</span>"+(t.date<today?' <span class="small dim">（過ぎています）</span>':"")+"</p>"+
+   '<p class="bold" style="margin:.15rem 0">'+esc(t.title)+"</p>"+
+   '<p class="small dim" style="margin:0">'+esc(t.desc)+"</p></div></li>";
+ }).join("")+"</ol>";
+ html+='<p class="small dim">大掃除で出るごみは、燃やせるごみ（週2回）・燃やせないごみ（月1回）・缶・びん等／紙類（月2回）・プラスチック（週1回）の最終収集日に合わせて分別してください。40L指定袋に入らないものは大型ごみです。年末年始（12月30日〜1月3日）は通常収集が休止します。</p>';
+ html+='<h3 class="step">手続きチェックリスト（'+done+"/"+plan.checklist.length+' 完了）</h3><ul class="checklist">'+
+  plan.checklist.map(function(c){
+   var on=!!state.checks[c.id];
+   return '<li><label><input type="checkbox" data-check="'+c.id+'"'+(on?" checked":"")+'><span><span class="bold'+(on?" done":"")+'" style="display:block">'+esc(c.label)+'</span><span class="small dim" style="display:block">'+esc(c.when)+"</span></span></label></li>";
+  }).join("")+"</ul>";
+ html+='<div class="flexrow"><button type="button" class="btn btn-solid" id="copyPlan">計画とチェックリストをコピー</button>'+
+  '<a class="btn" href="https://www.city.tomakomai.hokkaido.jp/kurashi/jumin/idou/juminhenko.html" target="_blank" rel="noreferrer">公式「住所変更の手続き」を開く</a></div>'+
+  '<p class="small bold" id="copyMsg" aria-live="polite"></p>'+
+  '<p class="small dim">コピーした文章はメモアプリに貼って保存・印刷できます。チェック状態と日付は、この端末内に保存されます。外部には送信されません。</p>';
+ el.innerHTML=html;
+ document.getElementById("copyPlan").addEventListener("click",function(){
+  var text=planCopyText(buildPlan()),msg=document.getElementById("copyMsg");
+  function ok(){msg.textContent="コピーしました。メモアプリなどに貼り付けて保存・印刷できます。";}
+  function fallback(){
+   var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+   document.body.appendChild(ta);ta.select();
+   try{document.execCommand("copy");ok();}catch(e){msg.textContent="コピーできませんでした。画面をスクリーンショットして保存してください。";}
+   document.body.removeChild(ta);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(ok,fallback);
+  else fallback();
+ });
+}
+
+/* ---- events ---- */
+document.getElementById("pickerToggle").addEventListener("click",function(){state.pickerOpen=!state.pickerOpen;renderPicker();});
+document.getElementById("picker").addEventListener("click",function(e){
+ var kb=e.target.closest("[data-kana]"), tb=e.target.closest("[data-town]");
+ if(kb&&!kb.disabled){state.kana=kb.getAttribute("data-kana");state.townQuery="";document.getElementById("townSearch").value="";renderPicker();
+  var s=document.getElementById("step2");if(s)setTimeout(function(){s.scrollIntoView({behavior:"smooth",block:"start"});},60);}
+ if(tb){state.town=tb.getAttribute("data-town");state.calOffset=0;state.pickerOpen=false;saveLocal();renderPicker();renderCollection();renderItems();renderMoving();window.scrollTo({top:0,behavior:"smooth"});}
+});
+document.getElementById("townSearch").addEventListener("input",function(e){state.townQuery=e.target.value;renderPicker();});
+document.getElementById("itemSearch").addEventListener("input",function(e){state.query=e.target.value;state.visible=60;renderItems();});
+document.getElementById("popular").addEventListener("click",function(e){var b=e.target.closest("[data-pop]");if(!b)return;
+ state.query=b.getAttribute("data-pop");state.category="";state.visible=60;document.getElementById("itemSearch").value=state.query;renderItems();});
+document.getElementById("catChips").addEventListener("click",function(e){var b=e.target.closest("[data-cat]");if(!b)return;
+ var c=b.getAttribute("data-cat");state.category=state.category===c?"":c;state.visible=60;renderItems();});
+document.getElementById("itemResult").addEventListener("click",function(e){
+ var b=e.target.closest("[data-add-large]");if(!b)return;
+ addLargeItem(b.getAttribute("data-name"),b.getAttribute("data-cond")||"");
+ document.getElementById("large-navi").scrollIntoView({behavior:"smooth",block:"start"});
+});
+document.getElementById("largeSearch").addEventListener("input",function(e){state.largeQuery=e.target.value;renderLargeSearch();});
+document.getElementById("largeSearchResult").addEventListener("click",function(e){
+ var b=e.target.closest("[data-add-large]");if(!b)return;
+ addLargeItem(b.getAttribute("data-name"),b.getAttribute("data-cond")||"");
+});
+function addManual(){
+ var inp=document.getElementById("largeManual"),name=inp.value.trim();
+ if(!name)return;addLargeItem(name,"");inp.value="";
+}
+document.getElementById("largeManualAdd").addEventListener("click",addManual);
+document.getElementById("largeManual").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();addManual();}});
+document.getElementById("largeList").addEventListener("click",function(e){
+ var del=e.target.closest("[data-large-del]"),qty=e.target.closest("[data-large-qty]");
+ if(del){state.largeItems.splice(Number(del.getAttribute("data-large-del")),1);saveLocal();renderLargeList();return;}
+ if(qty){var parts=qty.getAttribute("data-large-qty").split(":"),i=state.largeItems[Number(parts[0])];
+  if(i){i.qty=Math.min(20,Math.max(1,i.qty+Number(parts[1])));saveLocal();renderLargeList();}}
+});
+document.getElementById("largeList").addEventListener("input",function(e){
+ var r=e.target.closest("[data-large-cm]");if(!r)return;
+ var idx=Number(r.getAttribute("data-large-cm")),i=state.largeItems[idx];if(!i)return;
+ i.cm=Number(r.value);
+ document.getElementById("largeCmVal"+idx).textContent=i.cm;
+ var f=largeFee(i.cm);
+ document.getElementById("largeFee"+idx).textContent=f===null?"対象外":(f*i.qty).toLocaleString()+"円";
+ renderLargeTotal();saveLocal();
+});
+document.getElementById("largeList").addEventListener("change",function(e){
+ if(e.target.closest("[data-large-cm]"))renderLargeList();
+});
+document.getElementById("largeDesired").addEventListener("change",function(e){
+ state.largeDesired=e.target.value;saveLocal();renderLargeGuideline();
+});
+document.getElementById("moveOut").addEventListener("change",function(e){
+ state.moveOut=e.target.value;saveLocal();renderMoving();
+});
+document.getElementById("moveIn").addEventListener("change",function(e){
+ state.moveIn=e.target.value;saveLocal();renderMoving();
+});
+document.getElementById("movingResult").addEventListener("change",function(e){
+ var c=e.target.closest("[data-check]");if(!c)return;
+ state.checks[c.getAttribute("data-check")]=c.checked;saveLocal();renderMoving();
+});
+
+document.querySelectorAll(".js-clear-saved").forEach(function(btn){
+ btn.addEventListener("click",function(){
+  if(btn.getAttribute("data-confirm")==="1"){
+   document.querySelectorAll(".js-clear-saved").forEach(function(b){
+    b.removeAttribute("data-confirm");b.classList.remove("confirm");b.textContent="保存した内容をすべて消去";
+   });
+   clearSaved();
+   return;
+  }
+  btn.setAttribute("data-confirm","1");btn.classList.add("confirm");
+  btn.textContent="本当に消去する（もう一度押す）";
+  updateStorageStatus("消去すると初期状態に戻ります。よければ同じボタンをもう一度押してください。");
+  setTimeout(function(){
+   if(btn.getAttribute("data-confirm")==="1"){
+    btn.removeAttribute("data-confirm");btn.classList.remove("confirm");btn.textContent="保存した内容をすべて消去";
+    updateStorageStatus();
+   }
+  },8000);
+ });
+});
+document.getElementById("officialLinks").innerHTML=OFFICIAL.map(function(l){
+ return '<li><a href="'+l[2]+'" target="_blank" rel="noreferrer"><span>'+esc(l[0])+'</span><span class="desc">'+esc(l[1])+"</span></a></li>";}).join("");
+var updateText="最終更新："+PAGE_UPDATED_AT+"（ページ）／データ時点："+DATA_AS_OF;
+["updateMeta","updateMetaFooter","updateMetaSiteFooter"].forEach(function(id){
+ var el=document.getElementById(id);if(el)el.textContent=updateText;
+});
+document.getElementById("dataMeta").textContent="データ期間："+START+"〜"+END+"（"+(diffDays(START,END)+1)+"日分）・"+DATA.towns.length+"地区・分別"+DATA.items.length+"件（うち大型ごみ"+DATA.items.filter(function(i){return i[2]==="大型ごみ";}).length+"件）／データ時点："+DATA_AS_OF+"／最終更新："+PAGE_UPDATED_AT+"（ページ）";
+if(todayJst().date>"2027-01-03")document.getElementById("yearEnd").hidden=true;
+loadLocal();
+document.getElementById("largeDesired").value=state.largeDesired;
+document.getElementById("moveOut").value=state.moveOut;
+document.getElementById("moveIn").value=state.moveIn;
+renderPicker();renderCollection();renderItems();renderLargeAll();renderMoving();
+updateStorageStatus();
+</script>
+</body>
+</html>

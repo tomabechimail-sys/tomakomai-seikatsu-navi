@@ -1,9 +1,1721 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>美容</title>
-<style>body{margin:0;font-family:sans-serif}header{padding:10px;background:#0e7c86;color:#fff}header a{color:#fff;text-decoration:none;font-weight:bold}iframe{width:100%;height:calc(100dvh - 48px);border:0;display:block}</style>
-</head><body>
-<header><a href="./">← 一覧に戻る</a>　美容</header>
-<iframe id="app" src="about:blank"></iframe>
-<script>document.getElementById("app").src="https://muse.ai/s/shan-xiao-mu-shi-mei-rong-fb8bb0f2-xno6xnxlvhqxsgn/rhtPwqsCwZnvQ-WXTE_bG_xwfprCZCCjlUf43cC_CYY?t="+Date.now();</script>
-</body></html>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>苫小牧市 美容検索（共有用）</title>
+<style>
+:root{
+  /* 美容ジャンル色: ローズピンク（苫小牧版は明るめシェード） */
+  --bg:#fdf2f8; --card:#ffffff; --ink:#331a26; --sub:#7a5566; --line:#f3cddd;
+  --accent:#db2777; --accent-strong:#be185d; --accent-ink:#ffffff; --accent-soft:#fce7f3;
+  --chip:#ffffff; --chip-on:#db2777; --star:#d9930d;
+  --open:#1d7a4f; --open-bg:#e2f3ea; --closed:#8a6b78; --closed-bg:#f7e8ef;
+  --warn:#9a6206; --warn-bg:#fdf0d7;
+  --shadow:0 1px 3px rgba(219,39,119,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1d1117; --card:#2a1a22; --ink:#fbeef5; --sub:#d8b3c4; --line:#4a2b3a;
+    --accent:#f472b6; --accent-strong:#f9a8d4; --accent-ink:#3b0a20; --accent-soft:#452233;
+    --chip:#2a1a22; --chip-on:#f472b6; --star:#f0b64a;
+    --open:#6fd3a3; --open-bg:#173528; --closed:#d8b3c4; --closed-bg:#38222e;
+    --warn:#f0c06a; --warn-bg:#3a2f16;
+    --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
+  font-size:15px; line-height:1.55;
+}
+.wrap{max-width:880px;margin:0 auto;padding:16px 14px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.lead{margin:2px 2px 10px}
+.lead h1{font-size:21px;margin:0 0 4px;letter-spacing:.02em}
+.city-badge{
+  display:inline-block;vertical-align:3px;margin-left:8px;
+  background:var(--accent);color:var(--accent-ink);
+  font-size:12px;font-weight:800;letter-spacing:.06em;
+  border-radius:999px;padding:2px 11px;
+}
+:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px}
+.lead p{margin:0;color:var(--sub);font-size:13.5px}
+.lead p.updated{margin-top:6px;font-size:13px;font-weight:700;color:var(--accent-strong)}
+.note{
+  background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;
+  padding:10px 12px;font-size:12.5px;color:var(--ink);margin:0 0 14px;
+}
+.note b{color:var(--accent-strong)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+@media (max-width:520px){.tiles{grid-template-columns:repeat(4,1fr);gap:6px}}
+.tile{
+  appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:14px;padding:10px 4px 8px;min-height:64px;cursor:pointer;text-align:center;
+  box-shadow:var(--shadow);font:inherit;
+}
+.tile .t-label{display:block;font-size:13px;font-weight:700;line-height:1.3}
+.tile .t-count{display:block;font-size:11.5px;color:var(--sub);margin-top:2px}
+.tile[aria-pressed="true"]{background:var(--accent);border-color:var(--accent-strong);color:var(--accent-ink)}
+.tile[aria-pressed="true"] .t-count{color:var(--accent-ink);opacity:.85}
+.search{margin-bottom:12px}
+.search input{
+  width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;
+  background:var(--card);color:var(--ink);font:inherit;font-size:16px;padding:10px 14px;
+}
+.controls{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--shadow);margin-bottom:12px}
+.ctl-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.ctl-row:last-child{margin-bottom:0}
+.ctl-label{font-size:12px;font-weight:700;color:var(--sub);min-width:64px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.chip{
+  appearance:none;border:1px solid var(--line);background:var(--chip);color:var(--ink);
+  border-radius:999px;padding:8px 14px;min-height:38px;font:inherit;font-size:13.5px;cursor:pointer;
+}
+.seg button[aria-pressed="true"],.chip[aria-pressed="true"]{
+  background:var(--chip-on);border-color:var(--chip-on);color:var(--accent-ink);font-weight:700;
+}
+select{
+  min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card);
+  color:var(--ink);font:inherit;font-size:14px;padding:6px 8px;max-width:100%;
+}
+.result-head{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin:4px 2px 10px}
+.result-head .count{font-size:16px;font-weight:700}
+.result-head .sub{font-size:12.5px;color:var(--sub)}
+.reset{
+  appearance:none;border:none;background:none;color:var(--accent-strong);font:inherit;font-size:13px;
+  font-weight:700;cursor:pointer;padding:8px 4px;min-height:36px;margin-left:auto;
+}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:14px;margin-bottom:10px;box-shadow:var(--shadow);
+}
+.card-top{display:flex;gap:10px;align-items:flex-start}
+.rank{
+  flex:0 0 auto;min-width:34px;height:34px;border-radius:10px;background:var(--accent-soft);
+  color:var(--accent-strong);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;padding:0 6px;
+}
+.card h2{font-size:16.5px;margin:0;line-height:1.4;flex:1;min-width:0;overflow-wrap:anywhere}
+.fav{
+  flex:0 0 auto;appearance:none;border:1px solid var(--line);background:var(--card);
+  width:40px;height:40px;border-radius:12px;cursor:pointer;font-size:18px;line-height:1;color:var(--sub);
+}
+.fav[aria-pressed="true"]{color:var(--accent-strong);border-color:var(--accent-strong);background:var(--accent-soft)}
+.cats{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0}
+.cats span{font-size:11.5px;font-weight:700;background:var(--accent-soft);color:var(--accent-strong);border-radius:999px;padding:2px 9px}
+.rating{margin-top:8px;font-size:14px}
+.rating .star{color:var(--star);font-weight:800}
+.rating .src{color:var(--sub);font-size:12.5px}
+.rating .none{color:var(--sub)}
+.meta{margin-top:6px;font-size:13.5px;color:var(--ink)}
+.meta .dim{color:var(--sub)}
+.status{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 9px;margin-right:6px;vertical-align:1px}
+.status.open{background:var(--open-bg);color:var(--open)}
+.status.closed{background:var(--closed-bg);color:var(--closed)}
+.status.warn{background:var(--warn-bg);color:var(--warn)}
+details.hours{margin-top:4px;font-size:13px}
+details.hours summary{cursor:pointer;color:var(--accent-strong);font-weight:700;padding:6px 0;min-height:32px}
+details.hours table{border-collapse:collapse;margin:2px 0 4px}
+details.hours td{padding:2px 14px 2px 0;color:var(--ink)}
+details.hours td:first-child{color:var(--sub);font-weight:700}
+.offerings{margin-top:8px;font-size:12.5px;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.links a{
+  display:inline-flex;align-items:center;min-height:38px;padding:7px 13px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);color:var(--accent-strong);
+  font-size:13px;font-weight:700;text-decoration:none;
+}
+.links a.primary{background:var(--accent);border-color:var(--accent-strong);color:var(--accent-ink)}
+.links .nohp{
+  display:inline-flex;align-items:center;min-height:38px;padding:7px 13px;border-radius:999px;
+  border:1px dashed var(--line);color:var(--sub);font-size:13px;
+}
+.empty{
+  background:var(--card);border:1px dashed var(--line);border-radius:16px;
+  padding:28px 16px;text-align:center;color:var(--sub);
+}
+footer{margin-top:18px;font-size:12px;color:var(--sub);line-height:1.7;padding:0 2px}
+.msg{font-size:12.5px;color:var(--warn);margin-top:6px;display:none}
+
+/* イベント前プラン */
+.plan{margin-bottom:14px}
+.plan-entry{
+  appearance:none;width:100%;border:none;cursor:pointer;font:inherit;text-align:left;
+  background:linear-gradient(135deg,var(--accent),#9d174d);color:#fff;
+  border-radius:16px;padding:16px;display:flex;gap:12px;align-items:center;
+  box-shadow:var(--shadow);
+}
+@media (prefers-color-scheme: dark){
+  .plan-entry{background:linear-gradient(135deg,#be185d,#831843);color:#fff}
+}
+.plan-entry-main{flex:1;min-width:0}
+.plan-entry-title{display:block;font-size:18px;font-weight:800;letter-spacing:.02em}
+.plan-entry-sub{display:block;font-size:12.5px;opacity:.92;margin-top:3px;line-height:1.5}
+.plan-entry-cta{
+  flex:0 0 auto;background:#fff;color:#be185d;font-weight:800;font-size:13.5px;
+  border-radius:999px;padding:10px 16px;white-space:nowrap;
+}
+.plan-body{
+  background:var(--card);border:1px solid var(--line);border-top:none;
+  border-radius:0 0 16px 16px;padding:6px 14px 16px;box-shadow:var(--shadow);
+}
+.plan-step{margin-top:14px}
+.plan-step h3{font-size:14px;margin:0 0 8px}
+.plan-step h3 .step-no{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--accent-ink);
+  font-size:12px;font-weight:800;margin-right:7px;vertical-align:-4px;
+}
+.plan-chips{display:flex;flex-wrap:wrap;gap:6px}
+.plan-hint{font-size:12.5px;color:var(--sub);margin:7px 0 0}
+.plan-date-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.plan-date-row input[type="date"]{
+  min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);
+  color:var(--ink);font:inherit;font-size:16px;padding:8px 10px;
+}
+.plan-days{font-size:14px;font-weight:700;color:var(--accent-strong)}
+.plan-timing{margin:10px 0 0;padding:0;list-style:none}
+.plan-timing li{
+  border-top:1px solid var(--line);padding:8px 0;font-size:13.5px;
+}
+.plan-timing .t-genre{font-weight:800;margin-right:8px}
+.plan-timing .t-range{font-weight:700;color:var(--accent-strong)}
+.plan-timing .t-note{display:block;color:var(--sub);font-size:12.5px;margin-top:2px}
+.plan-timing .t-state{
+  display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;
+  padding:1px 9px;margin-left:8px;vertical-align:1px;
+}
+.plan-timing .t-state.now{background:var(--open-bg);color:var(--open)}
+.plan-timing .t-state.past{background:var(--warn-bg);color:var(--warn)}
+.plan-generate{
+  appearance:none;width:100%;border:none;cursor:pointer;font:inherit;
+  background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:16px;
+  border-radius:14px;min-height:52px;padding:12px;margin-top:16px;
+}
+.plan-generate:disabled{opacity:.45;cursor:default}
+.plan-result{margin-top:16px}
+.plan-summary{
+  background:var(--accent-soft);border:1px solid var(--line);border-radius:14px;
+  padding:12px 14px;font-size:13.5px;
+}
+.plan-summary .s-title{font-size:15.5px;font-weight:800;margin-bottom:4px}
+.plan-summary p{margin:4px 0}
+.plan-item{
+  border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px;
+  background:var(--card);
+}
+.plan-item-head{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:6px}
+.genre-badge{
+  background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:12.5px;
+  border-radius:999px;padding:3px 12px;
+}
+.plan-item .t-range{font-size:12.5px;font-weight:700;color:var(--accent-strong)}
+.plan-item h4{font-size:16.5px;margin:2px 0 0;line-height:1.4;overflow-wrap:anywhere}
+.avail-badge{
+  display:inline-block;background:var(--warn-bg);color:var(--warn);
+  font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 10px;margin-top:8px;
+}
+.plan-item-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.swap-btn{
+  appearance:none;border:1px solid var(--accent-strong);background:var(--card);color:var(--accent-strong);
+  border-radius:999px;padding:9px 16px;min-height:40px;font:inherit;font-size:13.5px;
+  font-weight:800;cursor:pointer;
+}
+.cand-pos{font-size:12.5px;color:var(--sub)}
+.checklist{margin:8px 0 0;padding:0;list-style:none}
+.checklist li{font-size:13.5px}
+.check-item{
+  appearance:none;border:none;background:none;color:var(--ink);font:inherit;text-align:left;
+  position:relative;width:100%;min-height:40px;padding:8px 0 8px 28px;cursor:pointer;
+}
+.check-item::before{
+  content:"";position:absolute;left:0;top:9px;width:19px;height:19px;border-radius:50%;
+  border:1.5px solid var(--accent-strong);background:var(--card);
+  font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;
+}
+.check-item[aria-pressed="true"]{color:var(--sub);text-decoration:line-through}
+.check-item[aria-pressed="true"]::before{
+  content:"✓";background:var(--accent);border-color:var(--accent-strong);color:var(--accent-ink);
+}
+.plan-foot-note{font-size:12px;color:var(--sub);margin:14px 0 0;line-height:1.7}
+.storage-box{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:10px 12px;margin:0 0 14px;font-size:12.5px;
+}
+.storage-box p{margin:0}
+.storage-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.clear-saved{
+  appearance:none;border:1px solid var(--accent-strong);background:var(--card);color:var(--accent-strong);
+  border-radius:999px;padding:8px 14px;min-height:38px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;
+}
+.storage-status{font-size:12.5px;font-weight:700;color:var(--open)}
+.storage-status:empty{display:none}
+.storage-status.warn{color:var(--warn)}
+.plan-storage-status{margin-top:8px}
+.sort-note{margin:8px 2px 0;font-size:12px;color:var(--sub);line-height:1.6}
+</style>
+</head>
+<body><div id="seikatsu-navi-back" style="position:fixed;top:0;left:0;right:0;height:44px;background:#0e7c86;color:#fff;z-index:99999;display:flex;align-items:center;padding:0 14px;font-family:sans-serif"><a href="./" style="color:#fff;text-decoration:none;font-weight:bold;font-size:15px">← 一覧に戻る</a></div><style>body{padding-top:44px !important}</style>
+<div class="wrap">
+  <div class="lead">
+    <h1>苫小牧市 美容検索<span class="city-badge">苫小牧</span></h1>
+    <p id="leadSub"></p>
+    <p class="updated" id="updatedLine"></p>
+  </div>
+  <p class="note" id="shareNote"></p>
+  <div class="storage-box">
+    <p>保存されるのは、「気になるお店」、イベント前プラン（イベントの種類・イベント日・ジャンルの選択・候補店・チェックリストの状態）と、検索条件（カテゴリ・キーワード・並び順・距離基準・半径・営業時間・エリア・「気になるお店のみ」）です。これらはこの端末内に保存されます。外部には送信されません。別の端末や別のブラウザには引き継がれません。<b>現在地だけは保存されません</b>（座標も「現在地」という選択も保存しないため、再読込後は距離基準が苫小牧駅に戻ります）。現在地は距離計算のためこの端末内でのみ使います。消すときは「保存した内容を消す」ボタンか、ブラウザのサイトデータ削除を使ってください。</p>
+    <div class="storage-row">
+      <button type="button" class="clear-saved" data-clear-saved>保存した内容を消す</button>
+      <span class="storage-status" id="storageStatus" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <section class="plan" aria-label="イベント前プラン">
+    <button type="button" class="plan-entry" id="planToggle" aria-expanded="false" aria-controls="planBody">
+      <span class="plan-entry-main">
+        <span class="plan-entry-title">イベント前プラン</span>
+        <span class="plan-entry-sub">結婚式・成人式・デートなどの前に、美容室・ネイル・まつげ・エステなどを組み合わせて、施術の時期とお店の候補を1つのプランにします</span>
+      </span>
+      <span class="plan-entry-cta" id="planToggleCta">プランを作る</span>
+    </button>
+    <div class="plan-body" id="planBody" hidden>
+      <div class="plan-step">
+        <h3><span class="step-no">1</span>イベントを選ぶ</h3>
+        <div class="plan-chips" id="planEvents" role="group" aria-label="イベントの種類"></div>
+      </div>
+      <div class="plan-step">
+        <h3><span class="step-no">2</span>ジャンルを選ぶ</h3>
+        <div class="plan-chips" id="planGenres" role="group" aria-label="プランに入れるジャンル"></div>
+        <p class="plan-hint">イベントに合わせた推奨ジャンルを最初に選んでいます。タップで追加・除外できます。</p>
+      </div>
+      <div class="plan-step">
+        <h3><span class="step-no">3</span>イベント日を入れる</h3>
+        <div class="plan-date-row">
+          <input type="date" id="planDate" aria-label="イベント日">
+          <span class="plan-days" id="planDaysLeft"></span>
+        </div>
+        <ul class="plan-timing" id="planTiming"></ul>
+        <p class="plan-hint">施術時期は一般的な目安です。効果や予約の空きを保証するものではありません。お店や施術内容によって適切な時期は変わるため、予約時にご相談ください。</p>
+      </div>
+      <div class="plan-step">
+        <h3><span class="step-no">4</span>距離の基準を選んでプランを作る</h3>
+        <div class="plan-date-row">
+          <select id="planBaseSel" aria-label="プランの距離の基準地点">
+            <option value="tomakomai">苫小牧駅</option>
+            <option value="numanohata">沼ノ端駅</option>
+            <option value="itoi">糸井駅</option>
+            <option value="aeon">イオンモール苫小牧</option>
+            <option value="current">現在地</option>
+          </select>
+          <span class="plan-hint" style="margin:0">基準地点からの距離・営業時間の確認状況・予約ページや電話などの連絡手段の有無と、同じエリアで近い店同士になることを優先して組み合わせます。本日営業中のお店（当日行ける可能性のあるお店）も優先します。口コミ評価による順位付けは行っていません。現在地は距離計算のためこの端末内でのみ使います。現在地は保存されません。</span>
+        </div>
+        <p class="msg" id="planGeoMsg"></p>
+        <button type="button" class="plan-generate" id="planGenerate">プランを作る</button>
+      </div>
+      <div class="plan-result" id="planResult"></div>
+      <p class="plan-foot-note" id="planShareNote"></p>
+      <div class="storage-row">
+        <button type="button" class="clear-saved" data-clear-saved>保存した内容を消す</button>
+        <span class="storage-status plan-storage-status" id="planStorageStatus" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="tiles" id="tiles" role="group" aria-label="目的別カテゴリ"></div>
+
+  <div class="search">
+    <input id="keyword" type="search" placeholder="店名・町名・メニューで探す" aria-label="キーワード検索">
+  </div>
+
+  <div class="controls">
+    <div class="ctl-row">
+      <span class="ctl-label">並び順</span>
+      <div class="seg" id="sortSeg" role="group" aria-label="並び順">
+        <button type="button" data-sort="name" aria-pressed="true">店名順</button>
+        <button type="button" data-sort="distance" aria-pressed="false">近い順</button>
+        <button type="button" data-sort="open" aria-pressed="false">営業中を先に</button>
+      </div>
+    </div>
+    <div class="ctl-row">
+      <span class="ctl-label">距離基準</span>
+      <select id="baseSel" aria-label="距離の基準地点">
+        <option value="tomakomai">苫小牧駅</option>
+        <option value="numanohata">沼ノ端駅</option>
+        <option value="itoi">糸井駅</option>
+        <option value="aeon">イオンモール苫小牧</option>
+        <option value="current">現在地</option>
+      </select>
+      <select id="radiusSel" aria-label="半径">
+        <option value="">半径：指定なし</option>
+        <option value="1">1km以内</option>
+        <option value="3">3km以内</option>
+        <option value="5">5km以内</option>
+        <option value="10">10km以内</option>
+      </select>
+    </div>
+    <div class="ctl-row">
+      <span class="ctl-label">営業時間</span>
+      <div class="seg" role="group" aria-label="営業時間で絞り込み">
+        <button type="button" class="chip" id="chipOpen" aria-pressed="false">今営業中</button>
+        <button type="button" class="chip" id="chipNight" aria-pressed="false">夜20時過ぎまで</button>
+        <button type="button" class="chip" id="chipWeekend" aria-pressed="false">土日どちらか営業</button>
+      </div>
+    </div>
+    <div class="ctl-row">
+      <span class="ctl-label">エリア</span>
+      <select id="areaSel" aria-label="エリア"></select>
+      <button type="button" class="chip" id="chipFav" aria-pressed="false">♥ 気になるお店のみ</button>
+    </div>
+    <p class="msg" id="geoMsg"></p>
+    <p class="sort-note">現在地は距離計算のためこの端末内でのみ使います。現在地は保存されません（再読込後は距離基準が苫小牧駅に戻ります）。その他の検索条件はこの端末内に保存されます。</p>
+    <p class="sort-note">並び順の根拠：「店名順」は店名の50音・アルファベット順、「近い順」は距離基準地点からの直線距離が近い順、「営業中を先に」は現在営業中のお店を先にし、同条件では店名順です。口コミの数値評価や口コミ件数による順位付け・絞り込みは行っていません。評価や口コミは各店の出典サービス（Google／ホットペッパービューティー等）のページでご確認ください。</p>
+  </div>
+
+  <div class="result-head">
+    <span class="count" id="resultCount"></span>
+    <span class="sub" id="resultSub"></span>
+    <button type="button" class="reset" id="resetBtn">条件をリセット</button>
+  </div>
+
+  <main id="list"></main>
+
+  <footer id="footNote"></footer>
+</div>
+
+<script>
+// データ時点（掲載データを取得・固定した時点）と、ページ最終更新（このページ自体を
+// 更新した時点）は別物なので分けて表示する。どちらもビルド時埋め込みの定数で、
+// 表示時に現在時刻から作らない（古いデータに新しい時刻を付けて新しく見せないため）。
+// 再構築する側は、ビルドのたびに PAGE_UPDATED_AT をそのビルド時刻へ必ず埋め込み直し、
+// データを取り直した場合だけ DATA_AS_OF もその取得時刻へ埋め込み直すこと。
+var DATA_AS_OF = "2026年12月12日 09:47";
+var PAGE_UPDATED_AT = "2026年12月12日 20:16";
+var SALONS = [{"id":1,"name":"NON EDGE","categories":["hair","eyelash"],"ratingSource":"google","reviewUrl":null,"homepageUrl":"http://www.nonedge.jp/","externalLinks":[{"kind":"instagram","url":"https://www.instagram.com/nonedge.salon"},{"kind":"facebook","url":"https://www.facebook.com/228114383984488"}],"website":null,"hours":[{"close":"19:00","day":0,"open":"09:00"},{"close":"19:00","day":1,"open":"09:00"},{"close":"19:00","day":3,"open":"09:00"},{"close":"19:00","day":4,"open":"09:00"},{"close":"19:00","day":5,"open":"09:00"},{"close":"19:00","day":6,"open":"09:00"}],"address":"苫小牧市拓勇東町8丁目1-1","phone":"+81 144-82-9080","lat":42.678943,"lng":141.679533,"offerings":"小顔カット、まつげパーマ、髪質改善ストレート、デザインカラー&エアリアルカラー、パーソナルカラー診断、透明感ある外国人風カラーのアディクシー"},{"id":2,"name":"リンパドレナージュルーム Cheer Smile","categories":["facial","relaxation"],"ratingSource":null,"reviewUrl":null,"homepageUrl":"https://cheersmile.jp/","externalLinks":[],"website":null,"hours":[{"close":"18:00","day":1,"open":"09:00"},{"close":"18:00","day":2,"open":"09:00"},{"close":"18:00","day":3,"open":"09:00"},{"close":"18:00","day":4,"open":"09:00"},{"close":"18:00","day":5,"open":"09:00"},{"close":"15:00","day":6,"open":"09:00"}],"address":"苫小牧市美園町4丁目19-11","phone":null,"lat":42.667447,"lng":141.616838,"offerings":null},{"id":3,"name":"もみかる苫小牧店","categories":["relaxation","slimming","facial"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000701257/?cstt=54","homepageUrl":"https://www.momikaru.com/tomakomai/","externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000701257/?cstt=54"},{"kind":"facebook","url":"https://www.facebook.com/111109831687522"}],"website":"https://beauty.hotpepper.jp/kr/slnH000701257/?cstt=54","hours":[{"close":"23:00","day":0,"open":"10:00"},{"close":"23:00","day":1,"open":"10:00"},{"close":"23:00","day":2,"open":"10:00"},{"close":"23:00","day":3,"open":"10:00"},{"close":"23:00","day":4,"open":"10:00"},{"close":"23:00","day":5,"open":"10:00"},{"close":"23:00","day":6,"open":"10:00"}],"address":"苫小牧市大成町2丁目3-1","phone":"+81 144-82-8192","lat":42.624903,"lng":141.568746,"offerings":"ボディケア、フェイシャル、小顔、シミケア、ヘッドスパ、もみほぐし"},{"id":4,"name":"nailsalon PrezeL(ネイルサロン プレジール)","categories":["nail"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[{"kind":"instagram","url":"https://instagram.com/nailsalon_prezel?igshid=1tli382slm2wl"}],"website":null,"hours":null,"address":"苫小牧市日の出町1丁目2-9","phone":null,"lat":42.649551,"lng":141.624175,"offerings":null},{"id":5,"name":"サロンattrait","categories":["removal"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[],"website":null,"hours":[{"close":"16:00","day":0,"open":"10:00"},{"close":"18:00","day":1,"open":"10:00"},{"close":"18:00","day":2,"open":"10:00"},{"close":"18:00","day":3,"open":"10:00"},{"close":"18:00","day":4,"open":"10:00"},{"close":"18:00","day":5,"open":"10:00"},{"close":"16:00","day":6,"open":"10:00"}],"address":"苫小牧市元中野町2丁目18-9 1階右側","phone":null,"lat":42.63635,"lng":141.614199,"offerings":null},{"id":6,"name":"Clip Hair Salon","categories":["hair"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[{"kind":"instagram","url":"https://www.instagram.com/clip_thehair?igsh=MW96cTV0MGs0NDkyOQ%3D%3D"}],"website":null,"hours":[{"close":"17:30","day":2,"open":"09:30"},{"close":"17:30","day":3,"open":"09:30"},{"close":"17:30","day":4,"open":"09:30"},{"close":"17:30","day":5,"open":"09:30"},{"close":"17:30","day":6,"open":"09:30"}],"address":"苫小牧市矢代町3丁目1-27","phone":"+81 144-73-9775","lat":42.627939,"lng":141.589536,"offerings":null},{"id":7,"name":"リンパケアサロン美巡","categories":["facial","relaxation"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[{"kind":"booking","url":"https://tol-app.jp/s/2khwma21ekxokct9kx5m"}],"website":"https://tol-app.jp/s/2khwma21ekxokct9kx5m","hours":[{"close":"18:00","day":0,"open":"10:00"},{"close":"18:00","day":1,"open":"10:00"},{"close":"18:00","day":2,"open":"10:00"},{"close":"18:00","day":3,"open":"10:00"},{"close":"18:00","day":4,"open":"10:00"},{"close":"18:00","day":5,"open":"10:00"},{"close":"18:00","day":6,"open":"10:00"}],"address":"苫小牧市新中野町2丁目19-15","phone":null,"lat":42.64421,"lng":141.612102,"offerings":"極フェイシャルトリートメント 初回価格、水光肌フェイシャル 初回価格、水光肌半顔体験、美巡フェイシャルリンパケア 初回価格、美巡フェイス＆ヘッド 初回価格"},{"id":8,"name":"りらくる 苫小牧日吉町店","categories":["relaxation"],"ratingSource":"google","reviewUrl":null,"homepageUrl":"https://relxle.com/usr/shop/detail/9119","externalLinks":[{"kind":"facebook","url":"https://www.facebook.com/551760291664288"}],"website":null,"hours":[{"close":"01:00","day":0,"open":"10:00"},{"close":"01:00","day":1,"open":"10:00"},{"close":"01:00","day":2,"open":"10:00"},{"close":"01:00","day":3,"open":"10:00"},{"close":"01:00","day":4,"open":"10:00"},{"close":"01:00","day":5,"open":"10:00"},{"close":"01:00","day":6,"open":"10:00"}],"address":"苫小牧市日吉町2丁目9-8","phone":"+81 50-3494-9145","lat":42.618555,"lng":141.548045,"offerings":null},{"id":9,"name":"美容室Terre","categories":["hair"],"ratingSource":"google","reviewUrl":null,"homepageUrl":"http://www.terre-hair.com/","externalLinks":[{"kind":"facebook","url":"https://www.facebook.com/245890998791989"}],"website":null,"hours":[{"close":"19:00","day":0,"open":"09:00"},{"close":"19:00","day":1,"open":"09:00"},{"close":"19:00","day":3,"open":"09:00"},{"close":"19:00","day":4,"open":"09:00"},{"close":"19:00","day":5,"open":"09:00"},{"close":"19:00","day":6,"open":"09:00"}],"address":"苫小牧市拓勇東町6丁目4-1","phone":"+81 144-55-2811","lat":42.672358,"lng":141.675327,"offerings":null},{"id":10,"name":"hair and spa Calahaヘアーアンドスパカラハ","categories":["hair","relaxation"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/slnH000689726/","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/slnH000689726/"}],"website":"https://beauty.hotpepper.jp/slnH000689726/","hours":[{"close":"20:00","day":0,"open":"09:00"},{"close":"18:00","day":1,"open":"09:00"},{"close":"20:00","day":3,"open":"09:00"},{"close":"20:00","day":4,"open":"09:00"},{"close":"21:00","day":5,"open":"09:00"},{"close":"20:00","day":6,"open":"09:00"}],"address":"苫小牧市元町3丁目8-17","phone":"+81 144-22-1561","lat":42.623728,"lng":141.576215,"offerings":"【トリートメント付】白髪ぼかしハイライト+カラー+カット、【大人気！艶髪】イルミナカラー＋カット、【話題沸騰！サラツヤな美髪へ髪質改善】美髪ストレート＋カット"},{"id":11,"name":"ヘアーチームCUE","categories":["hair"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/slnH000209922/","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/slnH000209922/"},{"kind":"listing","url":"https://www.mapion.co.jp/phonebook/M09001/01213/20130264722/"}],"website":"https://beauty.hotpepper.jp/slnH000209922/","hours":[{"close":"18:00","day":0,"open":"10:00"},{"close":"18:00","day":1,"open":"10:00"},{"close":"19:00","day":3,"open":"10:00"},{"close":"19:00","day":4,"open":"10:00"},{"close":"19:00","day":5,"open":"10:00"},{"close":"18:00","day":6,"open":"10:00"}],"address":"苫小牧市表町2丁目2-12","phone":"+81 144-33-0055","lat":42.63429,"lng":141.599832,"offerings":null},{"id":12,"name":"Oak By Sara Nail","categories":["nail","removal"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000623381/","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000623381/"}],"website":"https://beauty.hotpepper.jp/kr/slnH000623381/","hours":[{"close":"20:00","day":1,"open":"09:00"},{"close":"20:00","day":2,"open":"09:00"},{"close":"20:00","day":3,"open":"09:00"},{"close":"20:00","day":4,"open":"09:00"},{"close":"20:00","day":5,"open":"09:00"},{"close":"20:00","day":6,"open":"09:00"}],"address":"苫小牧市啓北町2丁目12-9 2F","phone":null,"lat":42.634335,"lng":141.562301,"offerings":"ジェルネイル、フィルイン、ハーブ脱毛、脱毛"},{"id":13,"name":"メナードフェイシャルエステサロン 新生台店","categories":["facial"],"ratingSource":null,"reviewUrl":null,"homepageUrl":"https://www.menard.co.jp/shop/00391638s/","externalLinks":[{"kind":"listing","url":"https://www.mapion.co.jp/phonebook/M09025/01213/20130262172/"}],"website":null,"hours":[{"close":"17:30","day":1,"open":"09:30"},{"close":"17:30","day":2,"open":"09:30"},{"close":"17:30","day":3,"open":"09:30"},{"close":"17:30","day":4,"open":"09:30"},{"close":"17:30","day":5,"open":"09:30"},{"close":"17:30","day":6,"open":"09:30"}],"address":"苫小牧市三光町5丁目20-13","phone":"+81 120-164-629","lat":42.658009,"lng":141.619895,"offerings":null},{"id":14,"name":"Kiroru","categories":["hair","nail"],"ratingSource":"google","reviewUrl":null,"homepageUrl":null,"externalLinks":[{"kind":"facebook","url":"https://www.facebook.com/560475384045958"},{"kind":"booking","url":"https://beauty-park.jp/shop/429410"}],"website":"https://beauty-park.jp/shop/429410","hours":[{"close":"20:00","day":0,"open":"10:00"},{"close":"20:00","day":2,"open":"10:00"},{"close":"20:00","day":3,"open":"10:00"},{"close":"20:00","day":4,"open":"10:00"},{"close":"20:00","day":5,"open":"10:00"},{"close":"20:00","day":6,"open":"10:00"}],"address":"苫小牧市北光町4丁目12-20","phone":"+81 144-77-6220","lat":42.64119,"lng":141.579279,"offerings":"フレンチネイル、スキニーフレンチ、マグネットネイル、ワンカラーネイル、シンプルネイル、定額ネイル"},{"id":15,"name":"フォルティシモ ビューティ・リラックス","categories":["hair","relaxation"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000460291/","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000460291/"}],"website":"https://beauty.hotpepper.jp/kr/slnH000460291/","hours":[{"close":"19:00","day":0,"open":"10:00"},{"close":"19:00","day":1,"open":"10:00"},{"close":"19:00","day":2,"open":"10:00"},{"close":"19:00","day":3,"open":"10:00"},{"close":"19:00","day":4,"open":"10:00"},{"close":"19:00","day":5,"open":"10:00"},{"close":"19:00","day":6,"open":"10:00"}],"address":"苫小牧市清水町1丁目1-6","phone":"+81 144-61-1147","lat":42.650263,"lng":141.603547,"offerings":null},{"id":16,"name":"こんどうマッサージサロン","categories":["relaxation"],"ratingSource":null,"reviewUrl":null,"homepageUrl":"https://kondomassagesalon.jp/","externalLinks":[{"kind":"instagram","url":"https://www.instagram.com/kondomassagesalon.02182"},{"kind":"facebook","url":"https://www.facebook.com/237588189784900"},{"kind":"listing","url":"https://www.mapion.co.jp/phonebook/M09010/01213/20130260304/"}],"website":null,"hours":[{"close":"19:00","day":0,"open":"09:00"},{"close":"19:00","day":1,"open":"09:00"},{"close":"19:00","day":2,"open":"09:00"},{"close":"19:00","day":3,"open":"09:00"},{"close":"19:00","day":4,"open":"09:00"},{"close":"19:00","day":5,"open":"09:00"},{"close":"19:00","day":6,"open":"09:00"}],"address":"苫小牧市表町1丁目3-4","phone":"+81 144-37-5885","lat":42.63452,"lng":141.6016,"offerings":null},{"id":17,"name":"Zuemu Nails","categories":["nail"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[],"website":null,"hours":null,"address":"苫小牧市大町1丁目4-12","phone":null,"lat":42.629949,"lng":141.612109,"offerings":null},{"id":18,"name":"TONE eyelash&nails","categories":["nail","eyelash"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[{"kind":"line","url":"https://lin.ee/xZHdlR7"}],"website":"https://lin.ee/xZHdlR7","hours":[{"close":"20:00","day":1,"open":"10:00"},{"close":"20:00","day":2,"open":"10:00"},{"close":"20:00","day":3,"open":"10:00"},{"close":"20:00","day":4,"open":"10:00"},{"close":"20:00","day":5,"open":"10:00"},{"close":"20:00","day":6,"open":"10:00"}],"address":"苫小牧市三光町2丁目23-8","phone":null,"lat":42.651719,"lng":141.615368,"offerings":"次世代まつ毛パーマ、パリジェンヌラッシュリフト、丁寧なカウンセリング、爪に優しいフィルイン付け替え、種類豊富なエクステ毛"},{"id":19,"name":"苫小牧エステサロン Reborn Amerry","categories":["facial","removal","relaxation","slimming"],"ratingSource":null,"reviewUrl":null,"homepageUrl":"https://reborn-amerry.com/","externalLinks":[{"kind":"instagram","url":"https://www.instagram.com/rebornamerry_natsuki/"},{"kind":"line","url":"https://lin.ee/0HPqK20"}],"website":null,"hours":[{"close":"18:00","day":0,"open":"09:00"},{"close":"18:00","day":1,"open":"09:00"},{"close":"18:00","day":2,"open":"09:09"},{"close":"18:00","day":3,"open":"09:00"},{"close":"18:00","day":4,"open":"09:00"},{"close":"18:00","day":5,"open":"09:00"},{"close":"18:00","day":6,"open":"09:00"}],"address":"苫小牧市川沿町5丁目13-21 ММビル 2F","phone":null,"lat":42.621826,"lng":141.525094,"offerings":"シュガーリング、ブライダルプラン、機械脱毛、ドライヘッドスパ、バストケア、リンパ"},{"id":20,"name":"エステティックrichee","categories":["facial","slimming","relaxation"],"ratingSource":"google","reviewUrl":null,"homepageUrl":"http://www.esthetic-richee.com/","externalLinks":[{"kind":"facebook","url":"https://www.facebook.com/598077196938781"}],"website":null,"hours":[{"close":"18:00","day":1,"open":"10:00"},{"close":"18:00","day":2,"open":"10:00"},{"close":"18:00","day":3,"open":"10:00"},{"close":"18:00","day":4,"open":"10:00"},{"close":"18:00","day":5,"open":"10:00"},{"close":"18:00","day":6,"open":"10:00"}],"address":"苫小牧市拓勇東町6丁目22-26","phone":null,"lat":42.675739,"lng":141.674537,"offerings":"ボディケアエステ、ヒト幹細胞フェイシャル、ブライダルエステ、リンパマッサージ、カッピング、パーソナルトレーニング"},{"id":21,"name":"R−Forest リラクゼーションマッサージ","categories":["relaxation"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[],"website":null,"hours":[{"close":"20:00","day":0,"open":"14:00"},{"close":"20:00","day":2,"open":"18:00"},{"close":"14:00","day":3,"open":"10:00"},{"close":"20:00","day":4,"open":"10:00"},{"close":"18:00","day":5,"open":"10:00"}],"address":"苫小牧市若草町1丁目6-17","phone":null,"lat":42.64081,"lng":141.609214,"offerings":null},{"id":22,"name":"Kyual-キュアル","categories":["eyelash"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000779095/","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000779095/"}],"website":"https://beauty.hotpepper.jp/kr/slnH000779095/","hours":[{"close":"18:00","day":0,"open":"09:00"},{"close":"18:00","day":1,"open":"09:00"},{"close":"18:00","day":2,"open":"09:00"},{"close":"18:00","day":3,"open":"09:00"},{"close":"18:00","day":4,"open":"09:00"},{"close":"18:00","day":5,"open":"09:00"},{"close":"18:00","day":6,"open":"09:00"}],"address":"苫小牧市日吉町1丁目7-4","phone":null,"lat":42.621789,"lng":141.559211,"offerings":"◆【ご新規様】圧倒的持続力★ledフラットラッシュ★120本、◆【ご新規様】次世代まつげパーマ★パリジェンヌ★"},{"id":23,"name":"Mystandard苫小牧美容室マイスタまつエクまつ毛パーマ","categories":["hair","eyelash"],"ratingSource":null,"reviewUrl":null,"homepageUrl":"http://my-standard.com/","externalLinks":[],"website":null,"hours":[{"close":"18:00","day":0,"open":"09:00"},{"close":"18:00","day":1,"open":"09:00"},{"close":"18:00","day":2,"open":"09:00"},{"close":"18:00","day":4,"open":"09:00"},{"close":"18:00","day":5,"open":"09:00"},{"close":"18:00","day":6,"open":"09:00"}],"address":"苫小牧市本町1丁目4-11 1F ﾃﾅﾝﾄ","phone":"+81 144-84-7655","lat":42.62982,"lng":141.592963,"offerings":"マニックパニック、さらさらトリートメント、透明感のあるカラー、バレイヤージュ、明るめな白髪染め、赤味を感じないカラー"},{"id":24,"name":"Biyopuraju Tomakomaiten","categories":["hair"],"ratingSource":null,"reviewUrl":null,"homepageUrl":"https://www.plage-bb.co.jp/beauty/store/11231","externalLinks":[{"kind":"listing","url":"https://www.mapion.co.jp/phonebook/M09001/01213/20130703075/"}],"website":null,"hours":[{"close":"18:15","day":0,"open":"08:45"},{"close":"18:15","day":1,"open":"08:45"},{"close":"18:15","day":2,"open":"08:45"},{"close":"18:15","day":3,"open":"08:45"},{"close":"18:15","day":4,"open":"08:45"},{"close":"18:15","day":5,"open":"08:45"},{"close":"18:15","day":6,"open":"08:45"}],"address":"苫小牧市表町5丁目5-4","phone":"+81 144-35-5600","lat":42.638466,"lng":141.598481,"offerings":"イルミナカラー、縮毛矯正、グレイカラー、ジュニアカット ※小学生まで、ケアプラス、ヘアマニキュア"},{"id":25,"name":"hair work's mirror's","categories":["hair"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[{"kind":"booking","url":"https://beauty-park.jp/shop/317472"}],"website":"https://beauty-park.jp/shop/317472","hours":[{"close":"18:00","day":2,"open":"09:30"},{"close":"18:00","day":3,"open":"09:30"},{"close":"18:00","day":4,"open":"09:30"},{"close":"18:00","day":5,"open":"09:30"},{"close":"18:00","day":6,"open":"09:30"}],"address":"苫小牧市元中野町3丁目3-13","phone":"+81 144-82-7711","lat":42.638083,"lng":141.613263,"offerings":null},{"id":27,"name":"メンズ脱毛専門店Blue Glow【ブルーグロウ】","categories":["removal"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000670289/","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000670289/"}],"website":"https://beauty.hotpepper.jp/kr/slnH000670289/","hours":[{"close":"22:00","day":0,"open":"10:00"},{"close":"22:00","day":1,"open":"10:00"},{"close":"22:00","day":2,"open":"10:00"},{"close":"22:00","day":3,"open":"10:00"},{"close":"22:00","day":6,"open":"10:00"}],"address":"苫小牧市王子町1丁目1-15 2~4F","phone":null,"lat":42.635527,"lng":141.598523,"offerings":null},{"id":28,"name":"もみほぐしセンター","categories":["relaxation"],"ratingSource":null,"reviewUrl":null,"homepageUrl":"https://momisen.hokkaido.jp/","externalLinks":[{"kind":"instagram","url":"https://www.instagram.com/momihogushicenter.tomakomai"},{"kind":"facebook","url":"https://www.facebook.com/103217545436777"}],"website":null,"hours":[{"close":"22:00","day":0,"open":"10:00"},{"close":"22:00","day":1,"open":"10:00"},{"close":"22:00","day":2,"open":"10:00"},{"close":"22:00","day":3,"open":"10:00"},{"close":"22:00","day":4,"open":"10:00"},{"close":"22:00","day":5,"open":"10:00"},{"close":"22:00","day":6,"open":"10:00"}],"address":"苫小牧市錦町1丁目1-2 スマイルホテル 1F","phone":"+81 144-84-8566","lat":42.632521,"lng":141.600006,"offerings":null},{"id":29,"name":"女性専用リラクゼーション Queen Jasmine（クイーンジャスミン）","categories":["relaxation"],"ratingSource":null,"reviewUrl":null,"homepageUrl":"https://queen-jasmine.com/","externalLinks":[],"website":null,"hours":[{"close":"19:00","day":0,"open":"10:00"},{"close":"19:00","day":1,"open":"10:00"},{"close":"19:00","day":2,"open":"10:00"},{"close":"17:00","day":4,"open":"11:00"},{"close":"20:00","day":5,"open":"10:30"},{"close":"19:00","day":6,"open":"10:00"}],"address":"苫小牧市住吉町2丁目1-1","phone":null,"lat":42.652599,"lng":141.609941,"offerings":null},{"id":30,"name":"privatesalonLien","categories":["nail","eyelash","removal"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000721953/?cstt=11","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000721953/?cstt=11"}],"website":"https://beauty.hotpepper.jp/kr/slnH000721953/?cstt=11","hours":[{"close":"20:00","day":1,"open":"09:00"},{"close":"20:00","day":2,"open":"09:00"},{"close":"20:00","day":3,"open":"09:00"},{"close":"20:00","day":4,"open":"09:00"},{"close":"20:00","day":5,"open":"09:00"},{"close":"20:00","day":6,"open":"09:00"}],"address":"苫小牧市王子町1丁目1-17","phone":null,"lat":42.635298,"lng":141.598644,"offerings":null},{"id":31,"name":"Ｍａｌｕ","categories":["removal","facial","slimming"],"ratingSource":null,"reviewUrl":null,"homepageUrl":"http://esthetic-malu.com/","externalLinks":[],"website":null,"hours":[{"close":"20:00","day":0,"open":"09:00"},{"close":"20:00","day":1,"open":"09:00"},{"close":"20:00","day":2,"open":"09:00"},{"close":"20:00","day":3,"open":"09:00"},{"close":"20:00","day":4,"open":"09:00"},{"close":"20:00","day":5,"open":"09:00"},{"close":"20:00","day":6,"open":"09:00"}],"address":"苫小牧市元中野町2丁目18-11","phone":"+81 144-84-8490","lat":42.636469,"lng":141.614089,"offerings":"脱毛メニュー、ボディコース、フェイシャルコース"},{"id":32,"name":"美容室MOCO","categories":["hair"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[{"kind":"facebook","url":"https://www.facebook.com/209321382892912"},{"kind":"listing","url":"https://www.mapion.co.jp/smp/phonebook/M09001/01213/20130587600/"}],"website":"https://www.mapion.co.jp/smp/phonebook/M09001/01213/20130587600/","hours":null,"address":"苫小牧市弥生町2丁目2-19","phone":"+81 144-72-9398","lat":42.627169,"lng":141.581088,"offerings":null},{"id":33,"name":"ビューティハウス香保留","categories":["hair"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[{"kind":"listing","url":"http://www.mapion.co.jp/phonebook/M02024/01213/20130263018/"}],"website":"http://www.mapion.co.jp/phonebook/M02024/01213/20130263018/","hours":null,"address":"苫小牧市末広町1丁目5-12","phone":"+81 144-32-7270","lat":42.631289,"lng":141.611527,"offerings":null},{"id":34,"name":"COLOR Hair Salon","categories":["hair"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[],"website":null,"hours":null,"address":"苫小牧市汐見町2丁目13-14","phone":"+81 144-36-3372","lat":42.629542,"lng":141.611205,"offerings":null},{"id":35,"name":"Hair Salon Ciel","categories":["hair"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[{"kind":"listing","url":"https://tomakomai.mypl.net/shop/00000377860/"}],"website":"https://tomakomai.mypl.net/shop/00000377860/","hours":[{"close":"18:00","day":0,"open":"09:00"},{"close":"18:00","day":2,"open":"09:00"},{"close":"18:00","day":3,"open":"09:00"},{"close":"18:00","day":4,"open":"09:00"},{"close":"18:00","day":5,"open":"09:00"},{"close":"18:00","day":6,"open":"09:00"}],"address":"苫小牧市旭町3丁目7-6 グランドール旭町","phone":"+81 50-8885-3318","lat":42.632608,"lng":141.601769,"offerings":null},{"id":36,"name":"bibi nail-苫小牧プライベートサロン‐","categories":["nail"],"ratingSource":null,"reviewUrl":null,"homepageUrl":"https://vividridge.jp/bibinail/","externalLinks":[],"website":null,"hours":[{"close":"17:00","day":1,"open":"09:00"},{"close":"17:00","day":2,"open":"09:00"},{"close":"17:00","day":3,"open":"09:00"},{"close":"17:00","day":4,"open":"09:00"},{"close":"17:00","day":5,"open":"09:00"}],"address":"苫小牧市ウトナイ北5丁目6-29 ViViD RiDGE 2階","phone":null,"lat":42.682333,"lng":141.68411,"offerings":"ケアネイル、カラーグラデーション、フットネイル、持ち込みデザイン、ワンカラー、クリア"},{"id":37,"name":"リラクゼーションマッサージ E&M","categories":["relaxation"],"ratingSource":null,"reviewUrl":null,"homepageUrl":"https://s0x5m.crayonsite.info/","externalLinks":[],"website":null,"hours":[{"close":"15:00","day":0,"open":"12:00"},{"close":"15:00","day":1,"open":"12:00"},{"close":"15:00","day":2,"open":"12:00"},{"close":"15:00","day":3,"open":"12:00"},{"close":"15:00","day":4,"open":"12:00"},{"close":"15:00","day":5,"open":"12:00"},{"close":"15:00","day":6,"open":"12:00"}],"address":"苫小牧市錦町2丁目5-15","phone":null,"lat":42.633807,"lng":141.597527,"offerings":null},{"id":38,"name":"マタニティ専門エステサロンResten.","categories":["facial"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[{"kind":"listing","url":"https://www.mapion.co.jp/phonebook/M09025/01213/20133026580/"}],"website":"https://www.mapion.co.jp/phonebook/M09025/01213/20133026580/","hours":[{"close":"17:00","day":1,"open":"10:00"},{"close":"17:00","day":2,"open":"10:00"},{"close":"17:00","day":3,"open":"10:00"},{"close":"17:00","day":4,"open":"10:00"},{"close":"17:00","day":5,"open":"10:00"},{"close":"15:00","day":6,"open":"10:00"}],"address":"苫小牧市本町1丁目1-4 アクアコート 206号室","phone":"+81 144-84-1518","lat":42.629515,"lng":141.595068,"offerings":null},{"id":39,"name":"ビューティー＆エステティック・ルビー","categories":["hair","facial"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[],"website":null,"hours":null,"address":"苫小牧市本幸町2丁目3-17 グランドール本幸町","phone":"+81 144-61-1575","lat":42.628471,"lng":141.594206,"offerings":null},{"id":40,"name":"Beauty Bros（ビューティーブロス）","categories":["hair","nail"],"ratingSource":null,"reviewUrl":null,"homepageUrl":"https://beautybros.net/","externalLinks":[{"kind":"listing","url":"https://www.mapion.co.jp/phonebook/M09025/01213/20133037892/"}],"website":null,"hours":[{"close":"17:00","day":0,"open":"10:00"},{"close":"20:00","day":1,"open":"10:00"},{"close":"20:00","day":2,"open":"10:00"},{"close":"20:00","day":3,"open":"10:00"},{"close":"20:00","day":4,"open":"10:00"},{"close":"20:00","day":5,"open":"10:00"},{"close":"17:00","day":6,"open":"10:00"}],"address":"苫小牧市春日町1丁目3-4 グリーンビル 1階","phone":"+81 144-36-1580","lat":42.645159,"lng":141.603784,"offerings":null},{"id":41,"name":"nail salon R","categories":["nail"],"ratingSource":"other","reviewUrl":"https://nailbook.jp/nail-salon/31167/","homepageUrl":null,"externalLinks":[{"kind":"booking","url":"https://nailbook.jp/nail-salon/31167/"}],"website":"https://nailbook.jp/nail-salon/31167/","hours":null,"address":"苫小牧市錦町2丁目4-7","phone":null,"lat":42.632618,"lng":141.596441,"offerings":null},{"id":43,"name":"ほぐし処匠","categories":["relaxation"],"ratingSource":"google","reviewUrl":null,"homepageUrl":"https://hogushi-takumi-tomakomai.amebaownd.com/","externalLinks":[{"kind":"facebook","url":"https://www.facebook.com/609524629105752"}],"website":null,"hours":[{"close":"19:00","day":1,"open":"09:00"},{"close":"19:00","day":2,"open":"09:00"},{"close":"19:00","day":3,"open":"09:00"},{"close":"19:00","day":4,"open":"09:00"},{"close":"19:00","day":5,"open":"09:00"},{"close":"19:00","day":6,"open":"09:00"}],"address":"苫小牧市美園町2丁目2-3","phone":"+81 144-56-5596","lat":42.657495,"lng":141.614738,"offerings":null},{"id":44,"name":"Luxul Tomakomai Store","categories":["nail"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000727972/?cstt=4","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000727972/?cstt=4"}],"website":"https://beauty.hotpepper.jp/kr/slnH000727972/?cstt=4","hours":[{"close":"20:00","day":0,"open":"10:00"},{"close":"20:00","day":1,"open":"10:00"},{"close":"20:00","day":2,"open":"10:00"},{"close":"20:00","day":3,"open":"10:00"},{"close":"20:00","day":4,"open":"10:00"},{"close":"20:00","day":5,"open":"10:00"},{"close":"20:00","day":6,"open":"10:00"}],"address":"苫小牧市木場町1丁目6-1 MEGAドン・キホーテ 3F","phone":"+81 144-56-5277","lat":42.641087,"lng":141.595096,"offerings":null},{"id":45,"name":"Salon Kvell by chouchou 苫小牧エステ","categories":["removal","facial"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000407211/?gmb","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000407211/?gmb"},{"kind":"instagram","url":"https://www.instagram.com/salon_kotton"},{"kind":"facebook","url":"https://www.facebook.com/435396263235340"}],"website":"https://beauty.hotpepper.jp/kr/slnH000407211/?gmb","hours":[{"close":"18:00","day":0,"open":"09:00"},{"close":"18:00","day":1,"open":"09:00"},{"close":"18:00","day":2,"open":"09:00"},{"close":"18:00","day":3,"open":"09:00"},{"close":"18:00","day":4,"open":"09:00"},{"close":"18:00","day":5,"open":"09:00"},{"close":"18:00","day":6,"open":"09:00"}],"address":"苫小牧市明野新町3丁目1-21","phone":"+81 144-84-8484","lat":42.65819,"lng":141.632761,"offerings":"人気no１平日初回★全身光脱毛 ※女性のみ ￥15000→、後姿まで美しく♪うなじワックス脱毛 ￥3000"},{"id":46,"name":"美容室Shine","categories":["hair"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[],"website":null,"hours":null,"address":"苫小牧市桜木町3丁目17-17","phone":"+81 144-72-7211","lat":42.630346,"lng":141.5502,"offerings":null},{"id":47,"name":"A9 Aeon Mall Tomakomai Store","categories":["nail"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000640085/","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000640085/"}],"website":"https://beauty.hotpepper.jp/kr/slnH000640085/","hours":[{"close":"20:00","day":0,"open":"10:00"},{"close":"20:00","day":1,"open":"10:00"},{"close":"20:00","day":2,"open":"10:00"},{"close":"20:00","day":3,"open":"10:00"},{"close":"20:00","day":4,"open":"10:00"},{"close":"20:00","day":5,"open":"10:00"},{"close":"20:00","day":6,"open":"10:00"}],"address":"苫小牧市柳町3丁目1-20 イオンモール苫小牧店 2F","phone":"+81 144-84-3992","lat":42.656393,"lng":141.641386,"offerings":"【平日限定】【オフ無料】【foot】ワンカラー -選べる300色- ￥4400、【平日｜16時まで限定】オフ無料♪ちゅるんワンカラー ￥3300"},{"id":48,"name":"BiONAS","categories":["nail","eyelash","removal"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000596652/","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000596652/"}],"website":"https://beauty.hotpepper.jp/kr/slnH000596652/","hours":[{"close":"17:00","day":1,"open":"09:00"},{"close":"17:00","day":2,"open":"09:00"},{"close":"17:00","day":3,"open":"09:00"},{"close":"17:00","day":4,"open":"09:00"},{"close":"17:00","day":5,"open":"09:00"},{"close":"17:00","day":6,"open":"09:00"}],"address":"苫小牧市幸町1丁目1-1 2F","phone":null,"lat":42.628548,"lng":141.593389,"offerings":"【ネイル】持ち込みデザイン ～、ニュアンス ガーリー"},{"id":49,"name":"Ｌａｖｉｅ","categories":["hair"],"ratingSource":"google","reviewUrl":null,"homepageUrl":"http://lavie-salon.com/","externalLinks":[{"kind":"facebook","url":"https://www.facebook.com/605226956157290"}],"website":null,"hours":[{"close":"18:00","day":0,"open":"09:00"},{"close":"19:00","day":1,"open":"10:00"},{"close":"19:00","day":3,"open":"10:00"},{"close":"19:00","day":4,"open":"10:00"},{"close":"19:00","day":5,"open":"10:00"},{"close":"19:00","day":6,"open":"10:00"}],"address":"苫小牧市しらかば町5丁目16-7","phone":"+81 144-76-1183","lat":42.62706,"lng":141.544179,"offerings":"カット、パーマ、カラー"},{"id":50,"name":"Mahina Hou ～natural hair salon~(マヒナ ホウ)","categories":["hair"],"ratingSource":null,"reviewUrl":null,"homepageUrl":"https://mahina-hou-1.jimdosite.com/","externalLinks":[],"website":null,"hours":[{"close":"16:00","day":1,"open":"09:30"},{"close":"18:30","day":2,"open":"09:30"},{"close":"18:30","day":3,"open":"09:30"},{"close":"18:30","day":4,"open":"09:30"},{"close":"13:00","day":5,"open":"09:30"},{"close":"18:30","day":6,"open":"09:30"}],"address":"苫小牧市本町2丁目2-1","phone":"+81 144-56-5873","lat":42.630478,"lng":141.593932,"offerings":null},{"id":51,"name":"SALON de RICHE","categories":["nail","eyelash","relaxation"],"ratingSource":"google","reviewUrl":null,"homepageUrl":"http://salonriche.com/","externalLinks":[{"kind":"facebook","url":"https://www.facebook.com/1026006177455331"}],"website":null,"hours":[{"close":"18:45","day":0,"open":"08:00"},{"close":"19:30","day":1,"open":"08:30"},{"close":"19:30","day":2,"open":"08:30"},{"close":"19:30","day":3,"open":"08:30"},{"close":"19:30","day":4,"open":"08:30"},{"close":"19:30","day":5,"open":"08:30"},{"close":"18:45","day":6,"open":"08:00"}],"address":"苫小牧市春日町3丁目11-21","phone":"+81 144-56-5626","lat":42.649469,"lng":141.604344,"offerings":"マグネットネイル、定額ネイル、まつ毛パーマ、まつ毛エクステ、ヘッドスパ、髪質改善トリートメント"},{"id":52,"name":"__.MiRinail","categories":["nail"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[],"website":null,"hours":[{"close":"16:00","day":1,"open":"09:00"},{"close":"16:00","day":2,"open":"09:00"},{"close":"16:00","day":3,"open":"09:00"},{"close":"16:00","day":4,"open":"09:00"},{"close":"16:00","day":5,"open":"09:00"},{"close":"15:00","day":6,"open":"09:00"}],"address":"苫小牧市王子町1丁目1-17 テナント 2階 1号室","phone":null,"lat":42.635292,"lng":141.598641,"offerings":null},{"id":53,"name":"S Hair","categories":["hair"],"ratingSource":null,"reviewUrl":null,"homepageUrl":"https://shair.jp/","externalLinks":[{"kind":"facebook","url":"https://www.facebook.com/100126954792033"}],"website":null,"hours":[{"close":"00:00","day":2,"open":"14:00"},{"close":"00:00","day":3,"open":"14:00"},{"close":"00:00","day":4,"open":"14:00"},{"close":"00:00","day":5,"open":"14:00"},{"close":"00:00","day":6,"open":"14:00"}],"address":"苫小牧市表町2丁目2-4","phone":"+81 144-82-7866","lat":42.634141,"lng":141.600931,"offerings":"メンズカット、パーマ、縮毛矯正、ブリーチ、ヘアカラー、ヘアカット"},{"id":54,"name":"ヘアー&メイクギャルソン","categories":["hair"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[{"kind":"listing","url":"https://www.navitime.co.jp/poi?spot=00011-010144218"}],"website":"https://www.navitime.co.jp/poi?spot=00011-010144218","hours":null,"address":"苫小牧市緑町2丁目1-1","phone":"+81 144-34-2994","lat":42.641847,"lng":141.600301,"offerings":null},{"id":55,"name":"ブリリアント","categories":["eyelash","removal","facial"],"ratingSource":"google","reviewUrl":null,"homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000663654/blog/bidA132137162.html"},{"kind":"instagram","url":"https://www.instagram.com/brilliant.beauty.up"},{"kind":"facebook","url":"https://www.facebook.com/470616399674397"},{"kind":"listing","url":"https://www.mapion.co.jp/phonebook/M09025/01213/20130629256/"}],"website":null,"hours":[{"close":"17:30","day":2,"open":"10:00"},{"close":"17:30","day":3,"open":"10:00"},{"close":"17:30","day":4,"open":"10:00"},{"close":"17:30","day":5,"open":"10:00"},{"close":"17:30","day":6,"open":"10:00"}],"address":"苫小牧市緑町2丁目7-11","phone":"+81 144-32-6828","lat":42.645709,"lng":141.600148,"offerings":"パリジェンヌラッシュリフト、まつげパーマ、まつげエクステ、Wax脱毛、セルフ脱毛、フェイシャル"},{"id":56,"name":"nail salon La Luna","categories":["nail"],"ratingSource":null,"reviewUrl":"https://nailbook.jp/nail-salon/25719/","homepageUrl":null,"externalLinks":[{"kind":"instagram","url":"https://www.instagram.com/la_luna85"},{"kind":"facebook","url":"https://www.facebook.com/312867669511677"},{"kind":"booking","url":"https://nailbook.jp/nail-salon/25719/"}],"website":"https://nailbook.jp/nail-salon/25719/","hours":[{"close":"18:00","day":1,"open":"09:00"},{"close":"18:00","day":2,"open":"09:00"},{"close":"18:00","day":3,"open":"09:00"},{"close":"18:00","day":4,"open":"09:00"},{"close":"18:00","day":5,"open":"09:00"},{"close":"18:00","day":6,"open":"09:00"}],"address":"苫小牧市表町1丁目3-4","phone":null,"lat":42.634518,"lng":141.601606,"offerings":"マグネットネイル、ワンカラーネイル、持ち込みデザイン、長さだし、カラーグラデーション、ラメグラデーション"},{"id":57,"name":"HAIRSPACE Le rond by chou chou 苫小牧店","categories":["hair"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/slnH000373924/","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/slnH000373924/"},{"kind":"facebook","url":"https://www.facebook.com/249685982095841"}],"website":"https://beauty.hotpepper.jp/slnH000373924/","hours":[{"close":"18:00","day":0,"open":"09:00"},{"close":"18:00","day":1,"open":"09:00"},{"close":"18:00","day":3,"open":"09:00"},{"close":"18:00","day":4,"open":"09:00"},{"close":"18:00","day":5,"open":"09:00"},{"close":"18:00","day":6,"open":"09:00"}],"address":"苫小牧市北栄町1丁目14-26","phone":"+81 144-61-1255","lat":42.674495,"lng":141.691383,"offerings":"イルミナカラー、ハイライトカラー、ミルクティーカラー、ブルーブラックカラー、カット、頭皮ケアスパ"},{"id":58,"name":"CUT倶楽部サン","categories":["hair"],"ratingSource":"hotpepper","reviewUrl":"http://beauty.hotpepper.jp/slnH000213280/","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"http://beauty.hotpepper.jp/slnH000213280/"}],"website":"http://beauty.hotpepper.jp/slnH000213280/","hours":[{"close":"18:00","day":0,"open":"08:00"},{"close":"19:00","day":1,"open":"08:30"},{"close":"19:00","day":3,"open":"08:30"},{"close":"19:00","day":4,"open":"08:30"},{"close":"19:00","day":5,"open":"08:30"},{"close":"19:00","day":6,"open":"08:30"}],"address":"苫小牧市旭町2丁目4-25","phone":"+81 144-33-8936","lat":42.630184,"lng":141.607394,"offerings":null},{"id":59,"name":"メルスィ苫小牧店","categories":["removal","facial","slimming"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000420060/?cstt=23","homepageUrl":"http://merci-esthe.net/","externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000420060/?cstt=23"}],"website":null,"hours":[{"close":"17:00","day":0,"open":"10:00"},{"close":"18:00","day":2,"open":"10:00"},{"close":"18:00","day":3,"open":"10:00"},{"close":"18:00","day":4,"open":"10:00"},{"close":"18:00","day":5,"open":"10:00"},{"close":"18:00","day":6,"open":"10:00"}],"address":"苫小牧市新開町4丁目6-3","phone":"+81 144-84-1521","lat":42.660884,"lng":141.640531,"offerings":"Lady’s 脱毛、Men’s 脱毛、シミ取り集中ケア、燃焼系リンパスリムコース、シワ・たるみ・小顔エイジングケア、セルライト撃退痩せコース"},{"id":60,"name":"chouchou α 苫小牧店","categories":["hair"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/slnH000346030/","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/slnH000346030/"}],"website":"https://beauty.hotpepper.jp/slnH000346030/","hours":[{"close":"19:30","day":0,"open":"09:00"},{"close":"19:30","day":1,"open":"09:00"},{"close":"19:30","day":3,"open":"09:00"},{"close":"19:30","day":4,"open":"09:00"},{"close":"19:30","day":5,"open":"09:00"},{"close":"19:30","day":6,"open":"09:00"}],"address":"苫小牧市拓勇西町4丁目2-2","phone":"+81 144-84-3636","lat":42.668531,"lng":141.672757,"offerings":"【光色】イルミナカラー＋カット、【＊人気ｎｏ．1＊】イルミナカラー＋カット＋艶トリートメント"},{"id":61,"name":"プライベートネイルLumirise","categories":["nail"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[{"kind":"line","url":"https://lin.ee/zXJvDfi"},{"kind":"facebook","url":"https://www.facebook.com/107796620840582"}],"website":"https://lin.ee/zXJvDfi","hours":[{"close":"18:00","day":1,"open":"11:00"},{"close":"18:00","day":2,"open":"11:00"},{"close":"18:00","day":3,"open":"11:00"},{"close":"18:00","day":4,"open":"11:00"},{"close":"18:00","day":5,"open":"11:00"}],"address":"苫小牧市しらかば町4丁目13-13","phone":null,"lat":42.625144,"lng":141.53898,"offerings":null},{"id":62,"name":"ボディメイクサロンエヴィ","categories":["facial","removal","slimming"],"ratingSource":null,"reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000440588/review/","homepageUrl":"http://eve2014.com/","externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000440588/review/"},{"kind":"instagram","url":"https://www.instagram.com/body_make_salon_eve"},{"kind":"facebook","url":"https://www.facebook.com/928951913858344"}],"website":null,"hours":[{"close":"18:00","day":0,"open":"10:00"},{"close":"20:00","day":1,"open":"10:00"},{"close":"20:00","day":2,"open":"10:00"},{"close":"20:00","day":3,"open":"10:00"},{"close":"20:00","day":4,"open":"10:00"},{"close":"20:00","day":5,"open":"10:00"},{"close":"19:00","day":6,"open":"10:00"}],"address":"苫小牧市木場町3丁目13-12 KSビル 1F","phone":"+81 144-84-3634","lat":42.64569,"lng":141.591041,"offerings":"フェイシャル、ボディケアエステ、脱毛、美容整体、ラッシュアディクトまつ毛美容液、ドレナージュスパッツ"},{"id":63,"name":"ヘアーサロンしずく","categories":["hair","relaxation"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/slnH000456509/","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/slnH000456509/"},{"kind":"booking","url":"https://beauty-park.jp/shop/440588"}],"website":"https://beauty-park.jp/shop/440588","hours":[{"close":"17:00","day":0,"open":"10:00"},{"close":"17:00","day":1,"open":"10:00"},{"close":"17:00","day":2,"open":"10:00"},{"close":"17:00","day":4,"open":"10:00"},{"close":"17:00","day":5,"open":"10:00"},{"close":"17:00","day":6,"open":"10:00"}],"address":"苫小牧市表町3丁目2-13 2F","phone":"+81 144-36-5444","lat":42.637158,"lng":141.598315,"offerings":"オーガニックカラー、ヘッドスパ、レディースシェービング"},{"id":64,"name":"PARE・TEC・m","categories":["nail","relaxation"],"ratingSource":null,"reviewUrl":null,"homepageUrl":"https://www.pare-tec-m.com/","externalLinks":[],"website":null,"hours":[{"close":"19:00","day":1,"open":"10:00"},{"close":"19:00","day":2,"open":"10:00"},{"close":"19:00","day":3,"open":"10:00"},{"close":"19:00","day":4,"open":"10:00"},{"close":"19:00","day":5,"open":"10:00"},{"close":"19:00","day":6,"open":"10:00"}],"address":"苫小牧市大町2丁目2-5","phone":"+81 144-77-3236","lat":42.630988,"lng":141.595045,"offerings":null},{"id":65,"name":"Hair Salon ALCALM","categories":["hair"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/slnH000421804/","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/slnH000421804/"}],"website":"https://beauty.hotpepper.jp/slnH000421804/","hours":[{"close":"21:00","day":0,"open":"09:00"},{"close":"21:00","day":1,"open":"09:00"},{"close":"21:00","day":2,"open":"09:00"},{"close":"21:00","day":3,"open":"09:00"},{"close":"21:00","day":4,"open":"09:00"},{"close":"21:00","day":5,"open":"09:00"},{"close":"21:00","day":6,"open":"09:00"}],"address":"苫小牧市北光町4丁目13-15","phone":null,"lat":42.640551,"lng":141.577569,"offerings":null},{"id":66,"name":"Komorebi Hair Salon","categories":["hair"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[{"kind":"listing","url":"https://tomakomai.mypl.net/shop/00000362629/"}],"website":"https://tomakomai.mypl.net/shop/00000362629/","hours":[{"close":"18:30","day":0,"open":"10:00"},{"close":"18:30","day":1,"open":"10:00"},{"close":"18:30","day":2,"open":"10:00"},{"close":"18:30","day":4,"open":"10:00"},{"close":"18:30","day":5,"open":"10:00"},{"close":"18:30","day":6,"open":"10:00"}],"address":"苫小牧市表町3丁目2-2","phone":"+81 144-37-0022","lat":42.636307,"lng":141.599028,"offerings":null},{"id":67,"name":"Total beauty salon Tiara","categories":["nail","eyelash","facial","removal"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000516500/","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000516500/"}],"website":"https://beauty.hotpepper.jp/kr/slnH000516500/","hours":[{"close":"19:00","day":1,"open":"09:00"},{"close":"19:00","day":2,"open":"09:00"},{"close":"19:00","day":3,"open":"09:00"},{"close":"19:00","day":4,"open":"09:00"},{"close":"19:00","day":5,"open":"09:00"},{"close":"19:00","day":6,"open":"09:00"}],"address":"苫小牧市明野新町6丁目24-17","phone":"+81 144-84-1120","lat":42.661869,"lng":141.628829,"offerings":"【new】prism & jewel マグネット、【ツルツルプルプル♪フットケア】初回、【ハイドラ美容液毛穴洗浄フェイシャル】初回、【最新光脱毛】両脇&vio"},{"id":68,"name":"ビューティサロンドォール","categories":["hair"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[{"kind":"listing","url":"https://www.navitime.co.jp/poi?spot=00011-010144161"}],"website":"https://www.navitime.co.jp/poi?spot=00011-010144161","hours":null,"address":"苫小牧市表町2丁目3-9","phone":"+81 144-36-1002","lat":42.63459,"lng":141.599725,"offerings":null},{"id":69,"name":"ｶｯﾄ&ｴｽﾃﾃｨｯｸ トリムタブ","categories":["hair","facial"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[],"website":null,"hours":[{"close":"19:00","day":0,"open":"10:00"},{"close":"19:00","day":1,"open":"10:00"},{"close":"19:00","day":2,"open":"10:00"},{"close":"19:00","day":3,"open":"10:00"},{"close":"19:00","day":6,"open":"10:00"}],"address":"苫小牧市木場町2丁目20-15","phone":"+81 144-56-5288","lat":42.645959,"lng":141.596399,"offerings":null},{"id":70,"name":"アロママッサージ Blue Hazel","categories":["relaxation","slimming","facial"],"ratingSource":null,"reviewUrl":null,"homepageUrl":"https://blue-hazel.net/","externalLinks":[],"website":null,"hours":[{"close":"20:00","day":1,"open":"10:30"}],"address":"苫小牧市北栄町1丁目14-24","phone":null,"lat":42.674366,"lng":141.691232,"offerings":null},{"id":71,"name":"Hair Salon Ohana","categories":["hair"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/slnH000807756/review/","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/slnH000807756/review/"},{"kind":"facebook","url":"https://www.facebook.com/186595038521084"}],"website":"https://beauty.hotpepper.jp/slnH000208467/","hours":[{"close":"18:00","day":0,"open":"09:30"},{"close":"15:00","day":1,"open":"09:30"},{"close":"18:00","day":3,"open":"09:30"},{"close":"18:00","day":4,"open":"09:30"},{"close":"18:00","day":5,"open":"09:30"},{"close":"18:00","day":6,"open":"09:30"}],"address":"苫小牧市本幸町1丁目1-9","phone":"+81 144-34-5568","lat":42.627868,"lng":141.59694,"offerings":null},{"id":72,"name":"e - NOCK Hair Salon","categories":["hair"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[],"website":null,"hours":[{"close":"16:00","day":0,"open":"09:30"},{"close":"17:30","day":2,"open":"09:30"},{"close":"17:30","day":3,"open":"09:30"},{"close":"17:30","day":4,"open":"09:30"},{"close":"17:30","day":5,"open":"09:30"},{"close":"17:30","day":6,"open":"09:30"}],"address":"苫小牧市新中野町2丁目19-6","phone":"+81 144-84-8393","lat":42.643524,"lng":141.612451,"offerings":null},{"id":73,"name":"Spark (SPARK) Hair Salon","categories":["hair"],"ratingSource":null,"reviewUrl":null,"homepageUrl":"http://takatoshiara.amebaownd.com/","externalLinks":[{"kind":"listing","url":"https://www.navitime.co.jp/poi?spot=00011-010144104"}],"website":null,"hours":[{"close":"20:00","day":0,"open":"10:00"},{"close":"20:00","day":1,"open":"10:00"},{"close":"20:00","day":2,"open":"10:00"},{"close":"20:00","day":4,"open":"10:00"},{"close":"20:00","day":5,"open":"10:00"},{"close":"20:00","day":6,"open":"10:00"}],"address":"苫小牧市表町1丁目3-24 ワールドビル 1F","phone":"+81 144-37-0888","lat":42.634571,"lng":141.601824,"offerings":null},{"id":74,"name":"エステティックサロンパワービューティー苫小牧店","categories":["facial","hair"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[{"kind":"listing","url":"https://www.navitime.co.jp/poi?spot=00011-090100359"},{"kind":"listing","url":"http://www.mapion.co.jp/phonebook/M09025/01213/20130260465/"}],"website":"https://www.navitime.co.jp/poi?spot=00011-090100359","hours":null,"address":"苫小牧市表町4丁目3-1","phone":"+81 144-31-6565","lat":42.637921,"lng":141.601195,"offerings":null},{"id":75,"name":"Brown (ブラウン)","categories":["hair"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/slnH000574487/","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/slnH000574487/"},{"kind":"facebook","url":"https://www.facebook.com/107706681758645"}],"website":"https://beauty.hotpepper.jp/slnH000574487/","hours":[{"close":"19:00","day":0,"open":"09:00"},{"close":"17:00","day":1,"open":"09:00"},{"close":"19:00","day":2,"open":"09:00"},{"close":"19:00","day":3,"open":"09:00"},{"close":"19:00","day":4,"open":"09:00"},{"close":"17:00","day":5,"open":"09:00"},{"close":"19:00","day":6,"open":"09:00"}],"address":"苫小牧市啓北町1丁目16-17 1F","phone":null,"lat":42.632484,"lng":141.566463,"offerings":"カット＋tokioトリートメント、【new】カット＋補修・艶髪 プレトワカラー、【人気no.2】カット＋高彩度・透明感 アディクシーカラー"},{"id":76,"name":"te.cara","categories":["facial","relaxation"],"ratingSource":null,"reviewUrl":null,"homepageUrl":"https://te-cara.jimdofree.com/","externalLinks":[],"website":null,"hours":[{"close":"17:00","day":1,"open":"10:00"},{"close":"17:00","day":2,"open":"10:00"},{"close":"17:00","day":3,"open":"10:00"},{"close":"17:00","day":4,"open":"10:00"},{"close":"17:00","day":5,"open":"10:00"},{"close":"17:00","day":6,"open":"10:00"}],"address":"苫小牧市緑町2丁目5-7","phone":"+81 50-5480-3200","lat":42.643248,"lng":141.599509,"offerings":"オイルトリートメント、リフレクソロジー、調律ヘッドセラピー"},{"id":77,"name":"Ｒ. 苫小牧","categories":["facial","slimming"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[{"kind":"facebook","url":"https://www.facebook.com/104067021837878"}],"website":null,"hours":[{"close":"18:30","day":1,"open":"10:00"},{"close":"18:30","day":2,"open":"10:00"},{"close":"18:30","day":3,"open":"10:00"},{"close":"18:30","day":4,"open":"10:00"},{"close":"18:30","day":5,"open":"10:00"},{"close":"18:30","day":6,"open":"10:00"}],"address":"苫小牧市花園町3丁目13-10","phone":null,"lat":42.635779,"lng":141.567736,"offerings":"ハイフ、フェイシャル、ウエスト、ヒップ、二の腕、太もも"},{"id":78,"name":"Lib (リブ)","categories":["hair"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/slnH000655698/","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/slnH000655698/"}],"website":"https://beauty.hotpepper.jp/slnH000655698/","hours":[{"close":"19:00","day":0,"open":"09:00"},{"close":"19:00","day":1,"open":"09:00"},{"close":"19:00","day":3,"open":"09:00"},{"close":"19:00","day":4,"open":"09:00"},{"close":"19:00","day":5,"open":"09:00"},{"close":"19:00","day":6,"open":"09:00"}],"address":"苫小牧市本幸町1丁目3-18","phone":"+81 144-84-8466","lat":42.629311,"lng":141.595733,"offerings":"2027年成人式ヘアセット"},{"id":79,"name":"サキナＢＳ苫小牧","categories":["facial"],"ratingSource":null,"reviewUrl":null,"homepageUrl":"https://saqina.jp/","externalLinks":[],"website":null,"hours":null,"address":"苫小牧市双葉町1丁目14-22","phone":null,"lat":42.651988,"lng":141.614466,"offerings":"サキナエステマシン、サキナビューティープログラム化粧品、スキントリートメント、マッサージ用化粧品、クレンジング・洗顔、化粧水"},{"id":80,"name":"Nailsalon lima ネイルサロンリマ","categories":["nail"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[],"website":null,"hours":[{"close":"17:00","day":2,"open":"09:00"},{"close":"17:00","day":3,"open":"09:00"},{"close":"17:00","day":4,"open":"09:00"},{"close":"17:00","day":5,"open":"09:00"},{"close":"17:00","day":6,"open":"09:00"}],"address":"苫小牧市沼ノ端中央1丁目30-17","phone":null,"lat":42.674503,"lng":141.703283,"offerings":null},{"id":81,"name":"Chou chou","categories":["hair"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/slnH000213284/","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/slnH000213284/"}],"website":"https://beauty.hotpepper.jp/slnH000213284/","hours":[{"close":"19:30","day":0,"open":"09:00"},{"close":"19:30","day":1,"open":"09:00"},{"close":"19:30","day":3,"open":"09:00"},{"close":"19:30","day":4,"open":"09:00"},{"close":"19:30","day":5,"open":"09:00"},{"close":"19:30","day":6,"open":"09:00"}],"address":"苫小牧市明野新町6丁目33-7","phone":"+81 144-57-0102","lat":42.660063,"lng":141.623798,"offerings":"【ご褒美に】カット+ヘッドスパ、【話題!】カット+イルミナカラー+システムトリートメント、【迷ったらコレ!】カット+n.ルフレカラー、【髪質改善】美髪ストレート"},{"id":82,"name":"あまはねbeautylounge","categories":["facial","relaxation"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000739295/","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000739295/"}],"website":"https://beauty.hotpepper.jp/kr/slnH000739295/","hours":[{"close":"20:00","day":0,"open":"11:00"},{"close":"20:00","day":1,"open":"11:00"},{"close":"20:00","day":2,"open":"11:00"},{"close":"20:00","day":3,"open":"11:00"},{"close":"20:00","day":4,"open":"11:00"},{"close":"20:00","day":5,"open":"11:00"},{"close":"20:00","day":6,"open":"11:00"}],"address":"苫小牧市王子町1丁目1-20","phone":null,"lat":42.634899,"lng":141.598781,"offerings":"【あまはね贅沢美容】よもぎ蒸し×肌育×小顔ケア、【温活×極上癒し】よもぎ蒸し＋首肩・デコルテ・ヘッド、【温活×肌育】よもぎ蒸し＋ハーブピーリング＋デコルテ・ヘッド"},{"id":83,"name":"nailsalon PINTO(ピント)","categories":["nail"],"ratingSource":null,"reviewUrl":"https://nailbook.jp/nail-salon/28471/","homepageUrl":null,"externalLinks":[{"kind":"booking","url":"https://nailbook.jp/nail-salon/28471/"}],"website":"https://nailbook.jp/nail-salon/28471/","hours":[{"close":"20:00","day":0,"open":"11:00"},{"close":"22:00","day":1,"open":"11:00"},{"close":"22:00","day":2,"open":"11:00"},{"close":"22:00","day":3,"open":"11:00"},{"close":"22:00","day":4,"open":"11:00"},{"close":"22:00","day":5,"open":"11:00"},{"close":"20:00","day":6,"open":"11:00"}],"address":"苫小牧市表町2丁目1-23 大東表町ビル","phone":null,"lat":42.633866,"lng":141.600892,"offerings":null},{"id":84,"name":"美容室ZONEヘアー","categories":["hair"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[{"kind":"facebook","url":"https://www.facebook.com/605189669565932"},{"kind":"listing","url":"https://www.mapion.co.jp/phonebook/M09001/01213/20130736515/"}],"website":null,"hours":[{"close":"18:00","day":0,"open":"09:30"},{"close":"18:00","day":1,"open":"09:30"},{"close":"18:00","day":2,"open":"09:30"},{"close":"18:00","day":3,"open":"09:30"},{"close":"18:00","day":4,"open":"09:30"},{"close":"18:00","day":5,"open":"09:30"},{"close":"18:00","day":6,"open":"09:30"}],"address":"苫小牧市錦町2丁目5-15","phone":"+81 144-33-1177","lat":42.633841,"lng":141.597538,"offerings":null},{"id":85,"name":"Matsui Barber Shop","categories":["hair"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[],"website":null,"hours":[{"close":"18:00","day":0,"open":"08:00"},{"close":"18:00","day":3,"open":"08:00"},{"close":"18:00","day":4,"open":"08:00"},{"close":"18:00","day":5,"open":"08:00"},{"close":"18:00","day":6,"open":"08:00"}],"address":"苫小牧市栄町2丁目1-1","phone":"+81 144-35-1407","lat":42.630139,"lng":141.603093,"offerings":null},{"id":86,"name":"Pola the Beauty Tomakomai Higashi","categories":["facial"],"ratingSource":null,"reviewUrl":null,"homepageUrl":"https://www.pola.net/shop/50109","externalLinks":[{"kind":"listing","url":"http://www.mapion.co.jp/phonebook/M02024/01213/20130836635/"}],"website":null,"hours":[{"close":"20:00","day":0,"open":"10:00"},{"close":"20:00","day":1,"open":"10:00"},{"close":"20:00","day":2,"open":"10:00"},{"close":"20:00","day":3,"open":"10:00"},{"close":"20:00","day":4,"open":"10:00"},{"close":"20:00","day":5,"open":"10:00"},{"close":"20:00","day":6,"open":"10:00"}],"address":"苫小牧市拓勇西町1丁目13-24","phone":"+81 144-55-0806","lat":42.667904,"lng":141.672752,"offerings":"肌分析、フェイシャルメニュー、ブライダルエステ、ボディメニュー"},{"id":87,"name":"MENS 脱毛 Genacy（ゲナシー）","categories":["removal"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[{"kind":"instagram","url":"https://www.instagram.com/genacy2024?obrf=MWk1b3MyaGxsZWFrdQ%3D%3D"}],"website":null,"hours":[{"close":"19:00","day":0,"open":"09:00"},{"close":"20:00","day":1,"open":"09:00"},{"close":"20:00","day":2,"open":"09:00"},{"close":"20:00","day":3,"open":"09:00"},{"close":"20:00","day":4,"open":"09:00"},{"close":"19:00","day":5,"open":"09:00"},{"close":"19:00","day":6,"open":"09:00"}],"address":"苫小牧市拓勇東町6丁目2-13 クローバーハウスNo.21","phone":null,"lat":42.673841,"lng":141.677606,"offerings":null},{"id":88,"name":"男の脱毛 MaluO","categories":["removal"],"ratingSource":null,"reviewUrl":null,"homepageUrl":"http://datsumo-maluo.esthetic-malu.com/","externalLinks":[],"website":null,"hours":null,"address":"苫小牧市表町5丁目9-1 コウセイホーム 2F","phone":null,"lat":42.640031,"lng":141.600746,"offerings":null},{"id":89,"name":"nail salon keli","categories":["nail"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[{"kind":"instagram","url":"https://www.instagram.com/nail_salon_keli/"}],"website":null,"hours":[{"close":"21:00","day":0,"open":"09:00"},{"close":"21:00","day":1,"open":"09:00"},{"close":"21:00","day":2,"open":"09:00"},{"close":"21:00","day":3,"open":"09:00"},{"close":"21:00","day":4,"open":"09:00"},{"close":"21:00","day":5,"open":"09:00"},{"close":"21:00","day":6,"open":"09:00"}],"address":"苫小牧市双葉町2丁目13-20 双葉の杜 B101号室","phone":null,"lat":42.650188,"lng":141.609873,"offerings":null},{"id":91,"name":"Guresufioretomakomaiten","categories":["facial"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000463652/?cstt=2","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000463652/?cstt=2"}],"website":"https://beauty.hotpepper.jp/kr/slnH000463652/?cstt=2","hours":[{"close":"21:00","day":0,"open":"10:00"},{"close":"21:00","day":1,"open":"10:00"},{"close":"21:00","day":2,"open":"10:00"},{"close":"21:00","day":3,"open":"10:00"},{"close":"21:00","day":4,"open":"10:00"},{"close":"21:00","day":5,"open":"10:00"},{"close":"21:00","day":6,"open":"10:00"}],"address":"苫小牧市春日町1丁目3-4 グリーンビル 2階","phone":"+81 144-84-8810","lat":42.645196,"lng":141.603627,"offerings":"【看護師さん限定】夜勤疲れ丸ごとリセット★贅沢3stepケア"},{"id":92,"name":"理容のナカムラ","categories":["hair"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[],"website":null,"hours":null,"address":"苫小牧市日吉町2丁目5-17","phone":"+81 144-72-5245","lat":42.62042963,"lng":141.54976579,"offerings":null},{"id":93,"name":"サロン ド ラプワ Salon de Lapre","categories":["hair","eyelash","nail"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000471442/?cstt=5","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000471442/?cstt=5"}],"website":"https://beauty.hotpepper.jp/kr/slnH000471442/?cstt=5","hours":[{"close":"18:00","day":0,"open":"09:00"},{"close":"18:00","day":1,"open":"09:00"},{"close":"18:00","day":2,"open":"09:00"},{"close":"18:00","day":3,"open":"09:00"},{"close":"18:00","day":4,"open":"09:00"},{"close":"18:00","day":5,"open":"09:00"},{"close":"18:00","day":6,"open":"09:00"}],"address":"苫小牧市のぞみ町2丁目9-21","phone":"+81 144-84-6652","lat":42.6159745,"lng":141.49725975,"offerings":null},{"id":94,"name":"リンパセラピーLIS","categories":["relaxation"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[],"website":null,"hours":[{"close":"19:00","day":1,"open":"11:00"},{"close":"19:00","day":2,"open":"11:00"},{"close":"19:00","day":3,"open":"11:00"},{"close":"19:00","day":4,"open":"11:00"},{"close":"18:00","day":5,"open":"11:00"},{"close":"19:00","day":6,"open":"11:00"}],"address":"苫小牧市啓北町2丁目7-6","phone":null,"lat":42.63204002,"lng":141.56321005,"offerings":null},{"id":95,"name":"もみほぐし屋さんB&K","categories":["relaxation"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[{"kind":"listing","url":"https://www.ekiten.jp/shop_86302947/"}],"website":"https://www.ekiten.jp/shop_86302947/","hours":[{"close":"19:00","day":0,"open":"09:00"},{"close":"19:00","day":1,"open":"09:00"},{"close":"19:00","day":2,"open":"09:00"},{"close":"19:00","day":3,"open":"09:00"},{"close":"19:00","day":4,"open":"09:00"},{"close":"19:00","day":5,"open":"09:00"},{"close":"19:00","day":6,"open":"09:00"}],"address":"苫小牧市新中野町2丁目19-15","phone":null,"lat":42.64419529,"lng":141.61212348,"offerings":null},{"id":96,"name":"サロン・ド・ボーテdou-dou","categories":["hair","eyelash"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/slnH000512134/","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/slnH000512134/"},{"kind":"instagram","url":"https://www.instagram.com/dou_dou_salondebeaute"},{"kind":"facebook","url":"https://www.facebook.com/101026859007552"}],"website":"https://beauty.hotpepper.jp/slnH000512134/?vos=cpahpbprosmaf131118001","hours":[{"close":"18:00","day":0,"open":"09:00"},{"close":"18:00","day":1,"open":"09:00"},{"close":"18:00","day":3,"open":"09:00"},{"close":"18:00","day":4,"open":"09:00"},{"close":"18:00","day":5,"open":"09:00"},{"close":"18:00","day":6,"open":"09:00"}],"address":"苫小牧市山手町1丁目1-2-101","phone":"+81 144-84-8401","lat":42.64264892,"lng":141.58110056,"offerings":"パリジェンヌラッシュリフト、個室、髪質改善ストレート、ブリーチカラー、ハイライトカラー、透明感カラー、イルミナカラー、アイブロウ、ニュアンスパーマ、グレージュ"},{"id":97,"name":"wano","categories":["hair","relaxation"],"ratingSource":null,"reviewUrl":null,"homepageUrl":"https://wano-tomakomai.com/","externalLinks":[],"website":null,"hours":[{"close":"18:00","day":0,"open":"08:00"},{"close":"19:00","day":2,"open":"09:00"},{"close":"19:00","day":3,"open":"09:00"},{"close":"19:00","day":4,"open":"09:00"},{"close":"21:00","day":5,"open":"10:00"},{"close":"21:00","day":6,"open":"10:00"}],"address":"苫小牧市明野新町5丁目22-18","phone":"+81 144-82-8899","lat":42.66346774,"lng":141.63632675,"offerings":"髪質改善、ヘッドスパ、カット、カラー、おしゃれ"},{"id":98,"name":"eyelashsalon Trueeye","categories":["eyelash"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000769347/?cstt=48","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000769347/?cstt=48"},{"kind":"instagram","url":"https://www.instagram.com/eyelashsalon.trueeye?igsh=MTltemd1NWRnMWx2dg%3D%3D"}],"website":"https://beauty.hotpepper.jp/kr/slnH000769347/?cstt=48","hours":[{"close":"17:00","day":1,"open":"10:00"},{"close":"17:00","day":2,"open":"10:00"},{"close":"17:00","day":3,"open":"10:00"},{"close":"17:00","day":5,"open":"10:00"},{"close":"17:00","day":6,"open":"10:00"}],"address":"苫小牧市元中野町3丁目5-21 クローバーハウス X 201","phone":null,"lat":42.63897555,"lng":141.61576222,"offerings":null},{"id":99,"name":"タイ古式・整体&エステ Chai Dee","categories":["relaxation","facial"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[],"website":null,"hours":[{"close":"21:00","day":0,"open":"10:00"},{"close":"21:00","day":1,"open":"10:00"},{"close":"21:00","day":2,"open":"10:00"},{"close":"21:00","day":3,"open":"10:00"},{"close":"21:00","day":4,"open":"10:00"},{"close":"21:00","day":5,"open":"10:00"},{"close":"18:00","day":6,"open":"10:00"}],"address":"苫小牧市しらかば町6丁目3-19","phone":null,"lat":42.62664018,"lng":141.54847624,"offerings":null},{"id":100,"name":"KOKOHANABI","categories":["hair","eyelash","nail"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000796318/?cstt=2","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000796318/?cstt=2"},{"kind":"booking","url":"https://stekina.com/profile/AL3D-XSFK?stype=lp"}],"website":"https://beauty.hotpepper.jp/kr/slnH000796318/?cstt=2","hours":[{"close":"17:00","day":1,"open":"09:30"},{"close":"17:00","day":2,"open":"09:30"},{"close":"17:00","day":3,"open":"09:30"},{"close":"17:00","day":4,"open":"09:30"},{"close":"17:00","day":5,"open":"09:30"}],"address":"苫小牧市錦町2丁目2-2 1階","phone":"+81 144-61-1755","lat":42.63301982,"lng":141.59838666,"offerings":null},{"id":101,"name":"ma cherie (マ・シェリ)","categories":["eyelash","removal","facial","slimming","relaxation"],"ratingSource":"google","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000413532/?cstt=12","homepageUrl":"https://f-macherie.com/","externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000413532/?cstt=12"},{"kind":"facebook","url":"https://www.facebook.com/568877453148134"}],"website":"https://beauty.hotpepper.jp/kr/slnH000413532/?cstt=12","hours":[{"close":"17:00","day":0,"open":"10:00"},{"close":"20:00","day":1,"open":"10:00"},{"close":"20:00","day":2,"open":"10:00"},{"close":"20:00","day":3,"open":"10:00"},{"close":"20:00","day":4,"open":"10:00"},{"close":"20:00","day":5,"open":"10:00"},{"close":"17:00","day":6,"open":"10:00"}],"address":"苫小牧市新中野町2丁目2-4 たいせつビル 1F","phone":"+81 144-32-1007","lat":42.64114103,"lng":141.6147182,"offerings":null},{"id":102,"name":"プライベートサロン -Siga Siga-","categories":["relaxation"],"ratingSource":null,"reviewUrl":null,"homepageUrl":"https://sigasiga-tomakomai.com/","externalLinks":[],"website":null,"hours":[{"close":"21:00","day":0,"open":"11:00"},{"close":"21:00","day":1,"open":"11:00"},{"close":"21:00","day":2,"open":"11:00"},{"close":"21:00","day":3,"open":"11:00"},{"close":"21:00","day":4,"open":"11:00"},{"close":"21:00","day":5,"open":"11:00"},{"close":"21:00","day":6,"open":"11:00"}],"address":"苫小牧市日吉町3丁目6-8","phone":null,"lat":42.62068947,"lng":141.54736938,"offerings":null},{"id":103,"name":"Cerisier (セルシール)","categories":["eyelash","removal","nail"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000555970/","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000555970/"}],"website":"https://beauty.hotpepper.jp/kr/slnH000555970/?cstt=4","hours":[{"close":"18:00","day":0,"open":"10:00"},{"close":"18:00","day":1,"open":"10:00"},{"close":"18:00","day":2,"open":"10:00"},{"close":"18:00","day":3,"open":"10:00"},{"close":"18:00","day":4,"open":"10:00"},{"close":"18:00","day":5,"open":"10:00"},{"close":"18:00","day":6,"open":"10:00"}],"address":"苫小牧市明野新町3丁目20-15 大建ビル 2F","phone":"+81 144-82-9785","lat":42.65954674,"lng":141.63082338,"offerings":null},{"id":104,"name":"Mii.LymphCareSalon ミイ【リンパケアサロン】","categories":["relaxation"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000733529/","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000733529/"}],"website":"https://beauty.hotpepper.jp/kr/slnH000733529/","hours":[{"close":"19:00","day":1,"open":"10:00"},{"close":"19:00","day":2,"open":"10:00"},{"close":"19:00","day":3,"open":"10:00"},{"close":"19:00","day":4,"open":"10:00"},{"close":"19:00","day":5,"open":"10:00"},{"close":"16:00","day":6,"open":"10:00"}],"address":"苫小牧市白金町2丁目4-8 platinum8 201","phone":null,"lat":42.63055248,"lng":141.57701807,"offerings":null},{"id":105,"name":"Yukara","categories":["relaxation"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[],"website":null,"hours":[{"close":"19:00","day":0,"open":"11:00"},{"close":"19:00","day":1,"open":"11:00"},{"close":"19:00","day":3,"open":"11:00"},{"close":"19:00","day":4,"open":"11:00"},{"close":"19:00","day":5,"open":"11:00"},{"close":"19:00","day":6,"open":"11:00"}],"address":"苫小牧市花園町3丁目12-13","phone":"+81 144-77-5361","lat":42.63680193,"lng":141.56854264,"offerings":null},{"id":106,"name":"理容のライトワン","categories":["hair"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[],"website":null,"hours":null,"address":"苫小牧市春日町2丁目5-3","phone":"+81 144-35-7171","lat":42.64623766,"lng":141.59974898,"offerings":null},{"id":107,"name":"&Block's【アンブロックス】","categories":["eyelash","nail"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000766931/","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000766931/"},{"kind":"listing","url":"https://japonmaps.org/tomakomai/582249-blocks"}],"website":"https://beauty.hotpepper.jp/kr/slnH000766931/","hours":[{"close":"19:00","day":0,"open":"09:00"},{"close":"20:00","day":1,"open":"10:00"},{"close":"20:00","day":2,"open":"10:00"},{"close":"20:00","day":3,"open":"10:00"},{"close":"20:00","day":4,"open":"10:00"},{"close":"20:00","day":5,"open":"10:00"},{"close":"19:00","day":6,"open":"09:00"}],"address":"苫小牧市光洋町2丁目6-2","phone":"+81 144-75-6655","lat":42.6232407,"lng":141.56130193,"offerings":null},{"id":108,"name":"足MOMIMA専科","categories":["relaxation"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[],"website":null,"hours":[{"close":"18:00","day":1,"open":"11:00"},{"close":"18:00","day":2,"open":"11:00"},{"close":"18:00","day":3,"open":"11:00"},{"close":"18:00","day":4,"open":"11:00"},{"close":"18:00","day":5,"open":"11:00"},{"close":"18:00","day":6,"open":"11:00"}],"address":"苫小牧市新中野町1丁目4-17","phone":"+81 144-84-8058","lat":42.64371995,"lng":141.6182585,"offerings":null},{"id":109,"name":"理容のダンディ日新店","categories":["hair"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[],"website":null,"hours":null,"address":"苫小牧市日新町2丁目4-1","phone":"+81 144-73-2492","lat":42.62748878,"lng":141.53934036,"offerings":null},{"id":110,"name":"& Aroma Oil Relaxation BIOERU Seruramutomakomai Thai Massage","categories":["relaxation"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000606099/?cstt=1&wak=KPSC200404_s_link_salontop","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000606099/?cstt=1&wak=KPSC200404_s_link_salontop"}],"website":"https://beauty.hotpepper.jp/kr/slnH000606099/?cstt=1&wak=KPSC200404_s_link_salontop","hours":[{"close":"22:00","day":0,"open":"10:00"},{"close":"22:00","day":1,"open":"10:00"},{"close":"22:00","day":2,"open":"10:00"},{"close":"22:00","day":3,"open":"10:00"},{"close":"22:00","day":4,"open":"10:00"},{"close":"22:00","day":5,"open":"10:00"},{"close":"22:00","day":6,"open":"10:00"}],"address":"苫小牧市美園町2丁目9-10","phone":"+81 144-56-5899","lat":42.65736237,"lng":141.61182516,"offerings":null},{"id":111,"name":"理容のアベ","categories":["hair"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[{"kind":"listing","url":"https://www.mapion.co.jp/phonebook/M09001/01213/20130261045/"}],"website":"https://www.mapion.co.jp/phonebook/M09001/01213/20130261045/","hours":null,"address":"苫小牧市春日町2丁目1-14","phone":"+81 144-34-6953","lat":42.64594707,"lng":141.60267163,"offerings":null},{"id":112,"name":"ノンノガーデン苫小牧店","categories":["facial","relaxation","removal","eyelash"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000551656/","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000551656/"},{"kind":"facebook","url":"https://www.facebook.com/102756752194602"}],"website":"https://beauty.hotpepper.jp/kr/slnH000551656/","hours":[{"close":"20:00","day":0,"open":"09:00"},{"close":"20:00","day":1,"open":"09:00"},{"close":"20:00","day":2,"open":"09:00"},{"close":"20:00","day":3,"open":"09:00"},{"close":"20:00","day":4,"open":"09:00"},{"close":"20:00","day":5,"open":"09:00"},{"close":"20:00","day":6,"open":"09:00"}],"address":"苫小牧市青雲町1丁目23-15 anis musee内","phone":"+81 50-8883-0034","lat":42.61093097,"lng":141.49410427,"offerings":"【未体験の方へ】フェイシャルエステ、【未体験の方へ】全身オイルリンパマッサージ 90分、【未体験の方へ】形残し・全剃り対応★vio脱毛、【未体験の方へ】毛穴洗浄フェイシャル、【未体験の方へ】背面オイルリンパマッサージ 60分、まつげパーマ"},{"id":113,"name":"Private Salon Colorer","categories":["eyelash"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000618393/?cstt=10","homepageUrl":"https://privatesalon-colorer.com/","externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000618393/?cstt=10"}],"website":null,"hours":[{"close":"16:00","day":1,"open":"09:00"},{"close":"16:00","day":3,"open":"09:00"},{"close":"16:00","day":4,"open":"09:00"},{"close":"16:00","day":5,"open":"09:00"},{"close":"16:00","day":6,"open":"09:00"}],"address":"苫小牧市弥生町2丁目20-20 16AshⅡ101","phone":null,"lat":42.62951447,"lng":141.58062155,"offerings":"パリジェンヌ、カラーエクステ、アイブロウ、グラマラス、ナチュラル"},{"id":114,"name":"ヒーリングスペース Key","categories":["relaxation"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[],"website":null,"hours":[{"close":"19:00","day":0,"open":"10:00"},{"close":"19:00","day":3,"open":"10:00"},{"close":"19:00","day":4,"open":"10:00"},{"close":"19:00","day":5,"open":"10:00"},{"close":"19:00","day":6,"open":"10:00"}],"address":"苫小牧市花園町4丁目6-11","phone":null,"lat":42.63577548,"lng":141.57028311,"offerings":null},{"id":115,"name":"rinnacchi（リンナッチ）","categories":["eyelash","nail"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000766983/?cstt=3","homepageUrl":"http://rinnacchi-rinnacchi.com/","externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000766983/?cstt=3"}],"website":"https://beauty.hotpepper.jp/kr/slnH000766983/?cstt=3","hours":[{"close":"18:00","day":1,"open":"09:00"},{"close":"18:00","day":2,"open":"09:00"},{"close":"18:00","day":3,"open":"09:00"},{"close":"18:00","day":4,"open":"09:00"},{"close":"18:00","day":5,"open":"09:00"},{"close":"17:00","day":6,"open":"09:00"}],"address":"苫小牧市ウトナイ北2丁目1-7","phone":"+81 144-77-6375","lat":42.68351449,"lng":141.69710407,"offerings":"アイリッドアップパーマ、まつ毛エクステ、デザインネイル、カジュアルネイル、ネイル検定対策コース、ネイルスクール"},{"id":116,"name":"手技スクール&リンパケアサロン シャローム","categories":["relaxation"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[{"kind":"listing","url":"https://tomakomai.mypl.net/shop/00000385842/"}],"website":"https://tomakomai.mypl.net/shop/00000385842/","hours":[{"close":"21:00","day":0,"open":"10:00"},{"close":"21:00","day":1,"open":"10:00"},{"close":"21:00","day":2,"open":"10:00"},{"close":"21:00","day":3,"open":"10:00"},{"close":"21:00","day":4,"open":"10:00"},{"close":"21:00","day":5,"open":"10:00"},{"close":"21:00","day":6,"open":"10:00"}],"address":"苫小牧市双葉町2丁目9-6","phone":null,"lat":42.64940301,"lng":141.61084809,"offerings":null},{"id":117,"name":"理容マツシタ","categories":["hair"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[{"kind":"listing","url":"https://www.mapion.co.jp/phonebook/M09001/01213/20130264482/"}],"website":"https://www.mapion.co.jp/phonebook/M09001/01213/20130264482/","hours":null,"address":"苫小牧市錦町1丁目2-9","phone":"+81 144-34-1766","lat":42.63192117,"lng":141.59861321,"offerings":null},{"id":118,"name":"ラフィネ イオンモール苫小牧","categories":["relaxation"],"ratingSource":null,"reviewUrl":null,"homepageUrl":"https://raffinegroup-online.jp/WebReserve/SelectCourse/2710","externalLinks":[],"website":null,"hours":[{"close":"21:00","day":0,"open":"10:00"},{"close":"21:00","day":1,"open":"10:00"},{"close":"21:00","day":2,"open":"10:00"},{"close":"21:00","day":3,"open":"10:00"},{"close":"21:00","day":4,"open":"10:00"},{"close":"21:00","day":5,"open":"10:00"},{"close":"21:00","day":6,"open":"10:00"}],"address":"苫小牧市柳町3丁目1-20 イオンモール苫小牧 2F","phone":"+81 144-51-3424","lat":42.65650488,"lng":141.6420449,"offerings":null},{"id":119,"name":"STYLE hair＆beaute","categories":["hair","relaxation","removal","nail"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[{"kind":"instagram","url":"https://www.instagram.com/style_beaute_2018?igsh=YTVpZ2dnaGJkYjdq"},{"kind":"facebook","url":"https://www.facebook.com/496107327536881"}],"website":"https://www.instagram.com/style_beaute_2018?igsh=YTVpZ2dnaGJkYjdq","hours":[{"close":"18:00","day":0,"open":"09:00"},{"close":"18:00","day":1,"open":"09:00"},{"close":"18:00","day":3,"open":"09:00"},{"close":"18:00","day":4,"open":"09:00"},{"close":"18:00","day":5,"open":"09:00"},{"close":"18:00","day":6,"open":"09:00"}],"address":"苫小牧市見山町3丁目1-3 第1スタービル 2F","phone":"+81 144-84-3907","lat":42.63643038,"lng":141.5664486,"offerings":"脱毛、炭酸パック、ドライヘッドスパ、ラジオ波、角質ケア、ネイルケア"},{"id":120,"name":"苫小牧もみほぐし整体リセット","categories":["relaxation"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000661377/","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000661377/"}],"website":"https://beauty.hotpepper.jp/kr/slnH000661377/","hours":[{"close":"21:00","day":0,"open":"09:00"},{"close":"14:00","day":1,"open":"09:00"},{"close":"21:00","day":3,"open":"09:00"},{"close":"21:00","day":4,"open":"09:00"},{"close":"21:00","day":5,"open":"09:00"},{"close":"21:00","day":6,"open":"09:00"}],"address":"苫小牧市元町3丁目8-23","phone":"+81 144-77-6158","lat":42.62393899,"lng":141.57739999,"offerings":null},{"id":121,"name":"AXIS 苫小牧店","categories":["hair"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/slnH000711355/","homepageUrl":"https://sevenforcolors.com/","externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/slnH000711355/"}],"website":"https://beauty.hotpepper.jp/slnH000711355/","hours":[{"close":"20:00","day":0,"open":"09:00"},{"close":"20:00","day":1,"open":"09:00"},{"close":"20:00","day":2,"open":"09:00"},{"close":"20:00","day":3,"open":"09:00"},{"close":"20:00","day":4,"open":"09:00"},{"close":"20:00","day":5,"open":"09:00"},{"close":"20:00","day":6,"open":"09:00"}],"address":"苫小牧市ときわ町6丁目23-32","phone":"+81 144-82-7303","lat":42.61980157,"lng":141.5194706,"offerings":null},{"id":122,"name":"DUO","categories":["hair"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/slnH000517241/","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/slnH000517241/"}],"website":"https://beauty.hotpepper.jp/slnH000517241/","hours":[{"close":"19:00","day":0,"open":"10:00"},{"close":"19:00","day":1,"open":"10:00"},{"close":"19:00","day":4,"open":"10:00"},{"close":"19:00","day":5,"open":"10:00"},{"close":"19:00","day":6,"open":"10:00"}],"address":"苫小牧市拓勇東町2丁目18-18","phone":"+81 144-84-6237","lat":42.66890672,"lng":141.67547664,"offerings":"カット+カラー+オージュアトリートメント、カット+パーマ+オージュアトリートメント、カット+ケアブリーチ+オージュアトリートメント"},{"id":123,"name":"シーアンル(C.aneL)","categories":["slimming","facial","relaxation"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000621754/","homepageUrl":"https://www.c-anel.com/","externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000621754/"}],"website":"https://beauty.hotpepper.jp/kr/slnH000621754/","hours":[{"close":"18:00","day":0,"open":"10:00"},{"close":"20:00","day":1,"open":"10:00"},{"close":"20:00","day":2,"open":"10:00"},{"close":"20:00","day":3,"open":"10:00"},{"close":"20:00","day":4,"open":"10:00"},{"close":"20:00","day":5,"open":"10:00"},{"close":"18:00","day":6,"open":"10:00"}],"address":"苫小牧市のぞみ町3丁目3-5","phone":"+81 144-77-0634","lat":42.61687327,"lng":141.49827852,"offerings":"強力ボディケア、全身ボディケア、小顔フェイシャル、ヘッドマッサージ、ボディマッサージ"},{"id":124,"name":"アンリール苫小牧","categories":["slimming","facial"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000748091/","homepageUrl":"https://anrire-salon.com/top/tomakomai/","externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000748091/"}],"website":"https://beauty.hotpepper.jp/kr/slnH000748091/","hours":[{"close":"18:00","day":0,"open":"09:00"},{"close":"18:00","day":1,"open":"09:00"},{"close":"18:00","day":2,"open":"09:00"},{"close":"18:00","day":3,"open":"09:00"},{"close":"18:00","day":4,"open":"09:00"},{"close":"18:00","day":5,"open":"09:00"},{"close":"18:00","day":6,"open":"09:00"}],"address":"苫小牧市拓勇東町1丁目28-23","phone":null,"lat":42.6717713,"lng":141.6815112,"offerings":"ボディケア、脂肪分解、ボディ、毛穴フェイシャル、小顔フェイシャル"},{"id":125,"name":"レナブルーム(Renabloom)","categories":["slimming","facial","relaxation"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000698976/?vos=cpshpborgmail140324001","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000698976/?vos=cpshpborgmail140324001"}],"website":"https://beauty.hotpepper.jp/kr/slnH000698976/?vos=cpshpborgmail140324001","hours":[{"close":"18:00","day":0,"open":"09:00"},{"close":"18:00","day":1,"open":"09:00"},{"close":"18:00","day":2,"open":"09:00"},{"close":"18:00","day":3,"open":"09:00"},{"close":"18:00","day":4,"open":"09:00"},{"close":"18:00","day":5,"open":"09:00"},{"close":"18:00","day":6,"open":"09:00"}],"address":"苫小牧市澄川町3丁目2-7","phone":null,"lat":42.61740066,"lng":141.51009573,"offerings":"くびれ形成・お腹引き締め、脚むくみ解消・ヒップUP、フェイシャル、バストケア、全身リラクゼーション"},{"id":126,"name":"Agu hair rim 苫小牧春日店","categories":["hair"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/slnH000706512/review/?cstt=9","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/slnH000706512/review/?cstt=9"}],"website":"https://beauty.hotpepper.jp/slnH000706512/review/?cstt=9","hours":[{"close":"21:00","day":0,"open":"09:00"},{"close":"21:00","day":1,"open":"09:00"},{"close":"21:00","day":2,"open":"09:00"},{"close":"21:00","day":3,"open":"09:00"},{"close":"21:00","day":4,"open":"09:00"},{"close":"21:00","day":5,"open":"09:00"},{"close":"21:00","day":6,"open":"09:00"}],"address":"苫小牧市春日町2丁目5-2 春日町2丁目テナント1階","phone":"+81 144-84-5177","lat":42.64617948,"lng":141.59988802,"offerings":"カット、カラー、縮毛矯正、トリートメント、ヘッドスパ"},{"id":127,"name":"ウラン 苫小牧店(Urun)","categories":["hair"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/slnH000756651/review/","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/slnH000756651/review/"}],"website":"https://beauty.hotpepper.jp/slnH000756651/review/","hours":[{"close":"21:00","day":0,"open":"10:00"},{"close":"21:00","day":1,"open":"10:00"},{"close":"21:00","day":2,"open":"10:00"},{"close":"21:00","day":3,"open":"10:00"},{"close":"21:00","day":4,"open":"10:00"},{"close":"21:00","day":5,"open":"10:00"},{"close":"21:00","day":6,"open":"10:00"}],"address":"苫小牧市柳町3丁目1-20 イオンモール苫小牧1階","phone":"+81 144-55-7238","lat":42.65610265,"lng":141.6424997,"offerings":"髪質改善トリートメント、カット、カラー"},{"id":128,"name":"MAQUIA苫小牧店","categories":["eyelash"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000432267/?cstt=6","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000432267/?cstt=6"}],"website":null,"hours":[{"close":"19:00","day":0,"open":"10:00"},{"close":"19:00","day":1,"open":"10:00"},{"close":"19:00","day":2,"open":"10:00"},{"close":"19:00","day":3,"open":"10:00"},{"close":"19:00","day":4,"open":"10:00"},{"close":"19:00","day":5,"open":"10:00"},{"close":"19:00","day":6,"open":"10:00"}],"address":"苫小牧市住吉町2丁目1-1","phone":"+81 144-84-5406","lat":42.65259365,"lng":141.60994913,"offerings":"まつげエクステ、まつげパーマ"},{"id":129,"name":"苫小牧ネイル脱毛サロンなちゅらる","categories":["nail","removal"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000693856/?cstt=17","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000693856/?cstt=17"},{"kind":"facebook","url":"https://www.facebook.com/1565002167044475"}],"website":null,"hours":[{"close":"22:00","day":0,"open":"09:30"},{"close":"22:00","day":1,"open":"09:30"},{"close":"22:00","day":2,"open":"09:30"},{"close":"22:00","day":3,"open":"09:30"},{"close":"22:00","day":4,"open":"09:30"},{"close":"22:00","day":5,"open":"09:30"},{"close":"22:00","day":6,"open":"09:30"}],"address":"苫小牧市拓勇東町6丁目9-20","phone":null,"lat":42.6734242,"lng":141.67530218,"offerings":"定額ネイル、脱毛、ワンホンネイル、スカルプ、フィルイン、持ち込みデザイン、マグネットネイル"},{"id":130,"name":"Agu hair casa 苫小牧店","categories":["hair"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/slnH000530842/?cstt=4","homepageUrl":"http://www.agu-hair.com/","externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/slnH000530842/?cstt=4"}],"website":null,"hours":[{"close":"21:00","day":0,"open":"09:00"},{"close":"21:00","day":1,"open":"09:00"},{"close":"21:00","day":2,"open":"09:00"},{"close":"21:00","day":3,"open":"09:00"},{"close":"21:00","day":4,"open":"09:00"},{"close":"21:00","day":5,"open":"09:00"},{"close":"21:00","day":6,"open":"09:00"}],"address":"苫小牧市柳町1丁目5-13","phone":"+81 144-82-7984","lat":42.66149186,"lng":141.65421889,"offerings":null},{"id":131,"name":"YUZEN EAST SIDE TERRACE HOT HAIR","categories":["hair"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/slnH000391161/?cstt=6","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/slnH000391161/?cstt=6"},{"kind":"facebook","url":"https://www.facebook.com/102556045560277"}],"website":null,"hours":[{"close":"19:00","day":0,"open":"09:00"},{"close":"22:00","day":1,"open":"09:00"},{"close":"22:00","day":3,"open":"09:00"},{"close":"22:00","day":4,"open":"09:00"},{"close":"22:00","day":5,"open":"09:00"},{"close":"19:00","day":6,"open":"09:00"}],"address":"苫小牧市拓勇東町2丁目18-17","phone":"+81 144-77-5231","lat":42.66903902,"lng":141.67544114,"offerings":null},{"id":132,"name":"AUBE HAIR ail 苫小牧店","categories":["hair"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/slnH000491028/?cstt=3","homepageUrl":"https://www.aube-hair-group.com/","externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/slnH000491028/?cstt=3"}],"website":null,"hours":[{"close":"19:00","day":0,"open":"09:00"},{"close":"19:00","day":1,"open":"09:00"},{"close":"19:00","day":2,"open":"09:00"},{"close":"19:00","day":3,"open":"09:00"},{"close":"19:00","day":4,"open":"09:00"},{"close":"19:00","day":5,"open":"09:00"},{"close":"19:00","day":6,"open":"09:00"}],"address":"苫小牧市明野新町6丁目31-6 テナント1階","phone":"+81 144-84-6577","lat":42.66038554,"lng":141.62494965,"offerings":"カット、カラー"},{"id":133,"name":"HUi","categories":["hair"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/slnH000700384/?cstt=13","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/slnH000700384/?cstt=13"}],"website":"https://beauty.hotpepper.jp/slnH000700384/?cstt=13","hours":[{"close":"22:00","day":0,"open":"10:00"},{"close":"22:00","day":1,"open":"10:00"},{"close":"22:00","day":2,"open":"10:00"},{"close":"22:00","day":3,"open":"10:00"},{"close":"22:00","day":4,"open":"10:00"},{"close":"22:00","day":5,"open":"10:00"},{"close":"22:00","day":6,"open":"10:00"}],"address":"苫小牧市矢代町2丁目2-1","phone":"+81 144-84-3033","lat":42.62519895,"lng":141.58310431,"offerings":"カット、カラー、オージュアトリートメント、縮毛矯正、パーマ"},{"id":134,"name":"整体＆頭のもみほぐしRakuda","categories":["relaxation"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000756853/?cstt=53","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000756853/?cstt=53"}],"website":null,"hours":[{"close":"22:00","day":1,"open":"09:30"},{"close":"22:00","day":2,"open":"09:30"},{"close":"22:00","day":3,"open":"09:30"},{"close":"22:00","day":4,"open":"09:30"},{"close":"22:00","day":5,"open":"09:30"},{"close":"22:00","day":6,"open":"09:30"}],"address":"苫小牧市住吉町1丁目1-9 サンエス電器2階","phone":null,"lat":42.65331239,"lng":141.6121436,"offerings":"整体、ヘッドスパ、もみほぐし、足つぼ"},{"id":135,"name":"さくら整体院","categories":["relaxation"],"ratingSource":"google","reviewUrl":null,"homepageUrl":"https://sakura-seitai.com/","externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000503624/?cstt=39"},{"kind":"instagram","url":"https://www.instagram.com/sakura.seitaiin"},{"kind":"facebook","url":"https://www.facebook.com/136843406483540"}],"website":null,"hours":[{"close":"20:00","day":0,"open":"09:30"},{"close":"20:00","day":1,"open":"09:30"},{"close":"20:00","day":2,"open":"09:30"},{"close":"20:00","day":3,"open":"09:30"},{"close":"20:00","day":4,"open":"09:30"},{"close":"20:00","day":5,"open":"09:30"},{"close":"20:00","day":6,"open":"09:30"}],"address":"苫小牧市柏木町3丁目1-14","phone":"+81 144-74-9396","lat":42.62240218,"lng":141.52322141,"offerings":"整体、マッサージ、ストレッチ、姿勢矯正、骨盤矯正"},{"id":136,"name":"Eyelash Salon Rior","categories":["eyelash"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000523709/?vos=evhbksg0010&pog=mt%28b%29ti%28dsa-293460304466%29dv%28m%29cr%28355017740523%29fi%28159257765818%29gi%2824870708274%29ci%28362552914%29lc%281009068%29ps%28%29nw%28g%29&gclsrc=aw.ds","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000523709/?vos=evhbksg0010&pog=mt%28b%29ti%28dsa-293460304466%29dv%28m%29cr%28355017740523%29fi%28159257765818%29gi%2824870708274%29ci%28362552914%29lc%281009068%29ps%28%29nw%28g%29&gclsrc=aw.ds"}],"website":"https://beauty.hotpepper.jp/kr/slnH000523709/?vos=evhbksg0010&pog=mt%28b%29ti%28dsa-293460304466%29dv%28m%29cr%28355017740523%29fi%28159257765818%29gi%2824870708274%29ci%28362552914%29lc%281009068%29ps%28%29nw%28g%29&gclsrc=aw.ds","hours":[{"close":"18:00","day":1,"open":"09:30"},{"close":"18:00","day":2,"open":"09:30"},{"close":"18:00","day":3,"open":"09:30"},{"close":"18:00","day":4,"open":"09:30"},{"close":"18:00","day":5,"open":"09:30"},{"close":"18:00","day":6,"open":"09:30"}],"address":"苫小牧市元町3丁目8-7 2階","phone":null,"lat":42.62341187,"lng":141.57658067,"offerings":"まつげエクステ、まつげパーマ、フラットラッシュ、アイブロウ"},{"id":137,"name":"nico","categories":["hair"],"ratingSource":"google","reviewUrl":null,"homepageUrl":null,"externalLinks":[{"kind":"instagram","url":"https://www.instagram.com/nicohair1203"},{"kind":"facebook","url":"https://www.facebook.com/1375995112654643"}],"website":null,"hours":[{"close":"18:00","day":0,"open":"10:00"},{"close":"19:00","day":2,"open":"09:00"},{"close":"19:00","day":3,"open":"09:00"},{"close":"19:00","day":4,"open":"09:00"},{"close":"19:00","day":5,"open":"09:00"},{"close":"20:00","day":6,"open":"09:00"}],"address":"苫小牧市拓勇西町2丁目14-17","phone":"+81 144-84-1364","lat":42.66626328,"lng":141.66834503,"offerings":"ホワイトベージュ、顔周りレイヤー、トリートメント、パーマ、ヘアカラー"},{"id":138,"name":"カペリダンジェロ","categories":["hair"],"ratingSource":"google","reviewUrl":null,"homepageUrl":null,"externalLinks":[{"kind":"facebook","url":"https://www.facebook.com/173394456165830"}],"website":null,"hours":[{"close":"20:00","day":0,"open":"10:00"},{"close":"20:00","day":1,"open":"10:00"},{"close":"20:00","day":3,"open":"10:00"},{"close":"20:00","day":4,"open":"10:00"},{"close":"20:00","day":5,"open":"10:00"},{"close":"20:00","day":6,"open":"10:00"}],"address":"苫小牧市明野新町2丁目2-18","phone":"+81 144-57-2216","lat":42.6534509,"lng":141.62809878,"offerings":"髪質改善、カット、カラー"},{"id":139,"name":"Men's Salon BLOW","categories":["hair"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/slnH000729810/","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/slnH000729810/"}],"website":null,"hours":[{"close":"21:00","day":0,"open":"10:00"},{"close":"21:00","day":1,"open":"10:00"},{"close":"21:00","day":2,"open":"10:00"},{"close":"21:00","day":3,"open":"10:00"},{"close":"21:00","day":4,"open":"10:00"},{"close":"21:00","day":5,"open":"10:00"},{"close":"21:00","day":6,"open":"10:00"}],"address":"苫小牧市拓勇東町3丁目2-8","phone":"+81 50-8884-1841","lat":42.67036022,"lng":141.67681692,"offerings":"メンズカット、波巻きパーマ、ツイストスパイラルパーマ、ハイライト、ダブルカラー、縮毛矯正、眉カット"},{"id":140,"name":"anis musee","categories":["hair","nail"],"ratingSource":"google","reviewUrl":"https://beauty.hotpepper.jp/slnH000437479/","homepageUrl":"http://www.anis93.com/","externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/slnH000437479/"},{"kind":"instagram","url":"https://www.instagram.com/anismusee_photostudio"},{"kind":"facebook","url":"https://www.facebook.com/316183701842237"},{"kind":"listing","url":"https://www.mapion.co.jp/phonebook/M02024/01213/20130683424/"}],"website":"https://beauty.hotpepper.jp/slnH000437479/","hours":[{"close":"19:00","day":0,"open":"09:00"},{"close":"17:00","day":1,"open":"09:00"},{"close":"19:00","day":3,"open":"09:00"},{"close":"19:00","day":4,"open":"09:00"},{"close":"19:00","day":5,"open":"09:00"},{"close":"19:00","day":6,"open":"09:00"}],"address":"苫小牧市青雲町1丁目23-15","phone":"+81 144-68-3838","lat":42.61122533,"lng":141.49400371,"offerings":"ヘアサロン、ネイルサロン"},{"id":141,"name":"リンパケアsalon fuwari","categories":["relaxation","facial"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000771509/?cstt=31","homepageUrl":"https://tomakomai-fuwari.jimdosite.com/","externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000771509/?cstt=31"}],"website":null,"hours":[{"close":"20:00","day":0,"open":"09:30"},{"close":"20:00","day":1,"open":"09:30"},{"close":"20:00","day":2,"open":"09:30"},{"close":"20:00","day":3,"open":"09:30"},{"close":"20:00","day":4,"open":"09:30"},{"close":"20:00","day":5,"open":"09:30"},{"close":"20:00","day":6,"open":"09:30"}],"address":"苫小牧市拓勇東町6丁目9-24","phone":null,"lat":42.6735368,"lng":141.67562143,"offerings":"オイルリンパドレナージュ、ヘッドセラピー、整体、骨盤調整、フェイシャル"},{"id":142,"name":"整体屋 ゆりかご","categories":["relaxation"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000446931/?cstt=27","homepageUrl":"https://www.seitai-yurikago.com/","externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000446931/?cstt=27"},{"kind":"facebook","url":"https://www.facebook.com/1574309106213711"}],"website":null,"hours":[{"close":"20:00","day":2,"open":"09:00"},{"close":"20:00","day":3,"open":"09:00"},{"close":"20:00","day":4,"open":"09:00"},{"close":"20:00","day":5,"open":"09:00"},{"close":"20:00","day":6,"open":"09:00"}],"address":"苫小牧市双葉町1丁目14-22","phone":null,"lat":42.65211025,"lng":141.6144074,"offerings":"オステオパシー整体、骨盤調整、マタニティ整体、産後整体"},{"id":143,"name":"エステ＆アーユルヴェーダサロン ｓａｍｓａｒａ (サムサーラ）","categories":["facial","relaxation"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000410765/?cstt=46","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000410765/?cstt=46"}],"website":null,"hours":[{"close":"18:00","day":0,"open":"09:30"},{"close":"18:00","day":1,"open":"09:30"},{"close":"18:00","day":4,"open":"09:30"},{"close":"18:00","day":5,"open":"09:30"},{"close":"18:00","day":6,"open":"09:30"}],"address":"苫小牧市はまなす町1丁目4-43","phone":null,"lat":42.62733456,"lng":141.51692598,"offerings":"シミケア、フェイシャル、ボディリンパ、リフレクソロジー、ヘッド、カッピング、よもぎ蒸し"},{"id":144,"name":"フットケア足良院","categories":["relaxation"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000436901/review/?cstt=9","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000436901/review/?cstt=9"}],"website":null,"hours":[{"close":"20:00","day":0,"open":"09:00"},{"close":"20:00","day":1,"open":"09:00"},{"close":"20:00","day":2,"open":"09:00"},{"close":"20:00","day":3,"open":"09:00"},{"close":"20:00","day":4,"open":"09:00"},{"close":"20:00","day":5,"open":"09:00"},{"close":"20:00","day":6,"open":"09:00"}],"address":"苫小牧市明野新町4丁目6-17","phone":null,"lat":42.6596061,"lng":141.63609248,"offerings":"足つぼ、整体、陶板浴足温、吸い玉"},{"id":145,"name":"MIRAI nail","categories":["nail"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000786286/?cstt=7","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000786286/?cstt=7"}],"website":"https://beauty.hotpepper.jp/kr/slnH000786286/?cstt=7","hours":[{"close":"19:00","day":1,"open":"09:00"},{"close":"19:00","day":2,"open":"09:00"},{"close":"19:00","day":3,"open":"09:00"},{"close":"19:00","day":4,"open":"09:00"},{"close":"19:00","day":5,"open":"09:00"},{"close":"19:00","day":6,"open":"09:00"}],"address":"苫小牧市日新町4丁目3","phone":null,"lat":42.62786355,"lng":141.53281782,"offerings":"ワンカラー、マグネットネイル、ワンホンネイル、フィルイン、フットネイル"},{"id":146,"name":"Hair & make morze 苫小牧店","categories":["hair"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/slnH000547267/","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/slnH000547267/"}],"website":null,"hours":[{"close":"18:00","day":1,"open":"10:00"},{"close":"18:00","day":2,"open":"10:00"},{"close":"18:00","day":3,"open":"10:00"},{"close":"18:00","day":4,"open":"10:00"},{"close":"18:00","day":5,"open":"10:00"},{"close":"18:00","day":6,"open":"10:00"}],"address":"苫小牧市春日町1丁目2-2","phone":null,"lat":42.64579016,"lng":141.60547847,"offerings":"デザインカラー、白髪ぼかし、髪質改善縮毛矯正、トリートメント"},{"id":147,"name":"苫小牧ネイルサロン 燦san.","categories":["nail"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000803286/?cstt=41","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000803286/?cstt=41"}],"website":"https://beauty.hotpepper.jp/kr/slnH000803286/?cstt=41","hours":[{"close":"19:00","day":0,"open":"09:00"},{"close":"19:00","day":1,"open":"09:00"},{"close":"19:00","day":2,"open":"09:00"},{"close":"19:00","day":3,"open":"09:00"},{"close":"19:00","day":4,"open":"09:00"},{"close":"19:00","day":5,"open":"09:00"},{"close":"19:00","day":6,"open":"09:00"}],"address":"苫小牧市日吉町3丁目6-12","phone":null,"lat":42.62088338,"lng":141.54760312,"offerings":"ワンカラー、マグネットネイル、フレンチネイル"},{"id":148,"name":"Runon ～runon Nail Salon","categories":["eyelash","nail"],"ratingSource":"hotpepper","reviewUrl":"https://beauty.hotpepper.jp/kr/slnH000751921/?cstt=44","homepageUrl":null,"externalLinks":[{"kind":"hotpepper","url":"https://beauty.hotpepper.jp/kr/slnH000751921/?cstt=44"},{"kind":"line","url":"https://lin.ee/9fBZwgm"}],"website":"https://beauty.hotpepper.jp/kr/slnH000751921/?cstt=44","hours":[{"close":"20:00","day":1,"open":"09:00"},{"close":"19:00","day":2,"open":"09:00"},{"close":"19:00","day":3,"open":"09:00"},{"close":"19:00","day":4,"open":"09:00"},{"close":"19:00","day":5,"open":"09:00"},{"close":"17:00","day":6,"open":"09:00"}],"address":"苫小牧市泉町2丁目3-3","phone":null,"lat":42.65586669,"lng":141.60757431,"offerings":"ラッシュリフト、まつげパーマ、フラットラッシュ、バインドロック、ネイル"},{"id":149,"name":"理容プラーナ Megaドン・キホーテ苫小牧店","categories":["hair"],"ratingSource":null,"reviewUrl":null,"homepageUrl":"https://prana-hama.jp/barber/shop/10848/","externalLinks":[],"website":null,"hours":[{"close":"18:30","day":0,"open":"08:30"},{"close":"18:30","day":1,"open":"08:30"},{"close":"18:30","day":2,"open":"08:30"},{"close":"18:30","day":3,"open":"08:30"},{"close":"18:30","day":4,"open":"08:30"},{"close":"18:30","day":5,"open":"08:30"},{"close":"18:30","day":6,"open":"08:30"}],"address":"苫小牧市木場町1丁目6-1 MEGAドン・キホーテ苫小牧 1階","phone":"+81 144-56-5955","lat":42.64127987,"lng":141.59465827,"offerings":null},{"id":150,"name":"美容室grass工房","categories":["hair"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[{"kind":"listing","url":"https://www.mapion.co.jp/phonebook/M09001/01213/20130548581/"}],"website":null,"hours":null,"address":"苫小牧市北栄町4丁目4-13","phone":"+81 144-55-5227","lat":42.6773787,"lng":141.68372942,"offerings":null},{"id":151,"name":"美容室Baroque","categories":["hair"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[],"website":null,"hours":null,"address":"苫小牧市はまなす町1丁目2-5","phone":null,"lat":42.6268972,"lng":141.51800721,"offerings":null},{"id":152,"name":"美容室106","categories":["hair"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[{"kind":"facebook","url":"https://www.facebook.com/248853988920604"}],"website":null,"hours":null,"address":"苫小牧市双葉町1丁目8-1","phone":"+81 144-33-6355","lat":42.64975437,"lng":141.61594433,"offerings":null},{"id":153,"name":"Chie Hair Salon","categories":["hair"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[{"kind":"listing","url":"https://www.mapion.co.jp/phonebook/M02024/01213/20130265621/"}],"website":null,"hours":null,"address":"苫小牧市沼ノ端中央4丁目13-22","phone":"+81 144-55-6741","lat":42.67092528,"lng":141.69358247,"offerings":null},{"id":154,"name":"ハイフdeスリム苫小牧店","categories":["slimming"],"ratingSource":null,"reviewUrl":null,"homepageUrl":null,"externalLinks":[],"website":null,"hours":[{"close":"19:00","day":0,"open":"11:00"},{"close":"19:00","day":2,"open":"11:00"},{"close":"19:00","day":3,"open":"11:00"},{"close":"19:00","day":4,"open":"11:00"},{"close":"19:00","day":5,"open":"11:00"},{"close":"19:00","day":6,"open":"11:00"}],"address":"苫小牧市若草町1丁目3-5 3F","phone":null,"lat":42.6383787,"lng":141.60986957,"offerings":"ハイフ"},{"id":155,"name":"Chimsy（チムシー）","categories":["hair"],"ratingSource":null,"reviewUrl":null,"homepageUrl":"https://1cs.jp/chimsy2026/r","externalLinks":[],"website":null,"hours":[{"close":"19:40","day":0,"open":"09:00"},{"close":"19:40","day":2,"open":"09:00"},{"close":"19:40","day":3,"open":"09:00"},{"close":"19:40","day":4,"open":"09:00"},{"close":"19:40","day":5,"open":"09:00"},{"close":"19:40","day":6,"open":"09:00"}],"address":"苫小牧市美山町4丁目1-7","phone":"+81 144-82-7266","lat":42.63533524,"lng":141.56348919,"offerings":null},{"id":156,"name":"nailsalon Belle","categories":["nail"],"ratingSource":null,"reviewUrl":"https://nailbook.jp/nail-salon/28312/reservation/","homepageUrl":null,"externalLinks":[{"kind":"instagram","url":"https://www.instagram.com/nailsalon_belle"},{"kind":"facebook","url":"https://www.facebook.com/2630146277026631"},{"kind":"booking","url":"https://nailbook.jp/nail-salon/28312/reservation/"}],"website":null,"hours":[{"close":"18:00","day":0,"open":"09:00"},{"close":"18:00","day":1,"open":"09:00"},{"close":"18:00","day":2,"open":"09:00"},{"close":"18:00","day":3,"open":"09:00"},{"close":"18:00","day":4,"open":"09:00"},{"close":"18:00","day":5,"open":"09:00"},{"close":"18:00","day":6,"open":"09:00"}],"address":"苫小牧市元町3丁目6-12","phone":null,"lat":42.62334116,"lng":141.57472644,"offerings":"定額ネイル、フラワーネイル、マグネットネイル、ネイルアート"},{"id":157,"name":"メナード化粧品 苫小牧鉄北コスメティックサロン","categories":["facial"],"ratingSource":null,"reviewUrl":null,"homepageUrl":"https://www.menard.co.jp/shop/00104361s/","externalLinks":[],"website":null,"hours":[{"close":"20:00","day":0,"open":"09:00"},{"close":"20:00","day":1,"open":"09:00"},{"close":"20:00","day":2,"open":"09:00"},{"close":"20:00","day":3,"open":"09:00"},{"close":"20:00","day":4,"open":"09:00"},{"close":"20:00","day":5,"open":"09:00"},{"close":"20:00","day":6,"open":"09:00"}],"address":"苫小牧市花園町2丁目12-15","phone":"+81 120-665-316","lat":42.63265771,"lng":141.56681598,"offerings":"美肌カウンセリング、スキンチェック、フェイシャルエステ"},{"id":158,"name":"ナチュラルF こころと体のリラクゼーション","categories":["relaxation"],"ratingSource":null,"reviewUrl":null,"homepageUrl":"https://relax.natural-fplus.com/","externalLinks":[],"website":null,"hours":[{"close":"18:00","day":0,"open":"09:00"},{"close":"21:00","day":2,"open":"09:00"},{"close":"18:00","day":3,"open":"09:00"},{"close":"21:00","day":4,"open":"09:00"},{"close":"18:00","day":5,"open":"09:00"},{"close":"18:00","day":6,"open":"09:00"}],"address":"苫小牧市王子町1丁目1-17 2階","phone":null,"lat":42.63529705,"lng":141.59864091,"offerings":null},{"id":159,"name":"Jenuse","categories":["hair"],"ratingSource":"google","reviewUrl":null,"homepageUrl":"http://jenuse.com/index.php","externalLinks":[{"kind":"facebook","url":"https://www.facebook.com/311190825662093"}],"website":null,"hours":[{"close":"19:00","day":0,"open":"09:00"},{"close":"19:00","day":1,"open":"09:00"},{"close":"19:00","day":3,"open":"09:00"},{"close":"19:00","day":4,"open":"09:00"},{"close":"19:00","day":5,"open":"09:00"},{"close":"19:00","day":6,"open":"09:00"}],"address":"苫小牧市緑町2丁目8-2","phone":"+81 144-33-2201","lat":42.64323755,"lng":141.59753522,"offerings":null}];
+
+var CATS = [
+  {key:"all", label:"すべて"},
+  {key:"hair", label:"美容室"},
+  {key:"nail", label:"ネイル"},
+  {key:"slimming", label:"ボディケア"},
+  {key:"facial", label:"エステ・フェイシャル"},
+  {key:"eyelash", label:"まつげ・眉"},
+  {key:"removal", label:"脱毛"},
+  {key:"relaxation", label:"リラク"}
+];
+var CAT_LABEL = {};
+CATS.forEach(function(c){ CAT_LABEL[c.key] = c.label; });
+
+// 元アプリと同じキーワード同義語。カテゴリ名で検索すると、そのカテゴリの
+// お店がすべて出る（例：「ネイル」＝ネイルタイルと同じ件数）。
+var CATEGORY_KEYWORDS = {
+  hair: "美容室 ヘアサロン 理容室 床屋 カット カラー パーマ",
+  nail: "ネイル ネイルサロン ジェルネイル",
+  slimming: "ボディケア ボディ エステ 痩身 ダイエット",
+  facial: "エステ フェイシャル フェイス 毛穴",
+  eyelash: "まつげ まつ毛 眉 眉毛 アイブロウ マツエク まつげパーマ",
+  removal: "脱毛 全身脱毛 メンズ脱毛",
+  relaxation: "リラク リラクゼーション マッサージ ヘッドスパ もみほぐし"
+};
+
+// 距離基準の座標は元アプリと同一。
+var BASES = {
+  tomakomai:{label:"苫小牧駅", lat:42.639665, lng:141.596837},
+  numanohata:{label:"沼ノ端駅", lat:42.672057, lng:141.693132},
+  itoi:{label:"糸井駅", lat:42.6225, lng:141.546187},
+  aeon:{label:"イオンモール苫小牧", lat:42.65639, lng:141.64194},
+  current:{label:"現在地", lat:null, lng:null}
+};
+
+// エリア区分は元アプリと同じ西部・中央部・東部の3区分（経度で振り分け）。
+var AREAS = [
+  {key:"west", label:"西部（糸井・錦岡方面）"},
+  {key:"central", label:"中央部（駅・イオン周辺）"},
+  {key:"east", label:"東部（沼ノ端方面）"}
+];
+function areaOf(s){
+  if (s.lng == null) return null;
+  if (s.lng < 141.57) return "west";
+  if (s.lng > 141.65) return "east";
+  return "central";
+}
+
+var state = {
+  cat:"all", keyword:"", sort:"name", base:"tomakomai", radius:"",
+  timeFilter:"all", area:"", favOnly:false
+};
+var favs = {}; // 「気になるお店」。この端末のブラウザ内に保存する（外部送信なし）
+
+// ===== 端末内保存（localStorage）=====
+// 保存するのは「気になるお店」、イベント前プランの状態、検索条件だけ。
+// 現在地の座標は保存しない（距離計算のためこの端末内でのみ使う）。
+// 保存先はこの端末・このブラウザ内のみで、外部へは送信しない。
+var STORAGE_KEY = "tomakomai-beauty-share:v1";
+var storageOk = true;
+var savedData = null;
+var restoredSomething = false;
+
+function showStorageStatus(msg, isWarn){
+  ["storageStatus", "planStorageStatus"].forEach(function(id){
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = msg || "";
+    el.className = "storage-status" + (id === "planStorageStatus" ? " plan-storage-status" : "") +
+      (isWarn ? " warn" : "");
+  });
+}
+function storageUnavailable(){
+  storageOk = false;
+  showStorageStatus("この環境では保存できません（プライベートブラウズやブラウザの設定などが原因の可能性があります）。「気になるお店」、プラン、検索条件は、このページを開いている間だけ保持され、閉じると消えます。", true);
+}
+function probeStorage(){
+  try {
+    var k = STORAGE_KEY + ":probe";
+    window.localStorage.setItem(k, "1");
+    window.localStorage.removeItem(k);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+function readSavedData(){
+  if (!probeStorage()){ storageUnavailable(); return null; }
+  var raw = null;
+  try {
+    raw = window.localStorage.getItem(STORAGE_KEY);
+  } catch (e) {
+    storageUnavailable();
+    return null;
+  }
+  if (raw == null) return null;
+  try {
+    var parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed) || parsed.v !== 1){
+      throw new Error("invalid saved data");
+    }
+    return parsed;
+  } catch (e) {
+    // 壊れた保存データは捨てて初期状態へ戻る。
+    try { window.localStorage.removeItem(STORAGE_KEY); } catch (e2) {}
+    showStorageStatus("保存データが壊れていたため、初期状態に戻しました。", true);
+    return null;
+  }
+}
+savedData = readSavedData();
+// 「気になるお店」を復元する。存在しない店舗IDは捨てる。
+(function restoreFavs(){
+  if (!savedData || !Array.isArray(savedData.favs)) return;
+  var validIds = {};
+  SALONS.forEach(function(s){ validIds[s.id] = true; });
+  savedData.favs.forEach(function(id){
+    if (typeof id === "number" && isFinite(id) && Math.floor(id) === id && validIds[id]){
+      favs[id] = true;
+    }
+  });
+  if (Object.keys(favs).length) restoredSomething = true;
+})();
+
+// 検索条件を復元する。不正な値は初期値のままにする。
+// 距離基準が「現在地」だった場合は座標を保存していないため復元せず、苫小牧駅に戻す。
+(function restoreUi(){
+  if (!savedData || !savedData.ui || typeof savedData.ui !== "object" ||
+      Array.isArray(savedData.ui)) return;
+  var u = savedData.ui;
+  if (CATS.some(function(c){ return c.key === u.cat; })) state.cat = u.cat;
+  if (typeof u.keyword === "string") state.keyword = u.keyword.slice(0, 100);
+  if (["name","distance","open"].indexOf(u.sort) >= 0) state.sort = u.sort;
+  if (u.base && u.base !== "current" && BASES[u.base]) state.base = u.base;
+  if (["","1","3","5","10"].indexOf(u.radius) >= 0) state.radius = u.radius;
+  if (["all","openNow","late","weekend"].indexOf(u.timeFilter) >= 0) state.timeFilter = u.timeFilter;
+  if (["","west","central","east"].indexOf(u.area) >= 0) state.area = u.area;
+  state.favOnly = u.favOnly === true;
+  if (state.cat !== "all" || state.keyword || state.sort !== "name" ||
+      state.base !== "tomakomai" || state.radius || state.timeFilter !== "all" ||
+      state.area || state.favOnly){
+    restoredSomething = true;
+  }
+})();
+
+function saveState(silent){
+  if (!storageOk){
+    storageUnavailable();
+    return false;
+  }
+  var plan = null;
+  if (typeof planState !== "undefined"){
+    plan = {
+      event: planState.event,
+      genres: Object.keys(planState.genres),
+      dateStr: planState.dateStr,
+      dateExplicit: !!planState.dateExplicit,
+      picks: planState.picks,
+      generated: !!planState.generated,
+      checklist: planState.checklist.slice()
+    };
+  } else if (savedData && savedData.plan) {
+    plan = savedData.plan;
+  }
+  var data = {
+    v: 1,
+    favs: Object.keys(favs).map(function(k){ return +k; }),
+    plan: plan,
+    // 検索条件。現在地の座標は含めない（base が "current" のときは
+    // 選択だけが残り、復元時は苫小牧駅に戻る）。
+    ui: {
+      cat: state.cat, keyword: state.keyword, sort: state.sort,
+      base: state.base, radius: state.radius,
+      timeFilter: state.timeFilter, area: state.area,
+      favOnly: !!state.favOnly
+    }
+  };
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    savedData = data;
+    if (!silent) showStorageStatus("この端末内に保存しました。外部には送信されません。", false);
+    return true;
+  } catch (e) {
+    storageUnavailable();
+    return false;
+  }
+}
+
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(ch){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
+  });
+}
+function jstNow(){
+  return new Date(new Date().toLocaleString("en-US", {timeZone:"Asia/Tokyo"}));
+}
+function toMin(t){
+  var p = String(t).split(":");
+  return (+p[0]) * 60 + (+p[1]);
+}
+function fmtTime(t){
+  var p = String(t).split(":");
+  return (+p[0]) + ":" + p[1];
+}
+var DAY_LABEL = ["日","月","火","水","木","金","土"];
+
+// 閉店時刻（分）。深夜0時を過ぎる場合は24時間分を足す。
+function closeMinutes(h){
+  var o = toMin(h.open), c = toMin(h.close);
+  return c <= o ? c + 1440 : c;
+}
+// 営業時間は5曜日以上そろっている場合だけ「完全な週間スケジュール」とみなす。
+// それ未満は一部の曜日しか確認できていない扱いで、欠けた曜日を定休日と断定しない。
+function hoursReliable(s){
+  if (!s.hours) return false;
+  var days = {};
+  s.hours.forEach(function(h){ days[h.day] = true; });
+  return Object.keys(days).length >= 5;
+}
+function isOpenNow(s, now){
+  if (!s.hours) return false;
+  var day = now.getDay();
+  var t = now.getHours() * 60 + now.getMinutes();
+  return s.hours.some(function(h){
+    if (h.day === day){
+      return t >= toMin(h.open) && t < closeMinutes(h);
+    }
+    // 前日の深夜営業が今日にまたがっている場合
+    if (h.day === (day + 6) % 7){
+      return closeMinutes(h) > 1440 && t + 1440 < closeMinutes(h);
+    }
+    return false;
+  });
+}
+// 夜20時過ぎまで営業する日があるか（20:00ちょうど閉店は含まない）。元アプリと同じ定義。
+function closesLate(s){
+  if (!s.hours) return false;
+  return s.hours.some(function(h){ return closeMinutes(h) > 20 * 60; });
+}
+function weekendOpen(s){
+  if (!s.hours) return false;
+  return s.hours.some(function(h){ return h.day === 0 || h.day === 6; });
+}
+function weekendLabel(s){
+  if (!s.hours) return null;
+  var sat = s.hours.some(function(h){ return h.day === 6; });
+  var sun = s.hours.some(function(h){ return h.day === 0; });
+  if (sat && sun) return "土日営業";
+  if (sat) return hoursReliable(s) ? "土曜のみ営業" : "土曜営業";
+  if (sun) return hoursReliable(s) ? "日曜のみ営業" : "日曜営業";
+  return null;
+}
+// 数値評価・口コミ件数・総合スコアは表示・順位付けに使わない（法務修正）。
+// 出典サービス名だけを示し、評価・口コミは出典ページへ誘導する。
+function sourceLabel(s){
+  if (s.ratingSource === "hotpepper") return "ホットペッパービューティー";
+  if (s.ratingSource === "google") return "Google";
+  if (s.ratingSource === "other") return "口コミサイト";
+  return "出典未確認";
+}
+function distanceKm(s){
+  var b = BASES[state.base];
+  if (!b || b.lat == null || s.lat == null || s.lng == null) return null;
+  var R = 6371, dLat = (s.lat - b.lat) * Math.PI / 180, dLng = (s.lng - b.lng) * Math.PI / 180;
+  var a = Math.sin(dLat/2)*Math.sin(dLat/2) +
+          Math.cos(b.lat*Math.PI/180)*Math.cos(s.lat*Math.PI/180)*Math.sin(dLng/2)*Math.sin(dLng/2);
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+}
+function fmtKm(d){
+  if (d == null) return "";
+  return d < 1 ? Math.round(d * 1000) + "m" : d.toFixed(1) + "km";
+}
+function phoneDisplay(p){
+  return String(p).replace(/^\+81\s?/, "0");
+}
+// リンク先が実際に何のページか。予約・LINE・掲載ページをホームページと表示しない。
+function websiteLabel(url){
+  if (/hotpepper\.jp|b\.hpr\.jp|beauty\.rakuten\.co\.jp|epark\.jp|minimo\.jp|beautynavi|beauty-park\.jp|nailbook\.jp|tol-app\.jp/i.test(url)) return "予約ページ";
+  if (/mypl\.net|ekiten\.jp|mapion\.co\.jp|navitime\.co\.jp|japonmaps\.org/i.test(url)) return "掲載ページ";
+  if (/line\.me|lin\.ee/i.test(url)) return "LINE";
+  if (/instagram\.com/i.test(url)) return "Instagram";
+  if (/facebook\.com/i.test(url)) return "Facebook";
+  return "ホームページ";
+}
+function isBookingSite(url){
+  return url != null && websiteLabel(url) === "予約ページ";
+}
+function externalLinkLabel(link){
+  switch (link.kind){
+    case "hotpepper": return "ホットペッパービューティー";
+    case "instagram": return "Instagram";
+    case "line": return "LINE";
+    case "facebook": return "Facebook";
+    case "booking":
+      if (/nailbook\.jp/i.test(link.url)) return "ネイルブック";
+      if (/beauty-park\.jp/i.test(link.url)) return "ビューティーパーク";
+      if (/beauty\.rakuten\.co\.jp/i.test(link.url)) return "楽天ビューティ";
+      if (/minimo\.jp/i.test(link.url)) return "minimo";
+      if (/epark\.jp/i.test(link.url)) return "EPARK";
+      if (/beautynavi/i.test(link.url)) return "ビューティーナビ";
+      return "予約ページ";
+    case "listing":
+      if (/mypl\.net/i.test(link.url)) return "まいぷれ";
+      if (/ekiten\.jp/i.test(link.url)) return "エキテン";
+      if (/mapion\.co\.jp/i.test(link.url)) return "マピオン";
+      if (/navitime\.co\.jp/i.test(link.url)) return "NAVITIME";
+      return "掲載ページ";
+    default:
+      if (/(^|\/\/)(www\.)?(x\.com|twitter\.com)/i.test(link.url)) return "X";
+      if (/tiktok\.com/i.test(link.url)) return "TikTok";
+      if (/youtube\.com/i.test(link.url)) return "YouTube";
+      if (/threads\.net/i.test(link.url)) return "Threads";
+      return "外部リンク";
+  }
+}
+function sameUrl(a, b){
+  if (!a || !b) return false;
+  var key = function(u){ return u.trim().replace(/\/+$/, "").toLowerCase(); };
+  return key(a) === key(b);
+}
+
+// 検索語の表記ゆれをそろえる：全角英数字→半角、ひらがな→カタカナ、大文字→小文字。
+// 例：「ねいる」でも「ネイル」のお店が出る。
+function normalizeKw(t){
+  return String(t == null ? "" : t)
+    .replace(/[Ａ-Ｚａ-ｚ０-９]/g, function(ch){
+      return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0);
+    })
+    .replace(/[ぁ-ん]/g, function(ch){
+      return String.fromCharCode(ch.charCodeAt(0) + 0x60);
+    })
+    .toLowerCase();
+}
+function keywordMatch(s, kw){
+  if (!kw) return true;
+  // スペース（全角含む）区切りはAND検索。例：「ネイル 沼ノ端」
+  var terms = normalizeKw(kw).split(/[\s　]+/).filter(function(t){ return t; });
+  if (!terms.length) return true;
+  var parts = [s.name, s.address || "", s.offerings || ""];
+  s.categories.forEach(function(c){ parts.push(CATEGORY_KEYWORDS[c] || ""); });
+  var hay = normalizeKw(parts.join(" "));
+  return terms.every(function(t){ return hay.indexOf(t) >= 0; });
+}
+
+function filtered(now){
+  return SALONS.filter(function(s){
+    if (state.cat !== "all" && s.categories.indexOf(state.cat) < 0) return false;
+    if (!keywordMatch(s, state.keyword)) return false;
+    if (state.area && areaOf(s) !== state.area) return false;
+    if (state.radius){
+      var d = distanceKm(s);
+      if (d == null || d > +state.radius) return false;
+    }
+    if (state.timeFilter === "openNow" && !isOpenNow(s, now)) return false;
+    if (state.timeFilter === "late" && !closesLate(s)) return false;
+    if (state.timeFilter === "weekend" && !weekendOpen(s)) return false;
+    if (state.favOnly && !favs[s.id]) return false;
+    return true;
+  });
+}
+function byName(a, b){
+  return String(a.name).localeCompare(String(b.name), "ja");
+}
+// 並び順の根拠は画面にも明示する：店名順／距離が近い順／営業中を先に（同条件は店名順）。
+// 口コミの数値評価・件数による順位付けは行わない。
+function sortList(list, now){
+  var arr = list.slice();
+  if (state.sort === "distance"){
+    arr.sort(function(a, b){
+      var da = distanceKm(a), db = distanceKm(b);
+      var d = (da == null ? Infinity : da) - (db == null ? Infinity : db);
+      return d || byName(a, b);
+    });
+  } else if (state.sort === "open"){
+    arr.sort(function(a, b){
+      var oa = isOpenNow(a, now) ? 0 : 1, ob = isOpenNow(b, now) ? 0 : 1;
+      return (oa - ob) || byName(a, b);
+    });
+  } else {
+    arr.sort(byName);
+  }
+  return arr;
+}
+
+function hoursLine(s, now){
+  if (!s.hours || !s.hours.length){
+    return '<span class="status warn">営業時間未確認</span>';
+  }
+  var day = now.getDay();
+  var today = s.hours.filter(function(h){ return h.day === day; });
+  var todayTxt;
+  if (!today.length){
+    todayTxt = hoursReliable(s) ? "本日定休日" : "本日の営業時間は要確認";
+  } else {
+    todayTxt = "本日 " + today.map(function(h){
+      return fmtTime(h.open) + "〜" + fmtTime(h.close);
+    }).join(" / ");
+  }
+  var badge = "";
+  if (isOpenNow(s, now)){
+    badge = '<span class="status open">営業中</span>';
+  } else if (hoursReliable(s) && today.length){
+    badge = '<span class="status closed">営業時間外</span>';
+  } else if (!hoursReliable(s)){
+    badge = '<span class="status warn">要確認</span>';
+  }
+  var extras = [];
+  if (closesLate(s)) extras.push("夜20時過ぎまで営業する日あり");
+  var wk = weekendLabel(s);
+  if (wk) extras.push(wk);
+  return badge + esc(todayTxt) +
+    (extras.length ? ' <span class="dim">・' + esc(extras.join("・")) + "</span>" : "");
+}
+function closedDaysLine(s){
+  if (!s.hours || !s.hours.length) return "";
+  if (!hoursReliable(s)){
+    var days = [];
+    s.hours.forEach(function(h){ if (days.indexOf(h.day) < 0) days.push(h.day); });
+    days.sort(function(a, b){ return a - b; });
+    return '<div class="meta dim">営業時間は要確認（確認できた曜日: ' +
+      esc(days.map(function(d){ return DAY_LABEL[d]; }).join("・")) + "）</div>";
+  }
+  var openDays = {};
+  s.hours.forEach(function(h){ openDays[h.day] = true; });
+  var closed = [];
+  for (var d = 0; d < 7; d++) if (!openDays[d]) closed.push(DAY_LABEL[d]);
+  return '<div class="meta dim">' +
+    (closed.length ? "定休日: " + esc(closed.join("・")) + "曜" : "定休日なし") + "</div>";
+}
+function hoursDetail(s){
+  if (!s.hours || !s.hours.length) return "";
+  var reliable = hoursReliable(s);
+  var rows = "";
+  [1,2,3,4,5,6,0].forEach(function(d){
+    var hs = s.hours.filter(function(h){ return h.day === d; });
+    var v = hs.length ? hs.map(function(h){
+        return fmtTime(h.open) + "〜" + fmtTime(h.close);
+      }).join(" / ")
+      : (reliable ? "定休日" : "未確認");
+    rows += "<tr><td>" + DAY_LABEL[d] + "曜</td><td>" + esc(v) + "</td></tr>";
+  });
+  return '<details class="hours"><summary>営業時間・定休日の詳細</summary><table>' + rows + "</table></details>";
+}
+
+function linksHtml(s){
+  var mapsUrl = "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent(s.name + " " + (s.address || "苫小牧市"));
+  var externalLinks = s.externalLinks || [];
+  var hotpepperLink = externalLinks.filter(function(l){ return l.kind === "hotpepper"; })[0];
+  var bookingLink = externalLinks.filter(function(l){ return l.kind === "booking"; })[0];
+  var legacyBookingUrl = isBookingSite(s.website) ? s.website : null;
+  var reviewUrl = s.reviewUrl ||
+    (hotpepperLink && hotpepperLink.url) ||
+    (bookingLink && bookingLink.url) ||
+    legacyBookingUrl ||
+    mapsUrl;
+  var reviewIsHotpepper = sameUrl(reviewUrl, hotpepperLink && hotpepperLink.url) ||
+    /hotpepper\.jp|b\.hpr\.jp/i.test(reviewUrl);
+  var reviewIsBooking = !reviewIsHotpepper &&
+    (sameUrl(reviewUrl, bookingLink && bookingLink.url) || sameUrl(reviewUrl, legacyBookingUrl));
+  var reviewIsMap = reviewUrl === mapsUrl;
+  var bookingSiteName = bookingLink ? externalLinkLabel(bookingLink)
+    : legacyBookingUrl ? websiteLabel(legacyBookingUrl) : null;
+  var reviewLabel = reviewIsHotpepper ? "口コミ・予約（ホットペッパー）"
+    : reviewIsBooking
+      ? (bookingSiteName && bookingSiteName !== "予約ページ"
+          ? "口コミ・予約（" + bookingSiteName + "）" : "口コミ・予約")
+      : reviewIsMap ? "口コミ・地図" : "口コミを見る";
+  var shownExternalLinks = externalLinks.filter(function(l){
+    return !sameUrl(l.url, reviewUrl) && !sameUrl(l.url, s.homepageUrl);
+  });
+  // 旧websiteは種類不明のリンクの予備。種類が分かるURLはexternalLinks側で
+  // 表す（または意図的に置き換え済み）ため、ここには再表示しない。
+  var legacyWebsite = (s.website &&
+    !/hotpepper\.jp|b\.hpr\.jp|instagram\.com|line\.me|lin\.ee|facebook\.com|beauty\.rakuten\.co\.jp|epark\.jp|minimo\.jp|beautynavi|beauty-park\.jp|nailbook\.jp|tol-app\.jp|mypl\.net|ekiten\.jp|jalan\.net|tabelog\.com/i.test(s.website) &&
+    !sameUrl(s.website, reviewUrl) &&
+    !sameUrl(s.website, s.homepageUrl) &&
+    !externalLinks.some(function(l){ return sameUrl(l.url, s.website); }))
+    ? s.website : null;
+
+  var html = '<div class="links">';
+  // 全店で「ホームページ」か「ホームページ未確認」のどちらかを明示する。
+  if (s.homepageUrl){
+    html += '<a href="' + esc(s.homepageUrl) + '" target="_blank" rel="noopener" aria-label="' +
+      esc(s.name) + 'の公式ホームページを見る">ホームページ</a>';
+  } else {
+    html += '<span class="nohp">ホームページ未確認</span>';
+  }
+  if (s.phone){
+    html += '<a href="tel:' + esc(String(s.phone).replace(/[^+\d]/g, "")) + '" aria-label="' +
+      esc(s.name) + 'に電話する">電話 ' + esc(phoneDisplay(s.phone)) + "</a>";
+  }
+  html += '<a class="primary" href="' + esc(reviewUrl) + '" target="_blank" rel="noopener">' +
+    esc(reviewLabel) + "</a>";
+  shownExternalLinks.forEach(function(l){
+    html += '<a href="' + esc(l.url) + '" target="_blank" rel="noopener" aria-label="' +
+      esc(s.name) + "の" + esc(externalLinkLabel(l)) + 'を見る">' +
+      esc(externalLinkLabel(l)) + "</a>";
+  });
+  if (legacyWebsite){
+    html += '<a href="' + esc(legacyWebsite) + '" target="_blank" rel="noopener" aria-label="' +
+      esc(s.name) + "の" + esc(websiteLabel(legacyWebsite)) + 'を見る">' +
+      esc(websiteLabel(legacyWebsite)) + "</a>";
+  }
+  if (!reviewIsMap){
+    html += '<a href="' + esc(mapsUrl) + '" target="_blank" rel="noopener" aria-label="' +
+      esc(s.name) + 'を地図で見る">地図</a>';
+  }
+  html += "</div>";
+  return html;
+}
+
+// 評価・口コミは数値を転載せず、出典サービス名と出典ページへの誘導だけを示す。
+function sourceLine(s){
+  if (s.ratingSource){
+    return '<div class="rating"><span class="none">評価・口コミは出典の' +
+      esc(sourceLabel(s)) + 'でご確認ください</span></div>';
+  }
+  return '<div class="rating"><span class="none">評価・口コミの出典は未確認です</span></div>';
+}
+function cardHtml(s, idx, now){
+  var isFav = !!favs[s.id];
+  var html = '<article class="card"><div class="card-top">';
+  html += "<h2>" + esc(s.name) + "</h2>";
+  html += '<button type="button" class="fav" data-fav="' + s.id + '" aria-pressed="' + isFav +
+          '" aria-label="' + esc(s.name) + 'を気になるお店に' + (isFav ? "登録済み" : "登録") + '">' + (isFav ? "♥" : "♡") + "</button>";
+  html += "</div>";
+  html += '<div class="cats">' + s.categories.map(function(k){
+    return "<span>" + esc(CAT_LABEL[k] || k) + "</span>";
+  }).join("");
+  html += "</div>";
+  html += sourceLine(s);
+  var d = distanceKm(s);
+  html += '<div class="meta">' + hoursLine(s, now) + "</div>";
+  html += closedDaysLine(s);
+  html += hoursDetail(s);
+  html += '<div class="meta">' + esc(s.address || "住所未確認") +
+    (d != null ? ' <span class="dim">（' + esc(BASES[state.base].label) + "から" + fmtKm(d) + "）</span>" : "") +
+    "</div>";
+  if (s.offerings) html += '<div class="offerings">' + esc(s.offerings) + "</div>";
+  html += linksHtml(s);
+  html += "</article>";
+  return html;
+}
+
+function render(){
+  var pb = document.getElementById("planBaseSel");
+  if (pb && pb.value !== state.base) pb.value = state.base;
+  var now = jstNow();
+  var list = sortList(filtered(now), now);
+  document.getElementById("resultCount").textContent =
+    list.length + "店" + (state.cat !== "all" ? "（" + CAT_LABEL[state.cat] + "）" : "");
+  var hh = ("0" + now.getHours()).slice(-2), mm = ("0" + now.getMinutes()).slice(-2);
+  document.getElementById("resultSub").textContent =
+    "全" + SALONS.length + "店中　「今営業中」は日本時間 " + hh + ":" + mm + " 時点の判定です";
+  var el = document.getElementById("list");
+  if (!list.length){
+    el.innerHTML = state.favOnly && !Object.keys(favs).length
+      ? '<div class="empty">気になるお店がまだ登録されていません。<br>お店の♡をタップすると、ここに表示されます。</div>'
+      : '<div class="empty">条件に合うお店がありません。<br>条件をゆるめてみてください。</div>';
+    return;
+  }
+  el.innerHTML = list.map(function(s, i){ return cardHtml(s, i, now); }).join("");
+}
+
+function buildTiles(){
+  var counts = {all: SALONS.length};
+  SALONS.forEach(function(s){
+    s.categories.forEach(function(k){ counts[k] = (counts[k] || 0) + 1; });
+  });
+  document.getElementById("tiles").innerHTML = CATS.map(function(c){
+    return '<button type="button" class="tile" data-cat="' + c.key + '" aria-pressed="' +
+      (state.cat === c.key) + '"><span class="t-label">' + esc(c.label) +
+      '</span><span class="t-count">' + (counts[c.key] || 0) + "店</span></button>";
+  }).join("");
+}
+function buildAreas(){
+  var counts = {west:0, central:0, east:0};
+  SALONS.forEach(function(s){
+    var a = areaOf(s);
+    if (a) counts[a]++;
+  });
+  document.getElementById("areaSel").innerHTML =
+    '<option value="">エリア：市内すべて</option>' + AREAS.map(function(a){
+      return '<option value="' + a.key + '">' + esc(a.label) + "（" + counts[a.key] + "店）</option>";
+    }).join("");
+}
+function buildNotes(){
+  var sourced = SALONS.filter(function(s){ return s.ratingSource; });
+  var hp = sourced.filter(function(s){ return s.ratingSource === "hotpepper"; }).length;
+  var gg = sourced.filter(function(s){ return s.ratingSource === "google"; }).length;
+  var ot = sourced.length - hp - gg;
+  document.getElementById("leadSub").textContent =
+    "苫小牧市内の美容のお店を、目的・距離・営業時間で探せます。全" +
+    SALONS.length + "店（" + DATA_AS_OF + "時点）";
+  document.getElementById("updatedLine").textContent =
+    "最終更新：" + PAGE_UPDATED_AT + "（ページ更新）／データ時点：" + DATA_AS_OF;
+  document.getElementById("shareNote").innerHTML =
+    "これは<b>共有用ページ</b>です。掲載データは" + esc(DATA_AS_OF) +
+    "時点のもので、このページは<b>自動では更新されません</b>（新しいデータは、ページが更新・再共有されたときに反映されます）。「気になるお店」（♥）、イベント前プラン、検索条件はこの端末内に保存されます。外部には送信されません。現在地は保存されません。";
+  document.getElementById("footNote").innerHTML =
+    "掲載店の選定基準：苫小牧市内で営業していることが公開情報（店舗公式サイト、ホットペッパービューティー等の掲載ページ、地図サービス等）で確認できた美容室・ネイル・ボディケア・エステ・まつげ・眉・脱毛・リラクゼーションのお店を掲載しています。市内の全店舗を網羅するものではなく、掲載されていないお店もあります。掲載順は店名順・距離順・営業中優先のいずれかで、口コミ評価による順位付けではありません。" +
+    "評価・口コミの数値は転載していません。出典が確認できたお店は" + sourced.length + "店（ホットペッパービューティー" + hp + "店・Google" + gg + "店" +
+    (ot ? "・その他" + ot + "店" : "") + "）で、各店の「口コミ」ボタンから出典サービスのページで評価・口コミをご確認ください。残り" + (SALONS.length - sourced.length) +
+    "店は評価・口コミの出典が未確認です。" +
+    "「ボディケア」等の施術メニュー名は各店の公開情報に基づく分類・表示であり、効果を保証するものではありません。施術の効果には個人差があり、医療行為ではありません。体調や肌の状態に不安がある場合は、事前にお店や医療機関へご相談ください。" +
+    "電話番号は、店舗の公式情報等で公開が確認できた固定電話・代表番号等のみ表示しています。携帯電話番号は表示していません。連絡先が表示されていないお店は、ホームページや予約ページ等でご確認ください。" +
+    "「ホームページ」は、確認できたお店の公式ホームページ（お店自身のサイトやチェーン公式の店舗ページ）へ開きます。公式ホームページが確認できていないお店は「ホームページ未確認」と表示します。ホットペッパービューティー、Instagram、LINE、ネイルブック等の予約・掲載ページは、その店のものだと確認できた場合だけ、種類ごとに分けてボタンを表示します。口コミと予約が同じホットペッパービューティーのページのお店は、「口コミ・予約（ホットペッパー）」とまとめて表示します。口コミページが未確認のお店は「口コミ・地図」として、地図の店舗ページ（口コミ欄があります）を開きます。営業時間の情報が一部の曜日しか確認できていないお店は「営業時間は要確認」と表示します。" +
+    "営業時間・定休日は" + esc(DATA_AS_OF) + "時点の取得情報です。臨時休業や変更の場合があるため、予約や来店の前に、お店の公式ホームページや電話で最新情報をご確認ください。距離は基準地点からの直線距離です。" +
+    "<br><br>最終更新：" + esc(PAGE_UPDATED_AT) + "（ページ更新）／データ時点：" + esc(DATA_AS_OF) + "。この共有用ページは自動では更新されません。" +
+    "運営：苫小牧生活ナビ（公的機関とは関係のない非公式ページです）。掲載情報はデータ時点のもので正確性・網羅性を保証しません。料金・営業時間・空き状況は各店舗の公式情報でご確認ください。訂正・削除、権利に関するご連絡は苫小牧生活ナビのSNSアカウントのDMへお願いします。" +
+    "<br>※このページはブラウザで開くWebアプリです。インストールは不要ですが、利用にはインターネット接続が必要です（通信料はご利用者様のご負担となります）。圏外・機内モードでは使えません。";
+}
+
+function pressGroup(containerId, attr, value){
+  var btns = document.querySelectorAll("#" + containerId + " button");
+  btns.forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute(attr) === value ? "true" : "false");
+  });
+}
+
+document.getElementById("tiles").addEventListener("click", function(e){
+  var btn = e.target.closest("button[data-cat]");
+  if (!btn) return;
+  state.cat = btn.getAttribute("data-cat");
+  pressGroup("tiles", "data-cat", state.cat);
+  saveState(true);
+  render();
+});
+document.getElementById("keyword").addEventListener("input", function(e){
+  state.keyword = e.target.value;
+  saveState(true);
+  render();
+});
+document.getElementById("sortSeg").addEventListener("click", function(e){
+  var btn = e.target.closest("button[data-sort]");
+  if (!btn) return;
+  state.sort = btn.getAttribute("data-sort");
+  pressGroup("sortSeg", "data-sort", state.sort);
+  saveState(true);
+  render();
+});
+document.getElementById("baseSel").addEventListener("change", function(e){
+  var v = e.target.value;
+  var msg = document.getElementById("geoMsg");
+  msg.style.display = "none";
+  if (v === "current" && BASES.current.lat == null){
+    if (!navigator.geolocation){
+      msg.textContent = "この端末では現在地を取得できません。";
+      msg.style.display = "block";
+      e.target.value = state.base;
+      return;
+    }
+    msg.textContent = "現在地を取得しています…";
+    msg.style.display = "block";
+    navigator.geolocation.getCurrentPosition(function(pos){
+      BASES.current.lat = pos.coords.latitude;
+      BASES.current.lng = pos.coords.longitude;
+      state.base = "current";
+      msg.style.display = "none";
+      saveState(true);
+      render();
+    }, function(){
+      msg.textContent = "現在地を取得できませんでした。位置情報の許可をご確認ください。";
+      msg.style.display = "block";
+      e.target.value = state.base;
+    }, {timeout: 10000});
+    return;
+  }
+  state.base = v;
+  saveState(true);
+  render();
+});
+document.getElementById("radiusSel").addEventListener("change", function(e){
+  state.radius = e.target.value;
+  saveState(true);
+  render();
+});
+document.getElementById("areaSel").addEventListener("change", function(e){
+  state.area = e.target.value;
+  saveState(true);
+  render();
+});
+// 営業時間の絞り込みは元アプリと同じく択一（今営業中／夜20時過ぎまで／土日どちらか営業）。
+function timeChip(id, key){
+  document.getElementById(id).addEventListener("click", function(){
+    state.timeFilter = state.timeFilter === key ? "all" : key;
+    ["chipOpen","chipNight","chipWeekend"].forEach(function(cid){
+      var k = cid === "chipOpen" ? "openNow" : cid === "chipNight" ? "late" : "weekend";
+      document.getElementById(cid).setAttribute("aria-pressed",
+        state.timeFilter === k ? "true" : "false");
+    });
+    saveState(true);
+    render();
+  });
+}
+timeChip("chipOpen", "openNow");
+timeChip("chipNight", "late");
+timeChip("chipWeekend", "weekend");
+document.getElementById("chipFav").addEventListener("click", function(e){
+  state.favOnly = !state.favOnly;
+  e.currentTarget.setAttribute("aria-pressed", state.favOnly ? "true" : "false");
+  saveState(true);
+  render();
+});
+document.getElementById("list").addEventListener("click", function(e){
+  var btn = e.target.closest("button[data-fav]");
+  if (!btn) return;
+  var key = btn.getAttribute("data-fav");
+  if (favs[key]) delete favs[key]; else favs[key] = true;
+  saveState();
+  render();
+});
+document.getElementById("resetBtn").addEventListener("click", function(){
+  state = {cat:"all", keyword:"", sort:"name", base:state.base, radius:"",
+           timeFilter:"all", area:"", favOnly:false};
+  document.getElementById("keyword").value = "";
+  document.getElementById("radiusSel").value = "";
+  document.getElementById("areaSel").value = "";
+  ["chipOpen","chipNight","chipWeekend","chipFav"].forEach(function(id){
+    document.getElementById(id).setAttribute("aria-pressed", "false");
+  });
+  pressGroup("tiles", "data-cat", "all");
+  pressGroup("sortSeg", "data-sort", "name");
+  saveState(true);
+  render();
+});
+
+// ===== イベント前プラン =====
+// 元アプリと同じ仕様。データは固定時点（DATA_AS_OF）のものを使う。
+// プランの状態（イベント・日付・ジャンル・候補店・チェックリスト）は
+// この端末のブラウザ内に保存し、次回開いたときに復元する。
+var PLAN_GENRES = [
+  {key:"hair", label:"美容室", from:7, to:3,
+   note:"カット・カラーは色や形がなじむまで数日置くと安心です。当日のヘアセットは別途ご相談を。"},
+  {key:"nail", label:"ネイル", from:5, to:2,
+   note:"欠けにくく、伸びも目立ちにくい時期です。"},
+  {key:"eyelash", label:"まつげ・眉", from:4, to:2,
+   note:"眉の施術は肌荒れに備え、できれば3日以上前が目安です。"},
+  {key:"facial", label:"エステ", from:7, to:3,
+   note:"直前は肌トラブルが起きたときに立て直しにくいため、少し早めが目安です。"},
+  {key:"removal", label:"脱毛", from:14, to:7,
+   note:"赤みが出る場合があるため、直前は避けるのが目安です。"},
+  {key:"relaxation", label:"リラク", from:2, to:0,
+   note:"むくみ・疲れ対策は前日〜当日が目安です。"}
+];
+var PLAN_EVENTS = [
+  {key:"wedding", label:"結婚式参列", genres:["hair","nail","eyelash","facial"]},
+  {key:"seijin", label:"成人式", genres:["hair","nail","eyelash","facial"]},
+  {key:"graduation", label:"卒業式・入学式", genres:["hair","nail","eyelash"]},
+  {key:"date", label:"デート・記念日", genres:["hair","nail","eyelash","facial"]},
+  {key:"job", label:"就活・面接", genres:["hair","eyelash","facial"]},
+  {key:"travel", label:"旅行前", genres:["hair","nail","removal","relaxation"]}
+];
+var PLAN_CHECKLIST = [
+  "各店へ電話・予約ページで空きを確認する（このページでは空きは分かりません）",
+  "予約時に施術内容・所要時間・料金を確認する",
+  "パッチテストが必要な施術（まつげ・眉・脱毛など）は早めにお店へ相談する",
+  "イベント当日の衣装・持ち物・ヘアセットの要否を確認する",
+  "前日は睡眠と水分をしっかり取り、肌荒れしているときは無理をしない"
+];
+var planState = {
+  event:"wedding", genres:{}, dateStr:"", dateExplicit:false,
+  picks:{}, generated:false,
+  checklist: PLAN_CHECKLIST.map(function(){ return false; })
+};
+PLAN_EVENTS[0].genres.forEach(function(k){ planState.genres[k] = true; });
+
+function planGenreDef(key){
+  return PLAN_GENRES.filter(function(g){ return g.key === key; })[0];
+}
+function planEventDef(){
+  return PLAN_EVENTS.filter(function(e){ return e.key === planState.event; })[0];
+}
+function selectedPlanGenres(){
+  return PLAN_GENRES.filter(function(g){ return planState.genres[g.key]; });
+}
+function salonById(id){
+  return SALONS.filter(function(s){ return s.id === id; })[0];
+}
+function jstToday(){
+  var n = jstNow();
+  return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+}
+function parseDateStr(str){
+  if (typeof str !== "string") return null;
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str);
+  if (!m) return null;
+  var y = +m[1], mo = +m[2], da = +m[3];
+  if (y < 2000 || y > 2100) return null;
+  var d = new Date(y, mo - 1, da);
+  // 2026-02-30 のような存在しない日付は、ずれた日付に化けるため弾く。
+  if (d.getFullYear() !== y || d.getMonth() !== mo - 1 || d.getDate() !== da) return null;
+  return d;
+}
+function parsePlanDate(){
+  return parseDateStr(planState.dateStr);
+}
+// 保存されたプランを検証しながら復元する。不正な値は初期状態へ戻す。
+function restorePlan(){
+  if (!savedData || !savedData.plan || typeof savedData.plan !== "object" ||
+      Array.isArray(savedData.plan)) return;
+  var p = savedData.plan;
+  var eventDef = PLAN_EVENTS.filter(function(e){ return e.key === p.event; })[0];
+  if (!eventDef) return; // イベント種別が不正ならプラン全体を初期状態のままにする
+  planState.event = eventDef.key;
+  if (Array.isArray(p.genres)){
+    planState.genres = {};
+    p.genres.forEach(function(k){
+      if (planGenreDef(k)) planState.genres[k] = true;
+    });
+  } else {
+    planState.genres = {};
+    eventDef.genres.forEach(function(k){ planState.genres[k] = true; });
+  }
+  if (parseDateStr(p.dateStr) && (p.dateExplicit === true || p.generated === true)){
+    planState.dateStr = p.dateStr;
+    planState.dateExplicit = true;
+  }
+  planState.picks = {};
+  if (p.picks && typeof p.picks === "object" && !Array.isArray(p.picks)){
+    Object.keys(p.picks).forEach(function(k){
+      var id = p.picks[k];
+      if (!planGenreDef(k)) return;
+      if (typeof id !== "number" || !isFinite(id) || Math.floor(id) !== id) return;
+      var s = salonById(id);
+      if (!s || s.categories.indexOf(k) < 0) return; // 存在しない店舗・ジャンル不一致は捨てる
+      planState.picks[k] = id;
+    });
+  }
+  planState.generated = p.generated === true && Object.keys(planState.picks).length > 0;
+  if (!planState.generated) planState.picks = {};
+  if (Array.isArray(p.checklist)){
+    planState.checklist = PLAN_CHECKLIST.map(function(_, i){
+      return p.checklist[i] === true;
+    });
+  }
+  if (planState.generated || planState.dateExplicit ||
+      planState.checklist.some(function(v){ return v; }) ||
+      planState.event !== PLAN_EVENTS[0].key ||
+      Object.keys(planState.genres).sort().join(",") !==
+        PLAN_EVENTS[0].genres.slice().sort().join(",")){
+    restoredSomething = true;
+  }
+}
+function addDays(d, n){
+  var x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  x.setDate(x.getDate() + n);
+  return x;
+}
+function fmtDateJp(d){
+  return (d.getMonth() + 1) + "月" + d.getDate() + "日（" + DAY_LABEL[d.getDay()] + "）";
+}
+function timingRange(g, eventDate){
+  return {start: addDays(eventDate, -g.from), end: addDays(eventDate, -g.to)};
+}
+function timingRangeText(g, eventDate){
+  var r = timingRange(g, eventDate);
+  if (r.start.getTime() === r.end.getTime()) return fmtDateJp(r.start) + "ごろ";
+  return fmtDateJp(r.start) + "〜" + fmtDateJp(r.end) + "ごろ";
+}
+
+function renderPlanTiming(){
+  var eventDate = parsePlanDate();
+  var daysEl = document.getElementById("planDaysLeft");
+  var listEl = document.getElementById("planTiming");
+  var genres = selectedPlanGenres();
+  document.getElementById("planGenerate").disabled = !genres.length;
+  if (!eventDate){
+    daysEl.textContent = "";
+    listEl.innerHTML = '<li>イベント日を入れると、残り日数とジャンルごとの施術時期の目安を表示します。</li>';
+    return;
+  }
+  var today = jstToday();
+  var diff = Math.round((eventDate - today) / 86400000);
+  daysEl.textContent = diff > 0 ? "イベントまで残り" + diff + "日（" + fmtDateJp(eventDate) + "）"
+    : diff === 0 ? "イベントは本日です（" + fmtDateJp(eventDate) + "）"
+    : "イベント日を" + (-diff) + "日過ぎています（" + fmtDateJp(eventDate) + "）。日付をご確認ください";
+  if (!genres.length){
+    listEl.innerHTML = '<li>ジャンルを1つ以上選んでください。</li>';
+    return;
+  }
+  listEl.innerHTML = genres.map(function(g){
+    var r = timingRange(g, eventDate);
+    var stateHtml = "";
+    if (today > r.end){
+      stateHtml = '<span class="t-state past">目安の時期を過ぎています。できるだけ早めにご相談を</span>';
+    } else if (today >= r.start){
+      stateHtml = '<span class="t-state now">今が目安の時期です</span>';
+    }
+    return '<li><span class="t-genre">' + esc(g.label) + '</span>' +
+      '<span class="t-range">' + esc(timingRangeText(g, eventDate)) + "</span>" + stateHtml +
+      '<span class="t-note">' + esc(g.note) + "</span></li>";
+  }).join("");
+}
+
+function distBetweenKm(a, b){
+  if (a.lat == null || b.lat == null) return null;
+  var R = 6371, dLat = (b.lat - a.lat) * Math.PI / 180, dLng = (b.lng - a.lng) * Math.PI / 180;
+  var x = Math.sin(dLat/2)*Math.sin(dLat/2) +
+          Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dLng/2)*Math.sin(dLng/2);
+  return R * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1-x));
+}
+function hasBookingLink(s){
+  return (s.externalLinks || []).some(function(l){
+    return l.kind === "hotpepper" || l.kind === "booking" || l.kind === "line";
+  }) || isBookingSite(s.website);
+}
+// プラン用の店の優先度：基準地点からの距離、本日営業中（当日行ける可能性）、
+// 営業時間の確認状況、空き確認のしやすさ（電話・予約ページの有無）、
+// すでに選んだ店との近さ・同じエリアかどうかで決める。
+// 口コミの数値評価・件数は使わない。
+function planScore(s, picked, now){
+  var v = 0;
+  var d = distanceKm(s);
+  if (d != null) v -= Math.min(d * 1.2, 12);
+  if (isOpenNow(s, now)) v += 4;
+  if (s.hours && s.hours.length) v += 2;
+  if (hoursReliable(s)) v += 1;
+  if (s.phone) v += 1.5;
+  if (hasBookingLink(s)) v += 1.5;
+  if (picked.length){
+    var nearest = null, sameArea = false;
+    picked.forEach(function(p){
+      var dd = distBetweenKm(s, p);
+      if (dd != null && (nearest == null || dd < nearest)) nearest = dd;
+      if (areaOf(s) && areaOf(s) === areaOf(p)) sameArea = true;
+    });
+    if (nearest != null) v -= Math.min(nearest * 2.5, 15);
+    if (sameArea) v += 3;
+  }
+  return v;
+}
+// ジャンルの候補（上位8店）。excludeIds の店（他ジャンルで選択中）は除く。
+function planCandidates(genreKey, picked, excludeIds, now){
+  return SALONS
+    .filter(function(s){
+      return s.categories.indexOf(genreKey) >= 0 && !excludeIds[s.id];
+    })
+    .map(function(s){ return {s:s, v:planScore(s, picked, now)}; })
+    .sort(function(a, b){ return b.v - a.v || byName(a.s, b.s); })
+    .slice(0, 8)
+    .map(function(x){ return x.s; });
+}
+function pickedShops(exceptGenre){
+  return Object.keys(planState.picks)
+    .filter(function(k){ return k !== exceptGenre && planState.genres[k]; })
+    .map(function(k){ return salonById(planState.picks[k]); })
+    .filter(Boolean);
+}
+// 生成後に追加されたジャンルなど、選択中なのに候補店がないジャンルを補完する。
+// 既存の候補店はそのままに、追加分だけを既存店との近さ等を加味して選ぶ。
+// 候補が見つからないジャンルは missing に残し、画面で案内する。
+function fillMissingPlanPicks(){
+  var added = [], missing = [];
+  if (!planState.generated) return {added:added, missing:missing};
+  var now = jstNow();
+  var selected = selectedPlanGenres();
+  selected.forEach(function(g, i){
+    var cur = planState.picks[g.key];
+    if (cur){
+      // 除外中に決まった候補が、選択中の他ジャンルの店と重なっていたら選び直す。
+      var dup = selected.slice(0, i).some(function(o){
+        return planState.picks[o.key] === cur;
+      });
+      if (!dup) return;
+      delete planState.picks[g.key];
+    }
+    var picked = pickedShops(g.key);
+    var exclude = {};
+    picked.forEach(function(p){ exclude[p.id] = true; });
+    var cands = planCandidates(g.key, picked, exclude, now);
+    if (cands.length){
+      planState.picks[g.key] = cands[0].id;
+      added.push(g.key);
+    } else {
+      missing.push(g);
+    }
+  });
+  return {added:added, missing:missing};
+}
+function generatePlan(){
+  var genres = selectedPlanGenres();
+  if (!genres.length) return;
+  var now = jstNow();
+  // 候補の少ないジャンルから先に決め、残りはその店に近い店を優先する。
+  var order = genres.slice().sort(function(a, b){
+    var ca = SALONS.filter(function(s){ return s.categories.indexOf(a.key) >= 0; }).length;
+    var cb = SALONS.filter(function(s){ return s.categories.indexOf(b.key) >= 0; }).length;
+    return ca - cb;
+  });
+  planState.picks = {};
+  order.forEach(function(g){
+    var picked = pickedShops(g.key);
+    var exclude = {};
+    picked.forEach(function(p){ exclude[p.id] = true; });
+    var cands = planCandidates(g.key, picked, exclude, now);
+    if (cands.length) planState.picks[g.key] = cands[0].id;
+  });
+  planState.generated = true;
+  planState.dateExplicit = true;
+  planState.checklist = PLAN_CHECKLIST.map(function(){ return false; });
+  renderPlanResult();
+  saveState();
+}
+function swapPlanCandidate(genreKey){
+  var now = jstNow();
+  var others = pickedShops(genreKey);
+  var exclude = {};
+  others.forEach(function(p){ exclude[p.id] = true; });
+  var cands = planCandidates(genreKey, others, exclude, now);
+  if (cands.length < 2) return;
+  var curId = planState.picks[genreKey];
+  var idx = -1;
+  cands.forEach(function(s, i){ if (s.id === curId) idx = i; });
+  var next = cands[(idx + 1) % cands.length];
+  planState.picks[genreKey] = next.id;
+  renderPlanResult();
+  saveState();
+}
+function planItemHtml(g, now, eventDate){
+  var s = salonById(planState.picks[g.key]);
+  if (!s) return "";
+  var others = pickedShops(g.key);
+  var exclude = {};
+  others.forEach(function(p){ exclude[p.id] = true; });
+  var cands = planCandidates(g.key, others, exclude, now);
+  var pos = -1;
+  cands.forEach(function(c, i){ if (c.id === s.id) pos = i; });
+  var candTotal = cands.length, candPos = pos + 1;
+  if (pos < 0){ candTotal = cands.length + 1; candPos = candTotal; }
+  var html = '<article class="plan-item"><div class="plan-item-head">' +
+    '<span class="genre-badge">' + esc(g.label) + "</span>" +
+    (eventDate ? '<span class="t-range">施術の目安：' + esc(timingRangeText(g, eventDate)) + "</span>" : "") +
+    "</div>";
+  html += "<h4>" + esc(s.name) + "</h4>";
+  html += sourceLine(s);
+  var d = distanceKm(s);
+  html += '<div class="meta">' + hoursLine(s, now) + "</div>";
+  html += '<div class="meta">' + esc(s.address || "住所未確認") +
+    (d != null ? ' <span class="dim">（' + esc(BASES[state.base].label) + "から" + fmtKm(d) + "）</span>" : "") +
+    "</div>";
+  if (s.offerings) html += '<div class="offerings">' + esc(s.offerings) + "</div>";
+  html += '<span class="avail-badge">空きは要確認</span>';
+  html += linksHtml(s);
+  html += '<div class="plan-item-foot">' +
+    '<button type="button" class="swap-btn" data-swap="' + g.key + '" aria-label="' +
+    esc(g.label) + 'の別の候補に変える">別の候補に変える</button>' +
+    '<span class="cand-pos">候補 ' + candPos + " / " + candTotal + "</span></div>";
+  html += "</article>";
+  return html;
+}
+function renderPlanResult(){
+  var el = document.getElementById("planResult");
+  if (!planState.generated){ el.innerHTML = ""; return; }
+  var now = jstNow();
+  var eventDate = parsePlanDate();
+  var selected = selectedPlanGenres();
+  var genres = selected.filter(function(g){ return planState.picks[g.key]; });
+  var missing = selected.filter(function(g){ return !planState.picks[g.key]; });
+  if (!genres.length && !missing.length){ el.innerHTML = ""; return; }
+  var shops = genres.map(function(g){ return salonById(planState.picks[g.key]); });
+  var maxDist = null;
+  for (var i = 0; i < shops.length; i++){
+    for (var j = i + 1; j < shops.length; j++){
+      var dd = distBetweenKm(shops[i], shops[j]);
+      if (dd != null && (maxDist == null || dd > maxDist)) maxDist = dd;
+    }
+  }
+  var areas = shops.map(function(s){ return areaOf(s); });
+  var sameArea = areas.length > 1 && areas[0] &&
+    areas.every(function(a){ return a === areas[0]; });
+  var areaLabel = sameArea
+    ? AREAS.filter(function(a){ return a.key === areas[0]; })[0].label : null;
+  var diff = eventDate ? Math.round((eventDate - jstToday()) / 86400000) : null;
+  var html = '<div class="plan-summary"><div class="s-title">' +
+    esc(planEventDef().label) + "のプラン（" + selected.length + "ジャンル）</div>";
+  if (missing.length){
+    html += "<p><b>" + esc(missing.map(function(g){ return g.label; }).join("・")) +
+      "</b>は候補を自動で追加できませんでした。「プランを作る」を押してください。</p>";
+  }
+  if (eventDate){
+    html += "<p>イベント日：" + esc(fmtDateJp(eventDate)) +
+      (diff > 0 ? "（残り" + diff + "日）" : diff === 0 ? "（本日）" : "（過ぎています）") + "</p>";
+  }
+  if (shops.length > 1 && maxDist != null){
+    html += "<p>店同士の最大距離：約" + fmtKm(maxDist) + "（直線距離）" +
+      (sameArea ? "。全店が同じエリア（" + esc(areaLabel) + "）です" : "") + "。</p>";
+  } else if (shops.length === 1){
+    html += "<p>1ジャンルのプランのため、店同士の距離はありません。</p>";
+  }
+  html += "<p><b>空きは要確認</b>です。予約の空き状況はこのページでは分かりません。各店へ電話・ホームページ・ホットペッパービューティー等の予約ページでご確認ください。</p>";
+  html += "<p>料金は金額データがなく、料金未確認の店を含むため合計は出せません。各店の料金は予約時にご確認ください。</p>";
+  html += "</div>";
+  html += genres.map(function(g){ return planItemHtml(g, now, eventDate); }).join("");
+  html += '<div class="plan-step"><h3>イベント前チェックリスト</h3>' +
+    '<p class="plan-hint">終わった項目をタップするとチェックが付き、この端末に保存されます。</p>' +
+    '<ul class="checklist">' +
+    PLAN_CHECKLIST.map(function(text, i){
+      var done = !!planState.checklist[i];
+      return '<li><button type="button" class="check-item" data-check="' + i +
+        '" aria-pressed="' + done + '">' + esc(text) + "</button></li>";
+    }).join("") +
+    "</ul></div>";
+  el.innerHTML = html;
+}
+function buildPlanChips(){
+  document.getElementById("planEvents").innerHTML = PLAN_EVENTS.map(function(e){
+    return '<button type="button" class="chip" data-plan-event="' + e.key +
+      '" aria-pressed="' + (planState.event === e.key) + '">' + esc(e.label) + "</button>";
+  }).join("");
+  var counts = {};
+  SALONS.forEach(function(s){
+    s.categories.forEach(function(k){ counts[k] = (counts[k] || 0) + 1; });
+  });
+  document.getElementById("planGenres").innerHTML = PLAN_GENRES.map(function(g){
+    return '<button type="button" class="chip" data-plan-genre="' + g.key +
+      '" aria-pressed="' + !!planState.genres[g.key] + '">' + esc(g.label) +
+      "（" + (counts[g.key] || 0) + "店）</button>";
+  }).join("");
+}
+function fmtDateInput(d){
+  return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) +
+    "-" + ("0" + d.getDate()).slice(-2);
+}
+function clearSavedState(){
+  var removed = true;
+  try {
+    window.localStorage.removeItem(STORAGE_KEY);
+  } catch (e) {
+    removed = false;
+  }
+  savedData = null;
+  favs = {};
+  state = {cat:"all", keyword:"", sort:"name", base:"tomakomai", radius:"",
+           timeFilter:"all", area:"", favOnly:false};
+  BASES.current.lat = null;
+  BASES.current.lng = null;
+  applyUiStateToDom();
+  document.getElementById("geoMsg").style.display = "none";
+  document.getElementById("planGeoMsg").style.display = "none";
+  planState = {
+    event: PLAN_EVENTS[0].key, genres: {}, dateStr: "", dateExplicit: false,
+    picks: {}, generated: false,
+    checklist: PLAN_CHECKLIST.map(function(){ return false; })
+  };
+  PLAN_EVENTS[0].genres.forEach(function(k){ planState.genres[k] = true; });
+  buildPlanChips();
+  var dateInput = document.getElementById("planDate");
+  dateInput.min = fmtDateInput(jstToday());
+  dateInput.value = fmtDateInput(addDays(jstToday(), 14));
+  planState.dateStr = dateInput.value;
+  renderPlanTiming();
+  renderPlanResult();
+  render();
+  if (!removed){
+    showStorageStatus("保存した内容を消せませんでした。ブラウザのサイトデータ削除で消してください。画面上の選択は初期状態に戻しました。", true);
+  } else if (!storageOk){
+    showStorageStatus("画面上の選択を初期状態に戻しました。なお、この環境では保存できないため、次回開いたときも初期状態になります。", true);
+  } else {
+    showStorageStatus("保存した内容を消しました。「気になるお店」、プラン、検索条件は初期状態に戻っています。", false);
+  }
+}
+function initPlan(){
+  restorePlan();
+  buildPlanChips();
+  var today = jstToday();
+  var dateInput = document.getElementById("planDate");
+  dateInput.min = fmtDateInput(today);
+  if (parseDateStr(planState.dateStr)){
+    dateInput.value = planState.dateStr;
+  } else {
+    dateInput.value = fmtDateInput(addDays(today, 14));
+    planState.dateStr = dateInput.value;
+  }
+  if (planState.generated){
+    // 選択ジャンルと候補店が食い違う保存データは、復元時に補完して保存し直す。
+    var filledOnRestore = fillMissingPlanPicks();
+    if (filledOnRestore.added.length) saveState();
+  }
+  document.getElementById("planShareNote").textContent =
+    "このプランは共有用ページの機能です。掲載データは" + DATA_AS_OF +
+    "時点のもので、このページは自動では更新されません。イベントの種類・イベント日・ジャンルの選択・候補店・チェックリストの状態は、この端末内に保存されます。外部には送信されません。現在地は距離計算のためこの端末内でのみ使い、保存されません。" +
+    "消すときは「保存した内容を消す」ボタンか、ブラウザのサイトデータ削除を使ってください。" +
+    "営業時間は取得時点の情報のため、予約や来店の前に各店で最新情報をご確認ください。評価・口コミは各店の出典サービスでご確認ください。";
+  renderPlanTiming();
+  if (planState.generated){
+    renderPlanResult();
+    document.getElementById("planBody").hidden = false;
+    document.getElementById("planToggle").setAttribute("aria-expanded", "true");
+    document.getElementById("planToggleCta").textContent = "閉じる";
+  }
+  if (restoredSomething && storageOk){
+    showStorageStatus("前回の「気になるお店」、イベント前プラン、検索条件を、この端末から復元しました。", false);
+  }
+
+  document.getElementById("planToggle").addEventListener("click", function(){
+    var body = document.getElementById("planBody");
+    var open = body.hidden;
+    body.hidden = !open;
+    this.setAttribute("aria-expanded", open ? "true" : "false");
+    document.getElementById("planToggleCta").textContent = open ? "閉じる" : "プランを作る";
+  });
+  document.getElementById("planEvents").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-plan-event]");
+    if (!btn) return;
+    planState.event = btn.getAttribute("data-plan-event");
+    planState.genres = {};
+    planEventDef().genres.forEach(function(k){ planState.genres[k] = true; });
+    buildPlanChips();
+    renderPlanTiming();
+    if (planState.generated){
+      fillMissingPlanPicks();
+      renderPlanResult();
+    }
+    saveState();
+  });
+  document.getElementById("planGenres").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-plan-genre]");
+    if (!btn) return;
+    var key = btn.getAttribute("data-plan-genre");
+    if (planState.genres[key]) delete planState.genres[key];
+    else planState.genres[key] = true;
+    btn.setAttribute("aria-pressed", planState.genres[key] ? "true" : "false");
+    renderPlanTiming();
+    if (planState.generated){
+      // 生成後に追加したジャンルは、その場で候補を補完して結果に反映する。
+      fillMissingPlanPicks();
+      renderPlanResult();
+    }
+    saveState();
+  });
+  dateInput.addEventListener("change", function(){
+    planState.dateStr = dateInput.value;
+    planState.dateExplicit = !!parseDateStr(dateInput.value);
+    renderPlanTiming();
+    if (planState.generated) renderPlanResult();
+    saveState();
+  });
+  document.getElementById("planBaseSel").addEventListener("change", function(e){
+    var v = e.target.value;
+    var msg = document.getElementById("planGeoMsg");
+    msg.style.display = "none";
+    if (v === "current" && BASES.current.lat == null){
+      if (!navigator.geolocation){
+        msg.textContent = "この端末では現在地を取得できません。";
+        msg.style.display = "block";
+        e.target.value = state.base;
+        return;
+      }
+      msg.textContent = "現在地を取得しています…";
+      msg.style.display = "block";
+      navigator.geolocation.getCurrentPosition(function(pos){
+        BASES.current.lat = pos.coords.latitude;
+        BASES.current.lng = pos.coords.longitude;
+        state.base = "current";
+        document.getElementById("baseSel").value = "current";
+        msg.style.display = "none";
+        saveState(true);
+        render();
+        if (planState.generated) renderPlanResult();
+      }, function(){
+        msg.textContent = "現在地を取得できませんでした。位置情報の許可をご確認ください。";
+        msg.style.display = "block";
+        e.target.value = state.base;
+      }, {timeout: 10000});
+      return;
+    }
+    state.base = v;
+    document.getElementById("baseSel").value = v;
+    saveState(true);
+    render();
+    if (planState.generated) renderPlanResult();
+  });
+  document.getElementById("planGenerate").addEventListener("click", function(){
+    generatePlan();
+    var el = document.getElementById("planResult");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"});
+  });
+  document.getElementById("planResult").addEventListener("click", function(e){
+    var checkBtn = e.target.closest("button[data-check]");
+    if (checkBtn){
+      var idx = +checkBtn.getAttribute("data-check");
+      if (idx >= 0 && idx < PLAN_CHECKLIST.length){
+        planState.checklist[idx] = !planState.checklist[idx];
+        checkBtn.setAttribute("aria-pressed", planState.checklist[idx] ? "true" : "false");
+        saveState();
+      }
+      return;
+    }
+    var btn = e.target.closest("button[data-swap]");
+    if (!btn) return;
+    swapPlanCandidate(btn.getAttribute("data-swap"));
+  });
+  document.addEventListener("click", function(e){
+    if (e.target.closest("button[data-clear-saved]")) clearSavedState();
+  });
+}
+
+// 復元した検索条件を各コントロールへ反映する。
+function applyUiStateToDom(){
+  document.getElementById("keyword").value = state.keyword;
+  document.getElementById("baseSel").value = state.base;
+  document.getElementById("planBaseSel").value = state.base;
+  document.getElementById("radiusSel").value = state.radius;
+  document.getElementById("areaSel").value = state.area;
+  pressGroup("tiles", "data-cat", state.cat);
+  pressGroup("sortSeg", "data-sort", state.sort);
+  [["chipOpen","openNow"],["chipNight","late"],["chipWeekend","weekend"]].forEach(function(pair){
+    document.getElementById(pair[0]).setAttribute("aria-pressed",
+      state.timeFilter === pair[1] ? "true" : "false");
+  });
+  document.getElementById("chipFav").setAttribute("aria-pressed",
+    state.favOnly ? "true" : "false");
+}
+
+buildTiles();
+buildAreas();
+buildNotes();
+applyUiStateToDom();
+initPlan();
+render();
+</script>
+</body>
+</html>

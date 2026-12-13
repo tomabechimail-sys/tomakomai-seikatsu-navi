@@ -1,9 +1,883 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>雪・凍結・灯油</title>
-<style>body{margin:0;font-family:sans-serif}header{padding:10px;background:#0e7c86;color:#fff}header a{color:#fff;text-decoration:none;font-weight:bold}iframe{width:100%;height:calc(100dvh - 48px);border:0;display:block}</style>
-</head><body>
-<header><a href="./">← 一覧に戻る</a>　雪・凍結・灯油</header>
-<iframe id="app" src="about:blank"></iframe>
-<script>document.getElementById("app").src="https://muse.ai/s/shan-xiao-mu-shi-dong-nokun-b016a2f9-hxv6xobxexjxz05p/0Q1_SVPRgopYb0LVkaAku-1RHGuiGT5FizwdxKp8Qs4?t="+Date.now();</script>
-</body></html>
+<!doctype html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>苫小牧市 冬の困りごとナビ（共有用）</title>
+<style>
+:root{color-scheme:light dark;--bg:#e8f5f9;--surface:#ffffff;--text:#0c2b36;--dim:#3f5f6b;--border:#b9dde8;--accent:#0e7490;--accent-strong:#155e75;--on-accent:#fff;--red:#d9480f;--green:#1e7d32;--blue:#0e7490;--amber:#e8a317}
+@media (prefers-color-scheme:dark){:root{--bg:#08222b;--surface:#0f3240;--text:#f2fbfd;--dim:#a9cdd8;--border:#1e4d5e;--accent:#38b6d3;--accent-strong:#7dd3e8;--on-accent:#04222b}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+main{max-width:768px;margin:0 auto;padding:20px 16px 64px}
+h1{font-size:30px;line-height:1.25;margin:10px 0 8px;color:var(--accent-strong)}
+h2{font-size:24px;margin:0 0 4px}
+h3{font-size:18px;margin:0}
+p{font-size:16px;line-height:1.65}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0}
+a{color:inherit}
+.kicker{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:800;margin:0;padding:5px 14px;border-radius:999px;font-size:15px}
+.lead{margin:8px 0 0}
+.top-calls .big-call{min-height:56px;flex-direction:row;gap:8px}
+.top-calls .big-call b{font-size:26px}
+.shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+@media(min-width:640px){.shortcuts{grid-template-columns:repeat(4,1fr)}}
+.shortcut{min-height:52px;border-radius:12px;background:var(--surface);font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;text-decoration:none}
+.sticky-bar{position:sticky;top:0;z-index:30;margin:16px -16px 0;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--border)}
+.situation-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.situation-chip{flex:0 0 auto;min-height:48px;border-radius:999px;padding:8px 16px;background:var(--red);color:#fff;font-weight:800;font-size:16px;white-space:nowrap}
+.situation-chip[aria-pressed=true]{background:#a63a0c;outline:2px solid var(--red);outline-offset:1px}
+.situation-chip.all{background:var(--surface);color:var(--text)}
+.situation-chip.all[aria-pressed=true]{background:var(--accent);color:var(--on-accent);outline:none}
+.search-row{display:flex;gap:8px;margin-top:4px}
+.search-row input[type=text]{flex:1;min-width:0;margin-top:0;background:var(--surface)}
+.kw-clear{flex:0 0 auto;min-height:52px;border-radius:12px;background:var(--surface);padding:8px 12px;font-weight:700;font-size:16px}
+.call119-mini{flex:0 0 auto;min-height:52px;border-radius:12px;background:var(--red);color:#fff;padding:8px 16px;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.note{background:var(--surface);border-radius:12px;padding:12px;margin-top:12px}
+.share-note{border:2px solid var(--border)}
+.updated{display:block;font-weight:800;margin-bottom:6px}
+section.card{background:var(--surface);border-radius:16px;padding:20px;margin-top:24px}
+.emergency-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.big-call{min-height:72px;border-radius:16px;color:#fff;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px}
+.big-call b{font-size:30px;line-height:1.1}
+.big-call span{font-weight:700}
+.call119{background:var(--red)} .call110{background:var(--accent);color:var(--on-accent)}
+.subbox{background:var(--bg);border-radius:12px;padding:16px;margin-top:16px}
+.subbox p{margin:4px 0 0}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{min-height:56px;border-radius:12px;padding:10px 16px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800;font-size:16px;background:var(--bg);text-align:center}
+.btn.phone{background:var(--green);color:#fff;font-size:18px;flex:1 1 200px}
+.btn.official{background:var(--accent);color:var(--on-accent)}
+.btn.surface{background:var(--surface)}
+.btn.danger{background:var(--red);color:#fff}
+details.card{background:var(--surface);border-radius:16px;padding:16px;margin-top:20px}
+details.sub{background:var(--bg);border-radius:12px;padding:16px;margin-top:12px}
+summary{cursor:pointer;font-size:18px;font-weight:800;min-height:36px;display:flex;align-items:center}
+ol,ul{font-size:16px;line-height:1.65}
+ol li,ul li{margin:6px 0}
+.warn{border:2px solid var(--red);border-radius:10px;padding:12px}
+.warn h3{color:var(--red)}
+label.field{display:block;font-weight:700;font-size:16px;margin-top:12px}
+input[type=text],input[type=tel],select{width:100%;min-height:52px;border:1px solid var(--border);border-radius:12px;background:var(--bg);padding:8px 12px;font-size:17px;margin-top:4px}
+.primary{min-height:56px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:18px;padding:10px 20px;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+.chip{min-height:48px;border-radius:999px;padding:8px 16px;background:var(--surface);font-weight:700;font-size:16px}
+.chips.scroll .chip{flex:0 0 auto;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.chip.inbox{background:var(--bg)}
+.urgency{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.urgency button{min-height:52px;border-radius:12px;background:var(--surface);font-weight:800;font-size:16px;padding:8px 2px}
+.urgency button[aria-pressed=true]{background:var(--red);color:#fff}
+.filters{background:var(--surface);border-radius:16px;padding:16px;margin-top:16px}
+.filter-grid{display:grid;grid-template-columns:1fr;gap:4px}
+@media(min-width:640px){.filter-grid{grid-template-columns:1fr 1fr 1fr;gap:12px}}
+.count{font-size:18px;font-weight:800;margin:16px 0 0}
+.provider{background:var(--surface);border-radius:16px;padding:16px;margin-top:12px;box-shadow:0 1px 3px rgba(0,0,0,.10)}
+.provider h3{font-size:20px;line-height:1.4}
+.fav-star{color:#b97d0a}
+.provider-actions{display:flex;gap:8px;margin-top:12px}
+.provider-actions .btn.phone{flex:1 1 auto;min-width:0}
+.detail-toggle{flex:0 0 auto;min-height:56px;border-radius:12px;background:var(--bg);padding:10px 16px;font-weight:800;font-size:16px}
+.provider-detail{margin-top:12px;border-top:1px solid var(--border);padding-top:12px}
+.more-btn{width:100%;min-height:60px;border-radius:16px;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:18px;margin-top:16px;padding:12px 20px}
+.all-shown{background:var(--surface);border-radius:16px;padding:16px;text-align:center;font-weight:700;font-size:16px;margin-top:16px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.badge{border-radius:999px;background:var(--bg);padding:4px 10px;font-size:14px;font-weight:700}
+.badge.red{background:var(--red);color:#fff}.badge.green{background:var(--green);color:#fff}
+.badge.blue{background:var(--blue);color:#fff}.badge.amber{background:var(--amber);color:#000}
+dl{margin:12px 0 0;font-size:16px;line-height:1.65}
+dl div{margin-top:6px} dt{display:inline;font-weight:800} dd{display:inline;margin:0}
+.dim{color:var(--dim);font-size:14px}
+.check{width:100%;min-height:52px;border-radius:12px;background:var(--bg);text-align:left;padding:12px;font-size:17px;display:flex;gap:12px;align-items:center;margin-top:8px}
+.check .box{flex:0 0 auto;width:28px;height:28px;border:2px solid var(--dim);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:800}
+.check[aria-pressed=true] .label{text-decoration:line-through;opacity:.6}
+.official-link{display:flex;align-items:center;min-height:56px;border-radius:12px;background:var(--bg);padding:10px 16px;font-size:17px;font-weight:700;text-decoration:none;margin-top:8px}
+.empty{background:var(--surface);border-radius:16px;padding:20px;font-size:18px;margin-top:16px}
+.status{background:var(--surface);border-radius:12px;padding:12px;margin-top:8px}
+.kind{background:var(--surface);border-radius:999px;padding:4px 10px;font-size:14px;font-weight:700}
+.legal-footer{margin-top:32px;padding:16px 4px 0;border-top:1px solid var(--border);color:var(--dim);font-size:13px;line-height:1.7}
+.legal-footer p{margin:0;font-size:13px}
+</style>
+</head>
+<body><div id="seikatsu-navi-back" style="position:fixed;top:0;left:0;right:0;height:44px;background:#0e7c86;color:#fff;z-index:99999;display:flex;align-items:center;padding:0 14px;font-family:sans-serif"><a href="./" style="color:#fff;text-decoration:none;font-weight:bold;font-size:15px">← 一覧に戻る</a></div><style>body{padding-top:44px !important}</style>
+<main>
+<section>
+<p class="kicker">苫小牧市の冬の困りごと</p>
+<h1>今すぐ困っている</h1>
+<p class="lead">状況を選ぶと、すぐ対応できる業者・施設を先に表示します。最初は上位10件だけを表示し、続きは「さらに10件見る」で開けます。<span id="counts"></span></p>
+<div class="emergency-grid top-calls">
+<a class="big-call call119" href="tel:119" aria-label="119番 火事・救急に電話する"><b>119</b><span>火事・救急</span></a>
+<a class="big-call call110" href="tel:110" aria-label="110番 警察に電話する"><b>110</b><span>警察・事故</span></a>
+</div>
+<div class="shortcuts" role="group" aria-label="緊急連絡先への近道">
+<a class="shortcut" href="tel:0120165597" aria-label="停電情報 自動応答 0120-165-597に電話する">停電 0120-165-597</a>
+<a class="shortcut" href="tel:0144325384" aria-label="苫小牧ガス 緊急連絡先 0144-32-5384に電話する">ガス漏れ 0144-32-5384</a>
+<a class="shortcut" href="tel:0144314747" aria-label="水道修理センター 0144-31-4747に電話する">水道凍結・漏水 0144-31-4747</a>
+<button type="button" class="shortcut" id="emergency-jump">緊急連絡先一覧 ↓</button>
+</div>
+<p class="note">賃貸・アパートの方は、まず大家さん・管理会社へ連絡を（市の案内）。水道管が凍ったときは熱湯をかけず、ぬるま湯でゆっくり温めてください。</p>
+<p class="note share-note"><span class="updated" id="page-updated">最終更新：2026年12月13日 09:35（ページ更新）／掲載データ時点：2026年12月12日</span>掲載情報は<strong>2026年12月12日時点</strong>の固定データです。この共有ページは自動では更新されません（再公開されるまでこの内容のままです）。ホーム画面ウィジェットもありません。お気に入り、マイ緊急連絡先、電話する前の確認チェックリスト、検索・絞り込み条件は、この端末内に保存されます。外部には送信されません。次回開いたときも復元されます。<span id="save-status" role="status"></span></p>
+</section>
+
+<div class="sticky-bar">
+<div class="situation-row" id="sticky-situations" role="group" aria-label="状況から探す"></div>
+<div class="search-row">
+<label class="sr-only" for="kw">キーワード検索</label>
+<input type="text" id="kw" placeholder="検索：凍結・灯油・沼ノ端" autocomplete="off">
+<button type="button" class="kw-clear" id="kw-clear" aria-label="検索をクリア" hidden>クリア</button>
+<a class="call119-mini" href="tel:119" aria-label="119番 火事・救急に電話する">119</a>
+</div>
+</div>
+
+<section id="list-section" style="margin-top:20px;scroll-margin-top:132px">
+<h2>業者・施設を探す</h2>
+<div class="chips scroll" id="cats" role="group" aria-label="目的カテゴリー"></div>
+<div class="urgency" id="urgency" role="group" aria-label="緊急度"></div>
+<div class="filters">
+<div class="filter-grid">
+<label class="field" style="margin-top:0">所在地エリア<select id="district"></select></label>
+<label class="field" style="margin-top:0">距離の基準<select id="base"></select></label>
+<label class="field" style="margin-top:0">並び替え<select id="sort">
+<option value="recommended">緊急対応・電話・料金を優先</option>
+<option value="distance">距離が近い順</option>
+<option value="name">名前順</option>
+</select></label>
+</div>
+<p class="dim">現在地は距離計算のためこの端末内でのみ使います。現在地そのものと「現在地から」の選択は保存されません。検索語・所在地エリア・距離の基準（駅／市役所）・並び替え・カテゴリーなどの絞り込み条件は、この端末内に保存されます。外部には送信されません。消去は下の「マイ緊急連絡先」内の「保存データをすべて消去」からできます。</p>
+<p id="pos-msg"></p>
+<div class="chips" id="toggles"></div>
+</div>
+<p class="count" id="result-count" role="status"></p>
+<p class="dim" id="list-save-msg" role="status"></p>
+<div id="list"></div>
+<div id="list-more"></div>
+</section>
+
+<section class="card" id="emergency-section" style="scroll-margin-top:132px">
+<h2>緊急連絡先</h2>
+<div class="emergency-grid">
+<a class="big-call call119" href="tel:119" aria-label="119番 火事・救急に電話する"><b>119</b><span>火事・救急</span></a>
+<a class="big-call call110" href="tel:110" aria-label="110番 警察に電話する"><b>110</b><span>警察・事故</span></a>
+</div>
+<div id="emergency"></div>
+<p>苫小牧市役所 代表（夜間・休日の窓口案内）：<a href="tel:0144326111" aria-label="苫小牧市役所代表 0144-32-6111に電話する"><strong>0144-32-6111</strong></a></p>
+</section>
+
+<section class="card">
+<h2>マイ緊急連絡先</h2>
+<p>管理会社、契約中の灯油会社、自動車保険のロードサービス、よく頼む業者を入れておくと、ワンタップで電話できます。</p>
+<p>登録した<strong>名称・種類・電話番号・メモ</strong>は、この端末内に保存されます。外部には送信されません（このブラウザのlocalStorageのみに保存します）。次回このページを開いたときに復元されます。保存は端末・ブラウザごとで、別の端末やブラウザには引き継がれません。共有端末では登録しないでください。消去するときは、各連絡先の「削除」ボタン、または下の「保存データをすべて消去」を使ってください。ブラウザのサイトデータを削除しても消えます。</p>
+<p id="storage-warning" class="warn" hidden><strong>このブラウザでは保存できません。</strong>プライベートモードやブラウザの設定により保存できないため、登録内容はこのページを開いている間だけ使えます。</p>
+<div id="contacts"></div>
+<p class="dim">入力途中の内容は保存されません。「登録する」（編集中は「変更を保存」）を押した時点で、この端末内に保存されます。</p>
+<form id="contact-form">
+<p style="font-size:18px;font-weight:800" id="contact-form-title">連絡先を登録</p>
+<label class="field">名称（必須）<input type="text" id="c-name" placeholder="例：○○不動産 管理部" autocomplete="off" maxlength="100"></label>
+<label class="field">種類<select id="c-kind"></select></label>
+<label class="field">電話番号（必須）<input type="tel" id="c-phone" placeholder="例：0144-00-0000" autocomplete="off" maxlength="30"></label>
+<label class="field">メモ<input type="text" id="c-memo" placeholder="例：夜間は留守電、契約番号など" autocomplete="off" maxlength="200"></label>
+<div class="btnrow">
+<button type="submit" class="primary" id="c-submit">登録する</button>
+<button type="button" class="btn" id="c-cancel" hidden>編集をやめる</button>
+</div>
+<p id="c-msg" role="status"></p>
+</form>
+<div class="subbox">
+<h3>保存データの消去</h3>
+<p>お気に入り、マイ緊急連絡先、チェックリスト、検索・絞り込み条件の保存データを、この端末のブラウザ内からすべて消去します。</p>
+<div class="btnrow"><button type="button" class="btn danger" id="clear-saved">保存データをすべて消去</button></div>
+<p id="clear-msg" role="status"></p>
+</div>
+</section>
+
+<section class="card">
+<h2>自分でできる応急処置</h2>
+<p>業者を呼ぶ前に確認できる手順です。危険な作業は無理せず、業者や119へつないでください。</p>
+<div id="diy"></div>
+</section>
+
+<details class="card">
+<summary>使い方ガイド（初めての方へ）</summary>
+<ol>
+<li>上の状況ボタン、または目的カテゴリーを選びます。最初は上位10件だけを表示し、続きは「さらに10件見る」で表示できます。</li>
+<li>「今すぐ／今日中／予約でよい」で緊急度を絞れます。「今営業中」だけの表示もできます。</li>
+<li>電話番号のボタンを押すと、そのまま電話がかけられます。</li>
+<li>カードの「詳細」を開いて☆を押すとお気に入りに登録でき、この端末のブラウザ内に保存されて、次回も「お気に入り」で絞り込めます。</li>
+<li>料金は公式に書かれているものだけ表示しています。「料金は要確認」の業者は、電話で総額を確認してから頼んでください。</li>
+</ol>
+</details>
+
+<section class="card">
+<h2>電話する前の確認チェックリスト</h2>
+<p>業者に電話したら、作業を頼む前にこの項目を確認しましょう。タップでチェックでき、この端末内に保存されます。外部には送信されません。次回も復元されます。</p>
+<p class="dim" id="checklist-msg" role="status"></p>
+<div id="checklist"></div>
+<div class="warn" style="margin-top:16px">
+<h3>高額請求トラブルを避けるために</h3>
+<ul>
+<li>「今すぐ契約しないと大変なことになる」と急かされても、その場で即決しない。</li>
+<li>作業前に総額と内訳を聞き、納得できない金額なら断る。緊急でない場合は複数の業者から見積りを取る（市の案内）。</li>
+<li>見積りが有料の場合もあるので、事前に確認する。</li>
+<li>市の上下水道部が宅地内の修理を業者に委託することはありません。「市役所から来た」という訪問には注意を。</li>
+<li>困ったら苫小牧市消費生活センターなど公的な相談窓口へ。契約書・領収書は必ず受け取る。</li>
+</ul>
+</div>
+</section>
+
+<section class="card">
+<h2>苫小牧市の公式情報</h2>
+<div id="official"></div>
+<p>道路の除雪に関する相談：道路管理事務所 0144-73-5000。水道の相談：上下水道部 水道窓口課 0144-32-6695。</p>
+<p class="dim">営業時間・料金・対応可否は変わることがあります。電話で最新情報をご確認ください。距離は所在地の町名の位置からの目安です。掲載情報は2026年12月12日に公式情報で確認した固定データで、この共有ページでは自動更新されません。</p>
+</section>
+
+<footer class="legal-footer">
+<p id="footer-updated">最終更新：2026年12月13日 09:35（ページ更新）／掲載データ時点：2026年12月12日</p>
+<p>※このページはブラウザで開くWebアプリです。インストールは不要ですが、利用にはインターネット接続が必要です（通信料はご利用者様のご負担となります）。圏外・機内モードでは使えません。</p>
+<p>この共有ページは自動では更新されません。運営：苫小牧生活ナビ（公的機関とは関係のない非公式ページです）。掲載情報は2026年12月12日時点のもので正確性・網羅性を保証しません。料金・対応可否は各事業者へ直接ご確認ください。緊急時は119・110へ。訂正・削除、権利に関するご連絡は苫小牧生活ナビのSNSアカウントのDMへお願いします。</p>
+</footer>
+</main>
+<script>
+"use strict";
+/* Rebuild note: update PAGE_UPDATED_AT (JST) whenever this page is rebuilt/re-shared.
+   DATA_AS_OF is the provider-data snapshot date; advance it only when the data itself is refreshed. */
+var PAGE_UPDATED_AT="2026年12月13日 09:35";
+var DATA_AS_OF="2026年12月12日";
+function renderUpdated(){var t="最終更新："+PAGE_UPDATED_AT+"（ページ更新）／掲載データ時点："+DATA_AS_OF;var a=document.getElementById("page-updated"),b=document.getElementById("footer-updated");if(a)a.textContent=t;if(b)b.textContent=t;}
+var CATS=[
+{key:"josetsu",label:"除雪代行",icon:"❄"},
+{key:"yane",label:"屋根の雪下ろし",icon:"🏠"},
+{key:"yukisute",label:"雪捨て場",icon:"🚛"},
+{key:"suido",label:"水道凍結・水道修理",icon:"🚰"},
+{key:"kyuto",label:"給湯器・ボイラー故障",icon:"♨"},
+{key:"touyu",label:"灯油配送",icon:"🛢"},
+{key:"road",label:"車のバッテリー・ロードサービス",icon:"🚗"},
+{key:"tire",label:"タイヤ交換・保管",icon:"🛞"},
+{key:"danbo",label:"暖房・ストーブ修理",icon:"🔥"},
+{key:"rakusetsu",label:"落雪・氷柱対応",icon:"🧊"}];
+function catLabel(k){for(var i=0;i<CATS.length;i++)if(CATS[i].key===k)return CATS[i].label;return k;}
+var SITUATIONS=[
+{label:"水道が凍った・水が出ない",short:"水道が凍った",sub:"水道凍結・修理（今すぐ）へ",cat:"suido",urgency:"now"},
+{label:"お湯が出ない・給湯器が止まった",short:"お湯が出ない",sub:"給湯器・ボイラー（今すぐ）へ",cat:"kyuto",urgency:"now"},
+{label:"車が動かない・バッテリー上がり",short:"車が動かない",sub:"ロードサービス（今すぐ）へ",cat:"road",urgency:"now"},
+{label:"屋根の雪・落雪が心配",short:"屋根の雪が心配",sub:"屋根の雪下ろし（今日中）へ",cat:"yane",urgency:"today"},
+{label:"ストーブが点かない・暖房が止まった",short:"ストーブが点かない",sub:"暖房・ストーブ修理（今日中）へ",cat:"danbo",urgency:"today"},
+{label:"灯油が切れそう",short:"灯油が切れそう",sub:"灯油配送へ（注文期限に注意）",cat:"touyu",urgency:"all"}];
+var PAGE_SIZE=10;
+var OFFICIAL_LINKS=[
+{label:"苫小牧市 雪捨場のご案内（市内3カ所・無料）",url:"https://www.city.tomakomai.hokkaido.jp/shisei/toshikensetsu/huyumiti/yukisuteba.html"},
+{label:"苫小牧市 除雪について（除雪体制・判断基準）",url:"https://www.city.tomakomai.hokkaido.jp/shisei/toshikensetsu/huyumiti/jyosetu.html"},
+{label:"苫小牧市 除雪情報（作業状況）",url:"https://www.city.tomakomai.hokkaido.jp/shisei/toshikensetsu/huyumiti/jyosetujyouhou.html"},
+{label:"苫小牧市 もし水道管が凍結した時は",url:"https://www.city.tomakomai.hokkaido.jp/kurashi/jogesuido/sokatsu/suido/kanri/tobangyosha.html"},
+{label:"苫小牧市 水道修理事業者一覧（PDF・令和8年5月現在）",url:"https://www.city.tomakomai.hokkaido.jp/files/00002000/00002047/20260608095050.pdf"},
+{label:"苫小牧市 冬道に関すること",url:"https://www.city.tomakomai.hokkaido.jp/shisei/toshikensetsu/huyumiti/"}];
+var CHECKLIST=["料金の内訳（作業料・部品代・出張費は別か）","出張費・夜間や休日の割増があるか","作業範囲（どこまでやってもらえるか）","キャンセル料がかかるか、いつからか","支払い方法（現金・カード・振込）","見積りは無料かどうか","総額の上限を確認してから作業開始してもらう"];
+var BASES=[
+{key:"station",label:"苫小牧駅から",lat:42.63982,lng:141.59677},
+{key:"cityhall",label:"市役所付近から",lat:42.6305,lng:141.6045},
+{key:"current",label:"現在地から",lat:0,lng:0}];
+var EMERGENCY=[
+{title:"停電",desc:"北海道電力ネットワークの停電情報。自動音声でも確認できます。",phone:"0120-165-597",phoneLabel:"停電情報 自動応答（24時間）",links:[{label:"停電情報マップ・一覧",url:"https://teiden-info.hepco.co.jp/teiden_top.html"},{label:"北海道電力ネットワーク 問い合わせ",url:"https://www.hepco.co.jp/network/stable_supply/safety/contact.html"}]},
+{title:"ガス漏れ・ガス臭い",desc:"火を使わず、換気扇や電気のスイッチにも触らず（火花の原因）、すぐ契約先へ。都市ガスは苫小牧ガス、プロパンは契約中の販売店へ。",phone:"0144-32-5384",phoneLabel:"苫小牧ガス 緊急連絡先（24時間・都市ガス）",links:[{label:"苫小牧ガス ガス漏れの注意",url:"https://www.tomagas.co.jp/caution02/"},{label:"苫ガス燃料 ガス臭いときは（プロパンの例）",url:"https://nenryo.tomagas.co.jp/%e3%82%ac%e3%82%b9%e8%87%ad%e3%81%84%e3%81%a8%e3%81%8d%e3%81%af/"}]},
+{title:"水道の凍結・漏水",desc:"市の水道修理センターと上下水道部。夜間・休日の市の窓口は代表電話へ。",phone:"0144-31-4747",phoneLabel:"水道修理センター",links:[{label:"苫小牧市 上下水道部の案内",url:"https://www.city.tomakomai.hokkaido.jp/group/group_212.html"}]},
+{title:"道路の通行止め・路面状況",desc:"国道・道道は道路情報システム、市道は市の案内。道路の異常（落下物・陥没等）は道路緊急ダイヤル#9910（24時間・無料）。事故は110へ。",links:[{label:"国道・道道 通行止め情報",url:"https://www.road-info-prvs.mlit.go.jp/roadinfo/fp/fp111TsukodomeList_PR_saigai_81.html"},{label:"苫小牧市道の案内",url:"https://www.city.tomakomai.hokkaido.jp/shisei/toshikensetsu/midorikosenkyou.html"},{label:"道路緊急ダイヤル#9910（国土交通省）",url:"https://www.mlit.go.jp/road/dia/"}]},
+{title:"JR・バスの運休",desc:"JR北海道の運行情報と道南バスの案内。",phone:"0144-55-7125",phoneLabel:"道南バス 苫小牧営業所",links:[{label:"JR北海道 列車運行情報",url:"https://www3.jrhokkaido.co.jp/webunkou/"},{label:"道南バス 公式",url:"https://www.donanbus.co.jp/"}]},
+{title:"気象警報・注意報",desc:"気象庁の警報・注意報。北海道→胆振地方→苫小牧市を選んで確認してください。",links:[{label:"気象庁 警報・注意報",url:"https://www.data.jma.go.jp/multi/warn/index.html?lang=jp"}]}];
+var DIY=[
+{title:"水道管の凍結を防ぐ（水抜き・保温）",steps:["寝る前・外出前・長く家を空ける前は、水抜栓で水抜きをする（やり方はいつもの手順・管理会社の案内に従う）。","屋外や寒い場所の配管・蛇口は、保温材やタオルで包んで冷気に当てない。","賃貸・アパートの方は、まず大家さん・管理会社へ連絡する（市の案内）。"],warn:"やり方が分からないまま無理にバルブを回さないでください。分からなければ管理会社・業者へ。",sourceLabel:"苫小牧市 水道のよくある質問",source:"https://www.city.tomakomai.hokkaido.jp/kurashi/jogesuido/sokatsu/suido/kanri/suido_question.html"},
+{title:"水道が凍ったときの解氷",steps:["軽い凍結なら、蛇口や配管にタオルを巻き、ぬるま湯をゆっくりかけて温める。","解氷パイプがある場合は、封板を外してぬるま湯をゆっくり注ぐ。","便器が凍った場合も、ぬるま湯をゆっくり注ぐ。","直らない・水が漏れる場合は、市の指定水道修理事業者へ依頼する。"],warn:"熱湯は絶対にかけないでください。急な温度変化で配管や便器が破損し、やけどの危険もあります。市販の解氷器は火災の恐れがあるので慎重に。",sourceLabel:"苫小牧市 水道のよくある質問",source:"https://www.city.tomakomai.hokkaido.jp/kurashi/jogesuido/sokatsu/suido/kanri/suido_question.html"},
+{title:"給湯器・ボイラーが止まったとき",steps:["灯油の残量と、電源が入っているかを確認する。","エラー表示（番号）をメモし、取扱説明書の対処を確認する。原因を直さずに何度もリセットしない。","給排気口・排気筒の周りに雪や屋根からの落雪がたまっていないか確認し、ふさがっていれば雪を取り除く。"],warn:"排気筒が外れている・ふさがっているときは使わないでください。排ガスが室内に漏れる危険があります。すす・煙・油漏れがあればすぐ使用を中止し、販売店・業者へ連絡を。内部の分解・調整はしないでください。",sourceLabel:"長府製作所 取扱説明書（メーカー公式）",source:"https://www.chofu.co.jp/user_data/document/tori/20838070.pdf"},
+{title:"車が雪でスタックしたとき",steps:["まずハザードランプを点け、安全に降りられる場合は停止表示器材を車の後方に置く。二次事故防止が最優先。","タイヤ周りの雪をスコップで除ける（なければ足で踏み固める）。","前後に少しずつゆっくり動かして雪を踏み固める。アクセルを強く踏まない。","砂箱の砂を駆動輪の周りにまくと滑りにくくなる。脱出用プレートは進行方向から差し込み、周りに人がいないことを確認してゆっくり発進する。"],warn:"プレートや布は飛び出すことがあるので人を近づけないでください。自力脱出が難しい・危険な場所では早めにロードサービスへ。待つ間はマフラーが雪でふさがると一酸化炭素中毒の危険があるため、エンジンは切って待つのが原則です。",sourceLabel:"JAF 雪道でスタックしたとき",source:"https://jaf.or.jp/common/kuruma-qa/category-natural/subcategory-snow/faq144"},
+{title:"バッテリーが上がったとき",steps:["ブースターケーブルと救援車がある場合のみジャンプスタートを。ケーブルの被覆破れ・断線・クリップの緩みがあれば使わない。","救援車はエンジンを止め、つなぐ順番は「上がった車の＋ → 救援車の＋ → 救援車の− → 上がった車のエンジン金属部」。外すときは逆順。","ATはP、MTはNでサイドブレーキを確認。救援車を始動して回転を少し上げてから、上がった車を始動する。"],warn:"トラック（24V）は救援車にできません。ハイブリッド車は救援側になれません。始動できてもバッテリー寿命や充電系故障の可能性があるので、早めに点検を。不安なときはJAF・ロードサービスへ。",sourceLabel:"JAF バッテリー上がりの対処",source:"https://jaf.or.jp/common/kuruma-qa/category-trouble/subcategory-support/faq267"},
+{title:"屋根雪・落雪・氷柱の危険回避",steps:["暖かい日は落雪・落氷が起きやすいので、軒下に近づかない・歩かない。子どもが軒下で遊ばないよう声をかける。","建物の管理者は、看板やロープで歩行者に注意を促す。","屋根の雪下ろしは複数人で声を掛け合い、滑り止め・ヘルメット・命綱を正しく使い、携帯電話を持って行う。"],warn:"高所作業は転落の危険が大きいので、一人で無理をしないでください。危険な場合は業者へ。けが・閉じ込めなど緊急時は119へ。",sourceLabel:"北海道警察 冬の事故防止",source:"http://www.police.pref.hokkaido.lg.jp/info/chiiki/snow/snow.html"}];
+var CONTACT_KINDS=[{key:"management",label:"管理会社"},{key:"touyu",label:"灯油"},{key:"insurance",label:"保険・ロードサービス"},{key:"provider",label:"業者"},{key:"other",label:"その他"}];
+function kindLabel(k){for(var i=0;i<CONTACT_KINDS.length;i++)if(CONTACT_KINDS[i].key===k)return CONTACT_KINDS[i].label;return "その他";}
+/* Providers: 2026-12-12 snapshot of the original app (67件).
+   [id,name,cats,urgency,district,area,address,lat,lng,phone,hours,open,close,closed,price,note,url,source,is24,emergency,checked]
+   source "" = same as url, "P" = city water-repair PDF; checked "" = 2026-12-12;
+   note "S" = standard city-list note. */
+var PDF="https://www.city.tomakomai.hokkaido.jp/files/00002000/00002047/20260608095050.pdf";
+var SNOTE="苫小牧市公式 水道修理業者一覧（令和8年5月現在）掲載。市指定事業者。凍結対応。";
+var RAW=[
+[1,"株式会社牧野建装（ペインテラス）",["josetsu"],["today","reservation"],"西部","苫小牧市内・近郊","北海道苫小牧市糸井149-98",42.62279,141.54696,"0144-61-1228","受付9:00～17:00","09:00","17:00","日曜（予約の場合は営業）","除雪スポット1回6,600円～（税込）、除雪シーズン（12～3月）52,800円～（税込）、排雪スポット1回11,000円～（税込）","スポット契約は必要な時だけ依頼可。見積り後の追加請求なしと公式に明記。","https://www.painteras.com/snow/","",0,0,""],
+[2,"御用聞きのアイキョウ 苫小牧店",["josetsu","yane","rakusetsu"],["today","reservation"],"市内全域","苫小牧市・近郊","",null,null,"0120-37-0098","","","","","雪かき 基本出張料1,650円＋1名1時間5,500円〜（税込）／屋根の雪下ろし16,500円〜（税込、最低2名）／雪庇落とし・氷柱落とし6,500円〜（税込）","雪かきは降雪当日中、屋根・車庫の雪下ろし、排雪まで対応と公式に明記。","https://goyokiki.pro/%e3%82%b5%e3%83%bc%e3%83%93%e3%82%b9%e5%9c%b0%e5%9f%9f/%e8%8b%ab%e5%b0%8f%e7%89%a7%e5%b8%82/%e9%9b%aa%e3%81%8b%e3%81%8d/","",0,0,"2026-12-11"],
+[3,"除雪サポート24（苫小牧市 雪かき代行）",["josetsu"],["today"],"市内全域","苫小牧市","",null,null,"","","","","","手作業の雪かき 1時間11,000円（税込）・お見積もり無料","玄関前・車まわり・通路の手作業除雪。1回から依頼可。 電話番号の公式掲載なし（問い合わせフォーム・LINE・メール受付）。","https://josetsu-support24.com/hokkaido/tomakomai/yukikaki/","",0,0,"2026-12-11"],
+[4,"株式会社TomoKou",["josetsu"],["reservation"],"西部","苫小牧近隣","苫小牧市糸井381-2",42.62279,141.54696,"0144-82-9898","","","","","","企業・店舗・大型商業施設の除雪・排雪に対応。携帯090-6217-2111も公式に掲載。","https://www.tomokou.jp/%E8%A4%87%E8%A3%BD-%E8%A4%87%E8%A3%BD-%E6%96%B0%E3%81%97%E3%81%84%E3%83%9A%E3%83%BC%E3%82%B8","",0,0,""],
+[5,"株式会社ニシテツ急送",["josetsu"],["reservation"],"東部","苫小牧市","苫小牧市沼ノ端255-52",42.67212,141.69301,"0144-51-2199","","","","","","住宅・店舗の除雪・排雪業者として掲載（胆振方面業者一覧）。","","https://maru-ni.com/column/haisetuiburi/",0,0,"2026-12-11"],
+[6,"株式会社加藤板金工業",["yane","rakusetsu"],["today","reservation"],"東部","苫小牧市","苫小牧市柳町2丁目1-3",42.65863,141.64675,"0144-55-0220","","","","","","屋根の雪下ろし、軒先の氷落とし（すが漏れ対策）、雪止め金具取付の施工実績を公式ブログで公開。","https://katobankin.livedoor.blog/archives/2040794.html","",0,0,""],
+[7,"くらしお助け隊（北海道 雪下ろし）",["yane","rakusetsu","josetsu"],["now","today"],"広域","北海道全域（離島除く）、苫小牧市含む","",null,null,"050-1785-5295","24時間受付・年中無休、最短即日対応","","","","繁忙期（12～2月目安）基本出張費5,500円（税込）＋人件費1名1時間8,250円（税込）～、目安20,000円（税込22,000円）～","北海道内で屋根の雪下ろしに最短60分で駆けつけと公式に明記。苫小牧市内の対応可否は要確認。","https://kurashi-otasuketai.com/snow/hokkaido/roof-snow","",1,1,""],
+[8,"苫小牧市 雪捨て場（西・はまなす町）",["yukisute"],["today"],"西部","苫小牧市民・業者","苫小牧市はまなす町2丁目",42.63002,141.5134,"0144-32-6491","夜間の使用は禁止","","","","無料（市民・業者問わず、他市町村からの持ち込み禁止）","夜間使用禁止。問い合わせ：都市建設部維持課許認可係0144-32-6491／維持係0144-73-5000","https://www.city.tomakomai.hokkaido.jp/shisei/toshikensetsu/huyumiti/yukisuteba.html","",0,0,""],
+[9,"苫小牧市 雪捨て場（南・汐見町）",["yukisute"],["today"],"中央部","苫小牧市民・業者","苫小牧市汐見町2丁目1",42.62985,141.61633,"0144-32-6491","夜間の使用は禁止","","","","無料（市民・業者問わず、他市町村からの持ち込み禁止）","夜間使用禁止。問い合わせ：都市建設部維持課許認可係0144-32-6491／維持係0144-73-5000","https://www.city.tomakomai.hokkaido.jp/shisei/toshikensetsu/huyumiti/yukisuteba.html","",0,0,""],
+[10,"苫小牧市 雪捨て場（東・沼ノ端）",["yukisute"],["today"],"東部","苫小牧市民・業者","苫小牧市沼ノ端906番地1",42.67212,141.69301,"0144-32-6491","夜間禁止の明記なし（西・南は夜間禁止）","","","","無料（市民・業者問わず、他市町村からの持ち込み禁止）","市の案内で夜間使用禁止は西（はまなす町）・南（汐見町）のみで、東（沼ノ端）には明記がありません。利用前に市の案内をご確認ください。問い合わせ：都市建設部維持課許認可係0144-32-6491／維持係0144-73-5000","https://www.city.tomakomai.hokkaido.jp/shisei/toshikensetsu/huyumiti/yukisuteba.html","",0,0,""],
+[11,"クリアリンク 苫小牧営業所",["suido","kyuto"],["now","today"],"西部","苫小牧市（最短20分）","苫小牧市澄川町8-2-37",42.62269,141.4937,"0120-177-026","24時間年中無休","","","","トイレ・排水詰まり5,500円（税込）～、水漏れ4,400円（税込）～等（別途料金の場合あり）","水道局指定工事業者。トイレつまり・水漏れ・凍結、最短20分駆けつけと公式に明記。","https://clearlink.co.jp/tomakomai/","",1,1,""],
+[12,"住まいる設備工業",["suido"],["now","today"],"市内全域","苫小牧市全域","",null,null,"090-6444-1653","電話受付 平日8:00～18:00（Web・LINE24時間受付）","08:00","18:00","土日祝（事前相談で訪問可）","水道管凍結解氷8,800円～（税込）、土日祝訪問は11,000円（税込）加算、出張費原則無料","苫小牧市指定給水装置工事事業者。集合住宅・一戸建て・商業施設に対応。","https://sumairu-setsubi.jp/pipe-freeze-tomakomai/","",0,0,""],
+[13,"苫小牧水道設備（金子水道）",["suido"],["now","today"],"西部","苫小牧市","北海道苫小牧市ときわ町2丁目13-1",42.61482,141.50638,"0144-84-1653","","","","","凍結解氷（電気解氷）13,200円、つまり圧力除去5,500円、蛇口水漏れ修理3,300円、出張見積もり無料","地域密着の水道屋。凍結・水もれ・つまり対応。","https://www.kanesui.net/","",0,0,""],
+[14,"クラシアン 札幌営業所",["suido","kyuto"],["now","today"],"広域","北海道広域（苫小牧市指定給水装置工事事業者第37号）","北海道札幌市東区東雁来六条2-7-10",null,null,"0120-511-511","24時間受付・365日対応","","","","水トラブル事務手数料＋8,800円（税込）～","苫小牧市の指定給水装置工事事業者（第37号）。最短30分駆けつけと公式に明記（一部エリア除く）。","https://www.qracian.co.jp/company/office/sapporo/","",1,1,""],
+[15,"苫小牧管工事業協同組合 水道修理センター",["suido"],["now","today"],"中央部","苫小牧市","苫小牧市旭町",42.62938,141.60439,"0144-31-4747","8:00〜17:00","08:00","17:00","土日祝は当番業者の自動音声案内","","平日は組合加盟店を紹介、土日祝は当番業者の自動音声案内（市公式一覧・令和8年5月現在）。受付8:00〜17:00。","https://tomakankyo.jp/safety/","P",0,0,""],
+[16,"有限会社常伸設備",["suido"],["today"],"西部","苫小牧市","苫小牧市字糸井",42.66722,141.51515,"0144-75-3372","8:00～17:00","08:00","17:00","日曜","","苫小牧市公式 水道修理業者一覧（令和8年5月現在）掲載。市指定事業者。凍結対応。平日・土曜・祝日対応。","","P",0,0,""],
+[17,"株式会社アーキテクノ",["suido"],["today"],"北部","苫小牧市","苫小牧市有珠の沢町",42.64119,141.55432,"0144-76-4477","平日8:00～17:00／土曜8:00～14:30（第2土曜休）","08:00","17:00","日曜・第2土曜休","","S","","P",0,0,""],
+[18,"興和設備株式会社",["suido"],["today"],"北部","苫小牧市","苫小牧市永福町",42.61793,141.5444,"0144-72-7194","8:00〜17:00","08:00","17:00","土日祝","","S","","P",0,0,""],
+[19,"株式会社ティーエスケイ",["suido"],["today"],"北部","苫小牧市","苫小牧市川沿町",42.61964,141.53191,"0144-75-3350","8:00～17:00（第1・3土曜営業）","08:00","17:00","日曜・祝日","","S","","P",0,0,""],
+[20,"株式会社パイプテック",["suido"],["today"],"西部","苫小牧市","苫小牧市小糸井町",42.6173,141.54225,"0144-84-7641","9:00〜17:00","09:00","17:00","土日祝","","S","","P",0,0,""],
+[21,"大谷産業株式会社",["suido"],["today"],"東部","苫小牧市","苫小牧市新明町",42.65993,141.62342,"0144-55-2166","8:00～17:00（第1・3土曜営業）","08:00","17:00","日曜・祝日","","S","","P",0,0,""],
+[22,"株式会社福森工務店",["suido"],["today"],"中央部","苫小牧市","苫小牧市末広町",42.63433,141.61193,"0144-32-4588","8:00～17:00（第2土曜休）","08:00","17:00","日曜・祝日・第2土曜休","","S","","P",0,0,""],
+[23,"株式会社三共水道設備",["suido"],["today"],"西部","苫小牧市","苫小牧市美原町",42.61049,141.51146,"0144-67-3818","8:00〜17:00","08:00","17:00","日曜・祝日","","S","","P",0,0,""],
+[25,"株式会社成友設備",["suido"],["today"],"東部","苫小牧市","苫小牧市柳町",42.65863,141.64675,"0144-55-6311","8:00～17:30","08:00","17:30","土日祝","","S","","P",0,0,""],
+[26,"ひまわり設備 苫小牧出張所",["suido"],["today"],"西部","苫小牧市","苫小牧市もえぎ町",42.61157,141.47963,"0120-551-665","9:00〜18:00","09:00","18:00","年中無休","","苫小牧市公式 水道修理業者一覧（令和8年5月現在）掲載。市指定事業者。凍結対応。土日祝も対応（市公式一覧の対応曜日）。","","P",0,0,""],
+[27,"苫小牧暖房センター",["kyuto","danbo"],["today","reservation"],"北部","苫小牧エリア中心","北海道苫小牧市見山町1丁目2番21号",42.63582,141.56179,"0144-74-8929","平日8:30～17:30","08:30","17:30","土曜・日曜・祝日","","ストーブ・ボイラー・給湯器の販売・取付・修理・点検。","https://toma-dan.com/","",0,0,""],
+[28,"株式会社あぶらや",["danbo","kyuto"],["today"],"市内全域","苫小牧市","",null,null,"0144-67-7504","9:00〜18:00","09:00","18:00","日曜・祝日","お見積り・ご相談無料／冬季整備中はストーブ無料貸出","コロナ・サンポット・長府などの石油ストーブ・ボイラーの分解整備・修理・販売・点検。","https://www.aburaya4u.net/","",0,0,"2026-12-11"],
+[29,"有限会社ホームセントラルサービス",["kyuto","danbo"],["now","today"],"北部","北海道胆振地方・日高町等","北海道苫小牧市しらかば町2丁目17-2",42.62003,141.54664,"0144-78-2206","8:00～18:00","08:00","18:00","年中無休","見積無料","ボイラー・温水器・暖房機器の設置・出張修理。年中無休で駆けつけと公式に明記。","https://www.home-ss.biz/","",0,1,""],
+[30,"有限会社堀井設備",["kyuto","suido"],["today"],"西部","苫小牧市","苫小牧市明徳町",42.61149,141.48154,"0144-67-1255","8:30〜17:30","08:30","17:30","日曜・祝日","","給湯器・ボイラー、水廻りトラブル（水漏れ・つまり）の緊急対応。市公式一覧（令和8年5月現在）では平日・土曜対応。","https://www.horii-setsubi.com/","",0,0,""],
+[31,"日胆ヒーティング株式会社",["kyuto","danbo"],["today","reservation"],"中央部","苫小牧市","苫小牧市春日町3丁目12番17号",42.64801,141.5999,"0144-33-5209","受付8:30～17:30","08:30","17:30","日曜・祝日","","石油給湯器・石油暖房ボイラーの販売施工・更新・修理・点検。","https://www.nittan-h.jp/service5/","",0,0,""],
+[32,"有限会社伊藤暖房サービス",["kyuto","danbo","suido"],["today"],"西部","苫小牧市内全域","北海道苫小牧市澄川町4丁目22-20",42.62269,141.4937,"0144-67-2308","8:00〜17:00","08:00","17:00","日曜","市内全域 見積無料（給湯ボイラー取替）","苫小牧市指定水道工事店。給湯ボイラー修理・取替、セントラルヒーティング、水まわり対応。市公式一覧（令和8年5月現在）では平日・土曜・祝日対応。","https://waterpro.jp/","",0,0,""],
+[33,"クリーンサービス",["danbo","kyuto"],["now","today"],"北部","苫小牧・白老・千歳中心","苫小牧市桜木町2丁目31-11",42.62944,141.55197,"0120-728-849","月〜土9:00〜18:00（時間外も対応）","09:00","18:00","日曜・祝日","","時間外も出張修理対応、相談・見積無料（公式明示）。別電話0144-72-8849","https://clean-service.jp/service/","",0,1,""],
+[34,"とまでん i to i（いとい）",["danbo","kyuto"],["today","reservation"],"市内全域","苫小牧市","",null,null,"0144-73-1726","10:00〜18:00","10:00","18:00","土・日・祝","ストーブ分解整備 床暖なし20,000円（税抜）～、床暖あり30,000円（税抜）～、出張費別途3,000円～","灯油ストーブ修理・分解掃除、石油暖房工事・ボイラー交換。見積もり無料。","https://tomaden-itoi.com/service/heating/","",0,0,""],
+[35,"有限会社苫小牧油器サービス",["danbo","kyuto"],["reservation"],"中央部","苫小牧市","苫小牧市緑町1丁目6-3",42.64686,141.60879,"0144-33-8433","","","","","","石油ストーブ・ボイラー・床暖房・風呂釜の点検整備・修理・販売。","https://stov.jp/kmra/index.htm","",0,0,""],
+[36,"シナネン 苫小牧店（灯油定期配送）",["touyu"],["reservation"],"市内全域","苫小牧市・千歳市・安平町遠浅","",null,null,"050-3816-2251","電話受付 平日9:00～17:00","09:00","17:00","土日祝","2026-12-10現在 通常150円/L（税込）、注文配送＋3円/L、セット割144～147円/L（税込）","定期配送と注文配送。注文は配送希望の3営業日前までに電話。200L型以上のホームタンク対象。","https://sinanen.com/touyu/touyu-tomakomai/","",0,0,""],
+[37,"阿部商事株式会社 柳町配送センター",["touyu"],["reservation"],"東部","苫小牧全域","苫小牧市柳町2丁目1-1",42.65863,141.64675,"0144-55-2515","平日8:30〜17:30／第1・3・5土曜8:30〜12:30","08:30","17:30","日曜・祝日","ホームタンク145円/L（税込）／90Lタンク・ポリ缶147円/L（税込）※出光灯油配達ページ掲載価格","100L以上から配達。注文期限3日前まで。東西2配送センターで苫小牧全域対応。","https://toyu.idemitsu.com/shop?id=20","",0,0,""],
+[38,"株式会社ニチエネ ガソリン本舗苫小牧",["touyu"],["reservation"],"西部","苫小牧市ほか","苫小牧市糸井150-54",42.62279,141.54696,"0144-76-6301","店舗7:30～19:00、苫小牧受付9:00～17:00（当日配達なし）","07:30","19:00","日・祝日（夏季は土曜も休み）","2026-12-05～19配達分 200L以上139.7円/L（税込）～数量により変動","当日の配達はなし。定期配送はなく都度電話注文。","https://nichienetouyu.com/","",0,0,""],
+[39,"オカモト 配達灯油（苫小牧エリア）",["touyu"],["reservation"],"北部","苫小牧全域・白老全域ほか","北海道苫小牧市桜木町3丁目7-1",42.62944,141.55197,"0120-301-130","9:00～17:00","09:00","17:00","日曜（6～9月は土・日・祝日）","2026-12-10時点 配達148～150円/L（税込）、配達は100Lから","配達は100Lから。翌日分の電話注文は当日15:00まで受付。","https://okamoto-self.com/touyu_delivery/tomakomai","",0,0,""],
+[40,"アイックス 灯油配達（苫小牧エリア）",["touyu"],["reservation"],"市内全域","苫小牧市（一部対応外あり）","",null,null,"0120-552-153","WEB注文は24時間受付（電話受付時間は要確認）","","","","苫小牧市 通常149円/L（税込）、新規134円/L（税込・2027年5月末まで、変動あり）、200～900Lホームタンク価格","定期配送と都度注文（ネット・電話・LINE）。","https://aix-group.co.jp/touyu/","",0,0,""],
+[41,"西日本フリート 北海道灯油配送センター",["touyu"],["reservation"],"広域","苫小牧市・札幌市・千歳市・恵庭市ほか","",null,null,"0120-733-450","電話受付8:30～17:30（日・祝日以外）","08:30","17:30","日曜・祝日","価格は電話で要確認（公式）","定期配送と電話注文（翌日〜3日で宅配）。","https://www.wjp-fleet.co.jp/profile/hokkaido.html","",0,0,""],
+[42,"岩倉商事株式会社 配送センター",["touyu"],["reservation"],"東部","苫小牧市","苫小牧市一本松町7番1号",42.65508,141.64713,"0144-55-1241","","","","","","苫小牧市内に給油所4店と灯油配送センターを展開。","https://iwakura.co.jp/iwakura/company/","",0,0,""],
+[68,"コープの灯油（エネコープ）",["touyu"],["reservation"],"市内全域","苫小牧市・白老町","",null,null,"0120-012-458","電話受付 月〜金9:00〜18:00／土9:00〜16:00","09:00","18:00","日曜・祝日（電話受付）","定期配達150円/L（税込、2026-12-10配達分から）／電話注文は定期配達価格+10円","コープさっぽろのグループ会社エネコープ。定期配達は490L・200Lホームタンク対象、電話注文は90L以上。組合員向けサービスのため利用条件は公式で確認を。","https://enecoop.sapporo.coop/kerosene/price/","",0,0,""],
+[69,"フジタ産業 灯油配送センター",["touyu"],["reservation"],"東部","苫小牧市","北海道苫小牧市晴海町32",42.65887,141.66393,"0120-104-552","","","","","","灯油配送センター（別電話0144-53-1144）。公式価格・家庭向け配達条件・営業時間は未確認のため、価格と配達可否は電話で確認を。","","https://navihokkaido.com/0120-104552/",0,0,""],
+[43,"JAF ロードサービス",["road"],["now","today"],"広域","全国（苫小牧市内含む）","",null,null,"0570-00-8139","24時間・年中無休","","","","会員はバッテリー上がり等が無料（部品・燃料代実費）／非会員は昼間・一般道の応急始動21,700円（税込）","短縮ダイヤル#8139、一般電話は03-5730-0111（24時間）","https://jaf.or.jp/common/call-road-service/phone","",1,1,""],
+[44,"タイヤ館 苫小牧",["tire"],["today","reservation"],"中央部","苫小牧市","北海道苫小牧市三光町2丁目1-10",42.652,141.61814,"0144-33-3315","10:00〜18:30","10:00","18:30","水曜","タイヤ交換 軽1本1,100円、普通車16インチ以下1本1,320円～、保管16インチまで1台分9,900円（最長8か月）","24時間受付のWEB予約あり。タイヤクローク（保管）取扱い。","https://www.taiyakan.co.jp/shop/tomakomai/services/","",0,0,""],
+[45,"タイヤ館 苫小牧西",["tire"],["today","reservation"],"西部","苫小牧市","苫小牧市ときわ町5丁目19-18",42.61482,141.50638,"0144-84-7411","10:00〜18:30","10:00","18:30","火曜・水曜","","バッテリー取扱い、タイヤクローク（保管）あり。","https://www.taiyakan.co.jp/map/591/","",0,0,""],
+[46,"タイヤワールド館BEST 苫小牧店",["tire"],["today","reservation"],"東部","苫小牧・千歳・恵庭・安平・厚真・白老","苫小牧市拓勇東町8丁目6-50",42.67152,141.681,"0144-53-0135","受付10:00～19:00","10:00","19:00","日曜日","タイヤ保管（4本分・半年更新）軽4,400円～、15インチまで6,600円～、16～18インチ7,700円～","タイヤ保管（ストックメンテナンス）と交換。他店購入タイヤの交換も可。予約は電話・メール・公式LINE。","https://tyres-best.jp/tomakomai/tire-keep/","",0,0,""],
+[47,"有限会社明野タイヤサービス",["tire"],["today","reservation"],"東部","苫小牧市","北海道苫小牧市新明町1丁目2-3",42.66586,141.63991,"0144-55-1930","月～土8:00～18:00（春・秋の交換は予約制）","08:00","18:00","日曜・祝日（繁忙期変動あり）","","タイヤ販売・交換・持込交換、パンク修理。ブリヂストン特約店。","https://www.akeno-taiya-service.com/","",0,0,""],
+[48,"coconuts（タイヤ交換・保管）",["tire"],["today","reservation"],"西部","苫小牧市","苫小牧市糸井402-80",42.62279,141.54696,"090-4573-1300","9:00～17:00、土9:00～12:00","09:00","17:00","気まぐれ定休日（公式表記）","脱着660円～（税込）/本、保管15インチまで6,600円/シーズン、18インチまで11,000円/シーズン","持込タイヤ交換は即日対応。タイヤ保管サービス、貸ピット（工具レンタル）あり。","https://coconuts-car.com/tire_exchange/lp1/","",0,0,""],
+[49,"オートバックス 苫小牧店",["tire"],["today","reservation"],"東部","苫小牧市","苫小牧市柳町2丁目7-10",42.65863,141.64675,"0144-57-8888","10:00～19:00（日曜・祝日10:00～18:00、3～5月・10～11月は日祝も19:00まで）","10:00","19:00","定休日の明示なし（年末年始等は要確認）","バッテリー交換工賃 目安2,200円〜（税込・公式、店頭作業）／タイヤ預かり保管はサイズで価格が異なるため店頭確認","シーズンごとのタイヤ預かり保管と店頭でのバッテリー交換を実施。出張ロードサービスは公式に確認できないため、そのカテゴリーからは外しています。","https://shop.autobacs.com/ja/retail/shops/101006/recommendation/1000000061584","",0,0,""],
+[50,"AP美沢株式会社（APレッカー）",["road"],["now","today"],"北部","苫小牧・千歳、一般道～高速道路","苫小牧市字美沢261-55",42.75863,141.6863,"0144-58-2005","レッカー365日24時間（美沢自工 平日9:00～18:00）","","","","","レッカー専用番号。牽引・搬送（小型〜大型・トレーラー）、保険ロードサービス内での対応も公式に明記。一般道から高速道路上まで対応。","https://apmisawa0215.wixsite.com/my-site","",1,1,""],
+[51,"株式会社絆ライフ（24時間レッカー）",["road"],["now","today"],"東部","苫小牧市","北海道苫小牧市拓勇東町2丁目1番4号",42.67152,141.681,"0144-84-5620","9:00～19:00、レッカーは24時間・年中無休","","","日曜日（レッカー除く）","","故障・事故・不動車のレッカー搬送に24時間対応と公式に明記。整備・車両陸送も。","https://www.kizuna-life3588.com/","",1,1,""],
+[52,"TTSロードサービス株式会社",["road"],["now","today"],"西部","苫小牧市","苫小牧市のぞみ町3丁目16番30号",42.61463,141.49834,"090-2694-0098","24時間受付対応（事務所0144-56-5700）","","","","","バッテリー上がり・パンク・エンジントラブル・鍵の解錠、一般自動車搬送に対応と公式に明記。","https://tts-rs.co.jp/","",1,1,""],
+[53,"有限会社ピットロード（PIT ROAD）",["road"],["now","today"],"広域","千歳市拠点、道央中心","千歳市都630-3",null,null,"0123-25-5741","24時間365日・年中無休","","","","電話で状況確認後に口頭見積もり（公式明示）","大雪スタックの引き出し救出、牽引・搬送、バッテリー上がりのジャンプスタート、ガス欠・パンク対応と公式に明記。保険会社経由の指名も可。","https://www.pit-road.com/","",1,1,""],
+[54,"あいされる便利屋さん（十勝商事）",["josetsu","yane","suido","danbo"],["today","reservation"],"西部","苫小牧市内全域・千歳市・恵庭市・白老町・むかわ町・厚真町・安平町など","北海道苫小牧市美園町1丁目3-7",42.61049,141.51146,"0120-243366","","","","","見積無料（公式）","除雪・排雪・屋根雪おろし、水道凍結修理、ストーブ修理等（公式明示）。見積無料。別電話0144-31-3110","https://www.aisareru-benriyasan.com/","",0,0,""],
+[56,"札幌便利屋ベストティアーズ24",["josetsu","yane","rakusetsu"],["today","reservation"],"広域","札幌近郊〜苫小牧市まで出張（公式）","札幌市西区西野14条8丁目7番4号",null,null,"011-206-0455","9:00〜18:00","09:00","18:00","不定休","玄関前5,500円/60分（1名・2名より受付）／屋根11,000円〜/60分（1名）／落雪等は要見積り（札幌市社会福祉協議会 除雪有料業者一覧）","公式サイトに「苫小牧市までお伺いいたします」と明記（2026-12-12確認）。雪庇・雪落とし対応。出張費は別途かかる場合があるため、総額を電話で確認を。","https://sapporo-benriya24.p-kit.com/%E9%99%A4%E9%9B%AA.html","https://www.sapporo-shakyo.or.jp/files/00003700/00003709/20261005101729.pdf",0,0,""],
+[57,"あい建築設備",["suido"],["today"],"中央部","苫小牧市","苫小牧市旭町",42.62938,141.60439,"0144-35-6635","8:00～17:00","08:00","17:00","土日祝","","S","","P",0,0,""],
+[58,"楡建設株式会社",["suido"],["today"],"西部","苫小牧市","苫小牧市字糸井",42.62279,141.54696,"0144-74-2511","8:00～17:00","08:00","17:00","土日祝","","S","","P",0,0,""],
+[59,"伸正建設工業株式会社",["suido"],["today"],"北部","苫小牧市","苫小牧市有珠の沢町",42.64119,141.55432,"0144-72-6156","8:00～17:00（第1・3土曜営業）","08:00","17:00","日曜","","苫小牧市公式 水道修理業者一覧（令和8年5月現在）掲載。市指定事業者。凍結対応の明示なし（排水詰り対応）。凍結の可否は電話で確認を。","","P",0,0,""],
+[60,"東成設備株式会社",["suido"],["today"],"中央部","苫小牧市","苫小牧市汐見町",42.62985,141.61633,"0144-36-7788","8:00～17:00","08:00","17:00","土日祝","","S","","P",0,0,""],
+[61,"株式会社進興工業",["suido"],["today"],"西部","苫小牧市","苫小牧市字錦岡",42.64846,141.48161,"0144-67-2377","8:00～17:00","08:00","17:00","土日祝","","S","","P",0,0,""],
+[62,"株式会社たいせい",["suido"],["today"],"西部","苫小牧市","苫小牧市字錦岡",42.64846,141.48161,"0144-67-4527","8:00～17:00","08:00","17:00","土日祝","","S","","P",0,0,""],
+[63,"株式会社日栄工業",["suido"],["today"],"東部","苫小牧市","苫小牧市字沼ノ端",42.67212,141.69301,"0144-55-5303","8:00～17:00","08:00","17:00","土日祝","","S","","P",0,0,""],
+[64,"新王建設株式会社",["suido"],["today"],"北部","苫小牧市","苫小牧市日吉町",42.62114,141.55686,"0144-82-9711","8:00～17:00","08:00","17:00","土日祝","","S","","P",0,0,""],
+[65,"朝陽工業株式会社",["suido"],["today"],"西部","苫小牧市","苫小牧市北星町",42.60559,141.47404,"0144-68-2855","8:00～17:00","08:00","17:00","土日祝","","S","","P",0,0,""],
+[66,"国策機工株式会社",["suido"],["today"],"東部","苫小牧市","苫小牧市字勇払",42.63856,141.70651,"0144-56-2087","8:30～17:00","08:30","17:00","土日祝","","S","","P",0,0,""],
+[67,"有限会社アクアサービス",["suido"],["today"],"西部","苫小牧市","苫小牧市柏木町",42.62834,141.52929,"0144-72-3761","9:00～17:00","09:00","17:00","日曜・祝日","","S","","P",0,0,""]
+];
+var PROVIDERS=RAW.map(function(r){return{id:r[0],name:r[1],cats:r[2],urgency:r[3],district:r[4],area:r[5],address:r[6],lat:r[7],lng:r[8],phone:r[9],hours:r[10],openTime:r[11],closeTime:r[12],closed:r[13],price:r[14],note:r[15]==="S"?SNOTE:r[15],url:r[16],source:r[17]==="P"?PDF:(r[17]||r[16]),is24:!!r[18],emergency:!!r[19],checkedAt:r[20]||"2026-12-12"};});
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function distKm(aLat,aLng,bLat,bLng){var R=6371,dLat=(bLat-aLat)*Math.PI/180,dLng=(bLng-aLng)*Math.PI/180;var s=Math.pow(Math.sin(dLat/2),2)+Math.cos(aLat*Math.PI/180)*Math.cos(bLat*Math.PI/180)*Math.pow(Math.sin(dLng/2),2);return 2*R*Math.asin(Math.sqrt(s));}
+var holidayCache={};
+function jpHolidays(year){
+ if(holidayCache[year])return holidayCache[year];
+ function key(m,d){return m+"/"+d;}
+ var set={},fixed=[[1,1],[2,11],[2,23],[4,29],[5,3],[5,4],[5,5],[8,11],[11,3],[11,23]],i;
+ for(i=0;i<fixed.length;i++)set[key(fixed[i][0],fixed[i][1])]=1;
+ function nthMonday(m,n){var first=new Date(year,m-1,1).getDay();return 1+((8-first)%7)+(n-1)*7;}
+ set[key(1,nthMonday(1,2))]=1;set[key(7,nthMonday(7,3))]=1;set[key(9,nthMonday(9,3))]=1;set[key(10,nthMonday(10,2))]=1;
+ function eq(base){return Math.floor(base+0.242194*(year-1980)-Math.floor((year-1980)/4));}
+ set[key(3,eq(20.8431))]=1;set[key(9,eq(23.2488))]=1;
+ Object.keys(set).forEach(function(k){var p=k.split("/").map(Number),m=p[0],d=p[1];
+  if(new Date(year,m-1,d).getDay()===0){var add=1;while(set[key(m,d+add)])add++;set[key(m,d+add)]=1;}});
+ for(var m=1;m<=12;m++){var days=new Date(year,m,0).getDate();
+  for(var d=1;d<=days;d++){if(set[key(m,d)])continue;
+   var prev=new Date(year,m-1,d-1),next=new Date(year,m-1,d+1),dow=new Date(year,m-1,d).getDay();
+   if(dow!==0&&set[key(prev.getMonth()+1,prev.getDate())]&&set[key(next.getMonth()+1,next.getDate())])set[key(m,d)]=1;}}
+ holidayCache[year]=set;return set;
+}
+function isJpHoliday(d){return !!jpHolidays(d.getFullYear())[(d.getMonth()+1)+"/"+d.getDate()];}
+function hasPrice(price){
+ if(/\d[\d,]*\s*円/.test(price))return true;
+ return /無料/.test(price)&&!/見積|相談|貸出/.test(price);
+}
+function openState(p){
+ var state=openStateInner(p);
+ if(state==="closed"&&/(?:Web|LINE)[^。／]*24時間受付/.test(p.hours))return "contact";
+ return state;
+}
+function openStateInner(p){
+ if(p.is24)return "open";
+ if(!p.openTime||!p.closeTime)return "unknown";
+ if(/不定休|気まぐれ/.test(p.closed))return "unknown";
+ var now=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Tokyo"}));
+ var day=now.getDay(),month=now.getMonth()+1,nth=Math.ceil(now.getDate()/7),holiday=isJpHoliday(now);
+ function toMin(t){var a=t.split(":").map(Number);return (a[0]||0)*60+(a[1]||0);}
+ var openMin=toMin(p.openTime),closeMin=toMin(p.closeTime),text=p.closed+" "+p.hours,sunHours=false,m;
+ if(day===0||holiday){
+  m=text.match(/(?:日曜・祝日|日・祝日|日祝)\s*(\d{1,2}):(\d{2})\s*[～〜~]\s*(\d{1,2}):(\d{2})/);
+  if(m){sunHours=true;openMin=Number(m[1])*60+Number(m[2]);closeMin=Number(m[3])*60+Number(m[4]);}
+  var season=text.match(/(\d{1,2})～(\d{1,2})月(?:・(\d{1,2})～(\d{1,2})月)?は日祝も(\d{1,2}):(\d{2})まで/);
+  if(season){
+   function inRange(a,b){return a!==undefined&&b!==undefined&&month>=Number(a)&&month<=Number(b);}
+   if(inRange(season[1],season[2])||inRange(season[3],season[4]))closeMin=Number(season[5])*60+Number(season[6]);
+  }
+ }
+ var curMin=now.getHours()*60+now.getMinutes();
+ if(/自動音声案内/.test(text)&&(day===0||day===6||holiday)){
+  return curMin>=openMin&&curMin<closeMin?"contact":"closed";
+ }
+ var closedUnknown=!p.closed||p.closed.indexOf("明示なし")>=0;
+ if(closedUnknown&&(day===0||holiday)&&!sunHours&&!/年中無休|365日|毎日/.test(text))return "unknown";
+ var satHours=false;
+ if(day===6){
+  m=text.match(/(?:第[1-5・、]+)?土曜?\s*(\d{1,2}):(\d{2})\s*[～〜~]\s*(\d{1,2}):(\d{2})/);
+  if(m){satHours=true;openMin=Number(m[1])*60+Number(m[2]);closeMin=Number(m[3])*60+Number(m[4]);}
+  else if(text.indexOf("土曜午前のみ")>=0){satHours=true;closeMin=12*60;}
+ }
+ function nthList(re){var mm=text.match(re);return mm&&mm[1]?mm[1].split(/[・、]/).map(Number):null;}
+ if(day===6){
+  var rest=nthList(/第([1-5・、]+)土曜休/);
+  if(rest&&rest.indexOf(nth)>=0)return "closed";
+  var open=nthList(/第([1-5・、]+)土曜(?:営業|\s*\d)/);
+  if(open&&open.indexOf(nth)<0)return "closed";
+ }
+ if(p.closed.indexOf("年中無休")<0){
+  var main=p.closed,seasonal=main.match(/（(\d{1,2})～(\d{1,2})月は([^）]*)）/);
+  if(seasonal){
+   main=main.replace(seasonal[0],"");
+   var inSeason=month>=Number(seasonal[1])&&month<=Number(seasonal[2]),inner=seasonal[3]||"";
+   if(inSeason&&((inner.indexOf("土")>=0&&day===6)||(inner.indexOf("日")>=0&&day===0)||(inner.indexOf("祝")>=0&&holiday)))return "closed";
+  }
+  if(/（夏季は土曜も休み）/.test(main)){
+   main=main.replace(/（夏季は土曜も休み）/,"");
+   if(day===6&&month>=6&&month<=9)return "closed";
+  }
+  main=main.replace(/（[^）]*）/g,"").replace(/第[1-5・、]+土曜[休営][業]?/g,"");
+  var dayKanji=["日","月","火","水","木","金","土"][day]||"";
+  if(/土日祝|土・日・祝|土日|土・日/.test(main)&&(day===0||day===6)&&!satHours)return "closed";
+  if(main.indexOf(dayKanji+"曜")>=0&&!(day===6&&satHours))return "closed";
+  if(/日・祝|日祝/.test(main)&&day===0)return "closed";
+  if(main.indexOf("祝")>=0&&holiday)return "closed";
+  if(p.hours.indexOf("平日")>=0&&(day===0||(day===6&&!satHours)))return "closed";
+  if(/月[〜～~]土/.test(p.hours)&&day===0)return "closed";
+  if(p.hours.indexOf("日・祝日以外")>=0&&(day===0||holiday))return "closed";
+ }
+ var cur=now.getHours()*60+now.getMinutes();
+ var within=closeMin<=openMin?(cur>=openMin||cur<closeMin):(cur>=openMin&&cur<closeMin);
+ return within?"open":"closed";
+}
+
+/* ---- state (favorites / contacts / checklist persist in this browser) ---- */
+var state={cat:"all",urgency:"all",keyword:"",district:"all",openOnly:false,h24Only:false,priceOnly:false,phoneOnly:false,favOnly:false,baseKey:"station",sort:"recommended"};
+var favorites={},currentPos=null,contacts=[],contactSeq=1,editingId=null,confirmDeleteId=null,checkedItems={},clearConfirm=false,savedBaseKey="station";
+var visibleCount=PAGE_SIZE,expandedIds={};
+/* Any search / filter / sort change goes back to the first page and
+   collapses card details, so the list never starts mid-scroll. */
+function resetListView(){visibleCount=PAGE_SIZE;expandedIds={};}
+var $=function(id){return document.getElementById(id);};
+var STORAGE_KEY="tomakomai-winter-navi-share:v1";
+var storageOk=false;
+function setSaveWarnings(){
+ var warn="このブラウザでは保存できません。変更はこのページを開いている間だけ有効です。";
+ if($("save-status"))$("save-status").textContent=storageOk?"":warn;
+ if($("storage-warning"))$("storage-warning").hidden=storageOk;
+}
+function providerIdExists(id){
+ for(var i=0;i<PROVIDERS.length;i++)if(PROVIDERS[i].id===id)return true;
+ return false;
+}
+function cleanText(v,max){return typeof v==="string"?v.trim().slice(0,max):"";}
+function loadSaved(){
+ try{
+  var testKey=STORAGE_KEY+":test";
+  window.localStorage.setItem(testKey,"1");
+  window.localStorage.removeItem(testKey);
+  storageOk=true;
+ }catch(e){storageOk=false;}
+ if(!storageOk){setSaveWarnings();return;}
+ var raw=null;
+ try{raw=window.localStorage.getItem(STORAGE_KEY);}
+ catch(e){storageOk=false;setSaveWarnings();return;}
+ if(!raw)return;
+ var data=null;
+ try{data=JSON.parse(raw);}
+ catch(e){try{window.localStorage.removeItem(STORAGE_KEY);}catch(ignore){}return;}
+ if(!data||typeof data!=="object"||Array.isArray(data)){
+  try{window.localStorage.removeItem(STORAGE_KEY);}catch(ignore){}
+  return;
+ }
+ if(Array.isArray(data.favorites)){
+  data.favorites.forEach(function(v){
+   if(typeof v!=="number"&&typeof v!=="string")return;
+   var id=Number(v);
+   if(id%1===0&&providerIdExists(id))favorites[id]=true;
+  });
+ }
+ if(Array.isArray(data.checklist)){
+  data.checklist.forEach(function(v){
+   if(typeof v!=="number"&&typeof v!=="string")return;
+   var i=Number(v);
+   if(i%1===0&&i>=0&&i<CHECKLIST.length)checkedItems[i]=true;
+  });
+ }
+ if(Array.isArray(data.contacts)){
+  var used={},nextId=1;
+  data.contacts.slice(0,200).forEach(function(c){
+   if(!c||typeof c!=="object")return;
+   var name=cleanText(c.name,100),phone=cleanText(c.phone,30),memo=cleanText(c.memo,200),kind=cleanText(c.kind,30);
+   if(!name||!/^[0-9+\-#() ]+$/.test(phone)||phone.replace(/[^0-9]/g,"").length<10)return;
+   var kindOk=false;
+   for(var i=0;i<CONTACT_KINDS.length;i++)if(CONTACT_KINDS[i].key===kind)kindOk=true;
+   if(!kindOk)kind="other";
+   var id=Number(c.id);
+   if(!(id%1===0&&id>0)||used[id]){while(used[nextId])nextId++;id=nextId;}
+   used[id]=true;
+   if(id>=nextId)nextId=id+1;
+   contacts.push({id:id,name:name,kind:kind,phone:phone,memo:memo});
+  });
+  contactSeq=nextId;
+  var savedSeq=Number(data.contactSeq);
+  if(savedSeq%1===0&&savedSeq>contactSeq)contactSeq=savedSeq;
+ }
+ if(data.prefs&&typeof data.prefs==="object"&&!Array.isArray(data.prefs)){
+  var pf=data.prefs;
+  if(pf.cat==="all"||CATS.map(function(c){return c.key;}).indexOf(pf.cat)>=0)state.cat=pf.cat;
+  if(["all","now","today","reservation"].indexOf(pf.urgency)>=0)state.urgency=pf.urgency;
+  if(["all","西部","中央部","東部","北部","市内全域","広域"].indexOf(pf.district)>=0)state.district=pf.district;
+  if(["station","cityhall"].indexOf(pf.baseKey)>=0){state.baseKey=pf.baseKey;savedBaseKey=pf.baseKey;}
+  if(["recommended","distance","name"].indexOf(pf.sort)>=0)state.sort=pf.sort;
+  state.keyword=cleanText(pf.keyword,100);
+  state.openOnly=pf.openOnly===true;state.h24Only=pf.h24Only===true;
+  state.priceOnly=pf.priceOnly===true;state.phoneOnly=pf.phoneOnly===true;
+  state.favOnly=pf.favOnly===true;
+ }
+}
+function applyPrefsToForm(){
+ $("kw").value=state.keyword;$("district").value=state.district;
+ $("base").value=state.baseKey;$("sort").value=state.sort;
+ updateKwClear();
+}
+function updateKwClear(){$("kw-clear").hidden=!$("kw").value;}
+function saveSaved(){
+ try{
+  window.localStorage.setItem(STORAGE_KEY,JSON.stringify({v:1,
+   favorites:Object.keys(favorites).map(Number).filter(providerIdExists),
+   contacts:contacts,
+   checklist:Object.keys(checkedItems).map(Number),
+   contactSeq:contactSeq,
+   prefs:{cat:state.cat,urgency:state.urgency,keyword:state.keyword.slice(0,100),
+    district:state.district,baseKey:savedBaseKey,sort:state.sort,
+    openOnly:!!state.openOnly,h24Only:!!state.h24Only,priceOnly:!!state.priceOnly,
+    phoneOnly:!!state.phoneOnly,favOnly:!!state.favOnly}}));
+  storageOk=true;
+  setSaveWarnings();
+  return true;
+ }catch(e){storageOk=false;setSaveWarnings();return false;}
+}
+
+function baseInfo(){
+ if(state.baseKey==="current"&&currentPos)return{label:"現在地から",lat:currentPos.lat,lng:currentPos.lng};
+ for(var i=0;i<BASES.length;i++)if(BASES[i].key===state.baseKey)return BASES[i];
+ return BASES[0];
+}
+function renderChecklist(){
+ $("checklist").innerHTML=CHECKLIST.map(function(item,i){
+  var on=!!checkedItems[i];
+  return '<button type="button" class="check" aria-pressed="'+on+'" data-check="'+i+'"><span class="box" aria-hidden="true">'+(on?"\u2713":"")+'</span><span class="label">'+esc(item)+"</span></button>";
+ }).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-check]"),function(btn){
+  btn.addEventListener("click",function(){
+   var i=Number(btn.getAttribute("data-check"));
+   var on=!checkedItems[i];
+   if(on)checkedItems[i]=true;else delete checkedItems[i];
+   btn.setAttribute("aria-pressed",on?"true":"false");
+   btn.querySelector(".box").textContent=on?"\u2713":"";
+   var saved=saveSaved();
+   $("checklist-msg").textContent=saved?"チェック状態をこの端末に保存しました。":"保存できませんでした。チェック状態はこのページを開いている間だけ有効です。";
+  });
+ });
+}
+function renderStatic(){
+ var h24=PROVIDERS.filter(function(p){return p.is24;}).length;
+ var open=PROVIDERS.filter(function(p){return openState(p)==="open";}).length;
+ $("counts").textContent="掲載"+PROVIDERS.length+"件／24時間対応"+h24+"件／今営業中"+open+"件。";
+ $("emergency").innerHTML=EMERGENCY.map(function(e){
+  var h='<div class="subbox"><h3>'+esc(e.title)+'</h3><p>'+esc(e.desc)+'</p><div class="btnrow">';
+  if(e.phone)h+='<a class="btn phone" style="flex:1 1 auto" href="tel:'+e.phone.replace(/[^0-9+#]/g,"")+'" aria-label="'+esc(e.phoneLabel+" "+e.phone)+'に電話する">📞 '+esc(e.phoneLabel+" "+e.phone)+'</a>';
+  h+=e.links.map(function(l){return '<a class="btn surface" href="'+esc(l.url)+'" target="_blank" rel="noreferrer" aria-label="'+esc(l.label)+'">'+esc(l.label)+' ↗</a>';}).join("");
+  return h+"</div></div>";
+ }).join("");
+ $("diy").innerHTML=DIY.map(function(d){
+  return '<details class="sub"><summary>'+esc(d.title)+'</summary><ol>'+
+   d.steps.map(function(st){return "<li>"+esc(st)+"</li>";}).join("")+
+   '</ol><p class="warn"><strong>注意：</strong>'+esc(d.warn)+'</p>'+
+   '<a class="btn surface" href="'+esc(d.source)+'" target="_blank" rel="noreferrer" aria-label="出典 '+esc(d.sourceLabel)+'">出典：'+esc(d.sourceLabel)+' ↗</a></details>';
+ }).join("");
+ $("official").innerHTML=OFFICIAL_LINKS.map(function(l){
+  return '<a class="official-link" href="'+esc(l.url)+'" target="_blank" rel="noreferrer">'+esc(l.label)+' ↗</a>';
+ }).join("");
+ $("c-kind").innerHTML=CONTACT_KINDS.map(function(k){return '<option value="'+k.key+'">'+esc(k.label)+"</option>";}).join("");
+ var districts=["西部","中央部","東部","北部","市内全域","広域"];
+ $("district").innerHTML='<option value="all">すべて</option>'+districts.map(function(d){return '<option value="'+d+'">'+d+"</option>";}).join("");
+ $("base").innerHTML=BASES.map(function(b){return '<option value="'+b.key+'">'+esc(b.label)+"</option>";}).join("");
+ renderChecklist();
+}
+function renderFilters(){
+ var sitHtml='<button type="button" class="situation-chip all" data-situation="-1" aria-pressed="'+(state.cat==="all")+'">すべて</button>';
+ sitHtml+=SITUATIONS.map(function(s,i){
+  return '<button type="button" class="situation-chip" data-situation="'+i+'" aria-label="'+esc(s.label+"（"+s.sub+"）")+'" aria-pressed="'+(state.cat===s.cat)+'">'+esc(s.short)+"</button>";
+ }).join("");
+ $("sticky-situations").innerHTML=sitHtml;
+ Array.prototype.forEach.call($("sticky-situations").querySelectorAll("[data-situation]"),function(btn){
+  btn.addEventListener("click",function(){
+   var i=Number(btn.getAttribute("data-situation"));
+   if(i<0)goSituation("all","all");
+   else goSituation(SITUATIONS[i].cat,SITUATIONS[i].urgency);
+  });
+ });
+ var catHtml='<button type="button" class="chip" data-cat="all" aria-pressed="'+(state.cat==="all")+'">すべて（'+PROVIDERS.length+"）</button>";
+ catHtml+=CATS.map(function(c){
+  var n=PROVIDERS.filter(function(p){return p.cats.indexOf(c.key)>=0;}).length;
+  return '<button type="button" class="chip" data-cat="'+c.key+'" aria-pressed="'+(state.cat===c.key)+'">'+c.icon+" "+esc(c.label)+"（"+n+"）</button>";
+ }).join("");
+ $("cats").innerHTML=catHtml;
+ Array.prototype.forEach.call($("cats").querySelectorAll("[data-cat]"),function(btn){
+  btn.addEventListener("click",function(){state.cat=btn.getAttribute("data-cat");resetListView();saveSaved();renderFilters();renderList();});
+ });
+ var urg=[{k:"all",l:"緊急度すべて"},{k:"now",l:"今すぐ"},{k:"today",l:"今日中"},{k:"reservation",l:"予約でよい"}];
+ $("urgency").innerHTML=urg.map(function(u){
+  return '<button type="button" data-urgency="'+u.k+'" aria-pressed="'+(state.urgency===u.k)+'">'+u.l+"</button>";
+ }).join("");
+ Array.prototype.forEach.call($("urgency").querySelectorAll("[data-urgency]"),function(btn){
+  btn.addEventListener("click",function(){state.urgency=btn.getAttribute("data-urgency");resetListView();saveSaved();renderFilters();renderList();});
+ });
+ var toggles=[
+  {l:"今営業中",k:"openOnly"},{l:"24時間対応",k:"h24Only"},{l:"料金目安あり",k:"priceOnly"},
+  {l:"電話番号あり",k:"phoneOnly"},{l:"お気に入り",k:"favOnly"}];
+ $("toggles").innerHTML=toggles.map(function(t){
+  return '<button type="button" class="chip inbox" data-toggle="'+t.k+'" aria-pressed="'+state[t.k]+'">'+(state[t.k]?"✓ ":"")+t.l+"</button>";
+ }).join("");
+ Array.prototype.forEach.call($("toggles").querySelectorAll("[data-toggle]"),function(btn){
+  btn.addEventListener("click",function(){var k=btn.getAttribute("data-toggle");state[k]=!state[k];resetListView();saveSaved();renderFilters();renderList();});
+ });
+}
+function filteredProviders(){
+ var base=baseInfo();
+ var rows=PROVIDERS.map(function(p){return{p:p,state:openState(p),
+  dist:(p.lat!=null&&p.lng!=null&&base.lat!==0)?distKm(base.lat,base.lng,p.lat,p.lng):null};});
+ rows=rows.filter(function(x){
+  var p=x.p;
+  if(state.cat!=="all"&&p.cats.indexOf(state.cat)<0)return false;
+  if(state.urgency==="now"&&p.urgency.indexOf("now")<0)return false;
+  if(state.urgency==="today"&&p.urgency.indexOf("now")<0&&p.urgency.indexOf("today")<0)return false;
+  if(state.district!=="all"&&p.district!==state.district)return false;
+  if(state.openOnly&&x.state!=="open")return false;
+  if(state.h24Only&&!p.is24)return false;
+  if(state.priceOnly&&!hasPrice(p.price))return false;
+  if(state.phoneOnly&&!p.phone)return false;
+  if(state.favOnly&&!favorites[p.id])return false;
+  var kw=state.keyword.trim();
+  if(kw){
+   var hay=p.name+" "+p.area+" "+p.address+" "+p.note+" "+p.cats.map(catLabel).join(" ");
+   if(hay.indexOf(kw)<0)return false;
+  }
+  return true;
+ });
+ rows.sort(function(a,b){
+  if(state.sort==="distance")return (a.dist==null?999:a.dist)-(b.dist==null?999:b.dist);
+  if(state.sort==="name")return a.p.name.localeCompare(b.p.name,"ja");
+  function score(x){return (x.p.is24?4:0)+(x.p.emergency?3:0)+(x.state==="open"?2:0)+
+   (x.p.phone?2.5:0)+(hasPrice(x.p.price)?1.5:0)+(favorites[x.p.id]?1:0)-
+   Math.min(x.dist==null?20:x.dist,20)/20;}
+  return score(b)-score(a);
+ });
+ return rows;
+}
+function renderList(){
+ var base=baseInfo(),rows=filteredProviders();
+ var visible=rows.slice(0,visibleCount),remaining=rows.length-visible.length;
+ $("result-count").textContent="全"+rows.length+"件中"+visible.length+"件を表示中";
+ if(!rows.length){
+  $("list").innerHTML='<p class="empty">条件に合う業者・施設がありません。絞り込みを減らしてみてください。</p>';
+  $("list-more").innerHTML="";
+  return;
+ }
+ $("list").innerHTML=visible.map(function(x){
+  var p=x.p,fav=!!favorites[p.id],badges="",isOpen=!!expandedIds[p.id],detailId="provider-detail-"+p.id;
+  badges+=p.cats.map(function(c){return '<span class="badge">'+esc(catLabel(c))+"</span>";}).join("");
+  if(p.is24)badges+='<span class="badge red">24時間対応</span>';
+  if(p.emergency&&!p.is24)badges+='<span class="badge red">緊急・時間外対応</span>';
+  if(x.state==="open"&&!p.is24)badges+='<span class="badge green">今営業中</span>';
+  if(x.state==="closed")badges+='<span class="badge">営業時間外の可能性</span>';
+  if(x.state==="contact")badges+='<span class="badge blue">休業日・時間外も連絡手段あり</span>';
+  if(x.state==="unknown")badges+='<span class="badge">営業状況未確認</span>';
+  if(p.urgency.indexOf("now")>=0)badges+='<span class="badge amber">今すぐ</span>';
+  if(x.dist!=null)badges+='<span class="badge">📍'+esc(base.label)+" 約"+x.dist.toFixed(1)+"km</span>";
+  if(!p.phone)badges+='<span class="badge">電話番号未確認</span>';
+  var price=hasPrice(p.price)?p.price:(p.price?p.price+"／作業料金は要確認":"料金は要確認（公式に料金の明示なし）");
+  var hours=(p.hours||"営業時間未確認")+(p.closed?"／定休日："+p.closed:(p.is24?"":"／定休日未確認"));
+  var h='<article class="provider"><h3>'+esc(p.name)+
+   (fav?'<span class="fav-star" aria-label="お気に入り登録済み"> ★</span>':"")+"</h3>"+
+   '<div class="badges">'+badges+"</div>";
+  /* Phone and detail toggle are siblings (never nested), so tapping the
+     phone button cannot open/close the detail. */
+  h+='<div class="provider-actions">';
+  if(p.phone)h+='<a class="btn phone" href="tel:'+p.phone.replace(/[^0-9+#]/g,"")+'" aria-label="'+esc(p.name+"に電話する "+p.phone)+'">📞 '+esc(p.phone)+"</a>";
+  else h+='<span class="btn phone" style="background:var(--bg);color:var(--text);font-size:16px">電話番号は公式サイトで確認</span>';
+  h+='<button type="button" class="detail-toggle" data-detail="'+p.id+'" aria-expanded="'+isOpen+'" aria-controls="'+detailId+'" aria-label="'+esc(p.name+"の詳細を"+(isOpen?"閉じる":"見る"))+'">'+(isOpen?"閉じる ▲":"詳細 ▼")+"</button></div>";
+  if(isOpen){
+   h+='<div class="provider-detail" id="'+detailId+'"><dl>'+
+    "<div><dt>料金目安：</dt><dd>"+esc(price)+"</dd></div>"+
+    "<div><dt>営業時間：</dt><dd>"+esc(hours)+"</dd></div>"+
+    "<div><dt>対応エリア：</dt><dd>"+esc(p.area||"要確認")+(p.district?"（所在地："+esc(p.district)+"）":"")+"</dd></div>";
+   if(p.address)h+="<div><dt>住所：</dt><dd>"+esc(p.address)+(x.dist!=null?"（"+esc(base.label)+" 約"+x.dist.toFixed(1)+"km）":"（距離未確認）")+"</dd></div>";
+   else if(x.dist==null)h+="<div><dt>距離：</dt><dd>距離未確認</dd></div>";
+   if(p.note)h+="<div>"+esc(p.note)+"</div>";
+   h+='<div class="dim">情報確認日：'+esc(p.checkedAt||"未確認")+'</div></dl><div class="btnrow">';
+   h+='<button type="button" class="btn" data-fav="'+p.id+'" aria-pressed="'+fav+'" aria-label="'+esc(p.name+"をお気に入り"+(fav?"から外す":"に保存"))+'">'+(fav?"★ お気に入り登録済み":"☆ お気に入りに保存")+"</button>";
+   if(p.url)h+='<a class="btn official" href="'+esc(p.url)+'" target="_blank" rel="noreferrer" aria-label="'+esc(p.name)+'の公式サイト">公式サイト</a>';
+   var query=p.address?(p.address.indexOf("北海道")===0?p.address:"北海道"+p.address):"北海道苫小牧市 "+p.name;
+   h+='<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(query)+'" target="_blank" rel="noreferrer" aria-label="'+esc(p.name)+'の地図">地図</a>';
+   if(p.source&&p.source!==p.url)h+='<a class="btn" href="'+esc(p.source)+'" target="_blank" rel="noreferrer" aria-label="'+esc(p.name)+'の出典">出典</a>';
+   h+="</div></div>";
+  }
+  return h+"</article>";
+ }).join("");
+ if(remaining>0){
+  $("list-more").innerHTML='<button type="button" class="more-btn" id="more-btn" aria-label="さらに10件見る（残り'+remaining+'件）">さらに10件見る（残り'+remaining+"件）</button>";
+  $("more-btn").addEventListener("click",function(){visibleCount+=PAGE_SIZE;renderList();});
+ }else{
+  $("list-more").innerHTML='<p class="all-shown" role="status">すべて表示しました（全'+rows.length+"件）</p>";
+ }
+ Array.prototype.forEach.call($("list").querySelectorAll("[data-detail]"),function(btn){
+  btn.addEventListener("click",function(){
+   var id=btn.getAttribute("data-detail");
+   if(expandedIds[id])delete expandedIds[id];else expandedIds[id]=true;
+   renderList();
+  });
+ });
+ Array.prototype.forEach.call($("list").querySelectorAll("[data-fav]"),function(btn){
+  btn.addEventListener("click",function(){
+   var id=btn.getAttribute("data-fav");
+   if(favorites[id])delete favorites[id];else favorites[id]=true;
+   var saved=saveSaved();
+   $("list-save-msg").textContent=saved?"お気に入りをこの端末に保存しました。":"保存できませんでした。お気に入りはこのページを開いている間だけ有効です。";
+   renderList();
+  });
+ });
+}
+function goSituation(cat,urgency){
+ state.cat=cat;state.urgency=urgency;state.keyword="";state.district="all";
+ state.openOnly=false;state.h24Only=false;state.priceOnly=false;state.phoneOnly=false;state.favOnly=false;
+ $("kw").value="";$("district").value="all";updateKwClear();resetListView();
+ saveSaved();renderFilters();renderList();
+ $("list-section").scrollIntoView({behavior:"smooth"});
+}
+function useCurrent(){
+ state.baseKey="current";resetListView();
+ if(!navigator.geolocation){$("pos-msg").textContent="この端末では現在地を取得できません。駅・市役所基準で表示します。";renderList();return;}
+ navigator.geolocation.getCurrentPosition(function(pos){
+  currentPos={lat:pos.coords.latitude,lng:pos.coords.longitude};
+  $("pos-msg").textContent="現在地からの距離で表示しています。";renderList();
+ },function(){
+  $("pos-msg").textContent="現在地を取得できませんでした。駅・市役所基準で表示します。";renderList();
+ },{timeout:8000});
+}
+/* ---- my contacts (saved in this browser only) ---- */
+function renderContacts(){
+ if(!contacts.length){
+  $("contacts").innerHTML='<p class="subbox">まだ登録がありません。下のフォームから、まず管理会社や灯油会社の電話番号を入れておきましょう。登録内容はこの端末のブラウザ内に保存されます。</p>';
+  return;
+ }
+ $("contacts").innerHTML=contacts.map(function(c){
+  var h='<div class="subbox"><h3>'+esc(c.name)+' <span class="kind">'+esc(kindLabel(c.kind))+"</span></h3>";
+  if(c.memo)h+="<p>"+esc(c.memo)+"</p>";
+  h+='<div class="btnrow"><a class="btn phone" href="tel:'+c.phone.replace(/[^0-9+#]/g,"")+'" aria-label="'+esc(c.name+"に電話する "+c.phone)+'">📞 '+esc(c.phone)+"</a>"+
+   '<button type="button" class="btn surface" data-edit="'+c.id+'" aria-label="'+esc(c.name)+'を編集">編集</button>';
+  if(confirmDeleteId===c.id)h+='<button type="button" class="btn danger" data-del="'+c.id+'" aria-label="'+esc(c.name)+'の削除を確定">本当に削除</button>';
+  else h+='<button type="button" class="btn surface" data-confirm-del="'+c.id+'" aria-label="'+esc(c.name)+'を削除">削除</button>';
+  return h+"</div></div>";
+ }).join("");
+ Array.prototype.forEach.call($("contacts").querySelectorAll("[data-edit]"),function(btn){
+  btn.addEventListener("click",function(){
+   var id=Number(btn.getAttribute("data-edit"));
+   for(var i=0;i<contacts.length;i++)if(contacts[i].id===id){
+    editingId=id;$("c-name").value=contacts[i].name;$("c-kind").value=contacts[i].kind;
+    $("c-phone").value=contacts[i].phone;$("c-memo").value=contacts[i].memo;
+   }
+   $("contact-form-title").textContent="連絡先を編集";$("c-submit").textContent="変更を保存";
+   $("c-cancel").hidden=false;$("c-msg").textContent="";
+  });
+ });
+ Array.prototype.forEach.call($("contacts").querySelectorAll("[data-confirm-del]"),function(btn){
+  btn.addEventListener("click",function(){confirmDeleteId=Number(btn.getAttribute("data-confirm-del"));renderContacts();});
+ });
+ Array.prototype.forEach.call($("contacts").querySelectorAll("[data-del]"),function(btn){
+  btn.addEventListener("click",function(){
+   var id=Number(btn.getAttribute("data-del"));
+   contacts=contacts.filter(function(c){return c.id!==id;});
+   confirmDeleteId=null;
+   var saved=saveSaved();
+   $("c-msg").textContent=saved?"連絡先を削除し、保存データを更新しました。":"連絡先を削除しましたが、保存データを更新できませんでした。";
+   renderContacts();
+  });
+ });
+}
+function resetContactForm(){
+ editingId=null;$("c-name").value="";$("c-kind").value="management";$("c-phone").value="";$("c-memo").value="";
+ $("contact-form-title").textContent="連絡先を登録";$("c-submit").textContent="登録する";$("c-cancel").hidden=true;
+}
+$("contact-form").addEventListener("submit",function(e){
+ e.preventDefault();
+ var name=$("c-name").value.trim(),phone=$("c-phone").value.trim();
+ if(!name||!phone){$("c-msg").textContent="名称と電話番号を入力してください。";return;}
+ if(!/^[0-9+\-#() ]+$/.test(phone)||phone.replace(/[^0-9]/g,"").length<10){$("c-msg").textContent="電話番号は数字10桁以上で入力してください。";return;}
+ var data={name:name.slice(0,100),kind:$("c-kind").value,phone:phone.slice(0,30),memo:$("c-memo").value.trim().slice(0,200)},action,found=false;
+ if(editingId!=null){
+  for(var i=0;i<contacts.length;i++)if(contacts[i].id===editingId){data.id=editingId;contacts[i]=data;found=true;}
+ }
+ if(found){
+  action="更新";
+ }else{
+  data.id=contactSeq++;contacts.push(data);
+  action="登録";
+ }
+ resetContactForm();renderContacts();
+ var saved=saveSaved();
+ $("c-msg").textContent=saved?"連絡先を"+action+"し、この端末に保存しました。":"連絡先を"+action+"しましたが、保存できませんでした。このページを開いている間だけ使えます。";
+});
+$("c-cancel").addEventListener("click",function(){resetContactForm();$("c-msg").textContent="";});
+$("kw").addEventListener("input",function(){state.keyword=this.value;updateKwClear();resetListView();saveSaved();renderList();});
+$("kw-clear").addEventListener("click",function(){$("kw").value="";state.keyword="";updateKwClear();resetListView();saveSaved();renderList();$("kw").focus();});
+$("emergency-jump").addEventListener("click",function(){$("emergency-section").scrollIntoView({behavior:"smooth"});});
+$("district").addEventListener("change",function(){state.district=this.value;resetListView();saveSaved();renderList();});
+$("base").addEventListener("change",function(){
+ if(this.value==="current")useCurrent();
+ else{state.baseKey=this.value;savedBaseKey=this.value;resetListView();saveSaved();$("pos-msg").textContent="";renderList();}
+});
+$("sort").addEventListener("change",function(){state.sort=this.value;resetListView();saveSaved();renderList();});
+$("clear-saved").addEventListener("click",function(){
+ if(!clearConfirm){
+  clearConfirm=true;
+  this.textContent="本当にすべて消去する";
+  $("clear-msg").textContent="お気に入り・マイ緊急連絡先・チェックリスト・検索・絞り込み条件がすべて消えます。よければもう一度押してください。";
+  return;
+ }
+ clearConfirm=false;
+ this.textContent="保存データをすべて消去";
+ favorites={};contacts=[];checkedItems={};contactSeq=1;confirmDeleteId=null;
+ state={cat:"all",urgency:"all",keyword:"",district:"all",openOnly:false,h24Only:false,priceOnly:false,phoneOnly:false,favOnly:false,baseKey:"station",sort:"recommended"};
+ savedBaseKey="station";currentPos=null;$("pos-msg").textContent="";resetListView();
+ resetContactForm();applyPrefsToForm();
+ var removed=true;
+ try{window.localStorage.removeItem(STORAGE_KEY);storageOk=true;setSaveWarnings();}
+ catch(e){storageOk=false;removed=false;setSaveWarnings();}
+ renderContacts();renderChecklist();renderFilters();renderList();
+ $("c-msg").textContent="";$("list-save-msg").textContent="";$("checklist-msg").textContent="";
+ $("clear-msg").textContent=removed?"保存データをすべて消去しました。":"このページ上の登録は消去しましたが、ブラウザ内の保存データを消去できませんでした。ブラウザのサイトデータ削除をお試しください。";
+});
+loadSaved();
+renderStatic();applyPrefsToForm();renderFilters();renderList();renderContacts();renderUpdated();
+</script>
+</body>
+</html>
