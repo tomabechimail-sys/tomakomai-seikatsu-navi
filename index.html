@@ -273,6 +273,74 @@
   html[data-hatch-size="watch"] .w-hint,
   html[data-hatch-size="watch_round"] .w-hint{display:none}
   html[data-hatch-size="watch_round"] .widget{padding:32px 28px}
+  /* ホーム画面への保存案内（スマホ初心者向け） */
+  .save-box{margin-top:18px}
+  .save-btn{
+    display:flex;align-items:center;gap:13px;cursor:pointer;list-style:none;
+    padding:16px;border-radius:16px;background:#c2410c;color:#fff;
+    box-shadow:0 3px 10px rgba(61,44,30,.18);-webkit-tap-highlight-color:transparent;
+  }
+  .save-btn::-webkit-details-marker{display:none}
+  .save-btn:active{filter:brightness(.94)}
+  .save-btn .save-icon{
+    flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:#fff;color:#c2410c;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .save-btn .save-title{display:block;font-size:1.18rem;font-weight:800;line-height:1.4}
+  .save-btn .save-sub{display:block;margin-top:2px;font-size:.9rem;font-weight:700;line-height:1.45}
+  .save-panel{
+    margin-top:12px;padding:16px;border:2px solid var(--accent);border-radius:18px;background:#fff;
+  }
+  @media (prefers-color-scheme: dark){.save-panel{background:#241d17}}
+  .save-panel h2{font-size:1.2rem;font-weight:800;line-height:1.4}
+  .save-os{display:flex;gap:8px;margin-top:12px}
+  .save-os button{
+    flex:1;padding:11px;border-radius:12px;border:2px solid var(--line);
+    background:transparent;color:var(--ink);font-family:inherit;font-size:1rem;font-weight:800;cursor:pointer;
+  }
+  .save-os button[aria-pressed="true"]{background:#0b6e6e;border-color:#0b6e6e;color:#fff}
+  .save-inapp{
+    margin-top:12px;padding:12px 13px;border-radius:12px;background:#fef3c7;color:#713f12;
+    font-size:.98rem;font-weight:700;line-height:1.65;
+  }
+  .save-steps h3{margin-top:16px;font-size:1.05rem;font-weight:800}
+  .save-step{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
+  .save-step .num{
+    flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#0b6e6e;color:#fff;
+    font-weight:800;display:flex;align-items:center;justify-content:center;
+  }
+  .save-step .mark{
+    flex:0 0 auto;width:52px;min-height:52px;border-radius:12px;background:var(--bg);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    color:#0b6e6e;font-weight:800;
+  }
+  .save-step .mark .mark-note{font-size:.68rem;line-height:1.3;color:var(--sub);text-align:center}
+  .save-step .what{flex:1;min-width:0;font-size:1.05rem;font-weight:800;line-height:1.5}
+  .save-step .how{margin-top:2px;font-size:.92rem;font-weight:600;line-height:1.6;color:var(--sub)}
+  .toggle-demo{
+    position:relative;width:58px;height:34px;border:0;border-radius:999px;background:#34c759;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .toggle-demo::after{
+    content:"";position:absolute;top:3px;right:3px;width:28px;height:28px;border-radius:50%;
+    background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);
+  }
+  .toggle-demo.off{background:#c7c7cc}
+  .toggle-demo.off::after{right:auto;left:3px}
+  .save-done{display:flex;gap:12px;align-items:center;padding-top:14px}
+  .save-done img{flex:0 0 auto;width:58px;height:58px;border-radius:14px}
+  .save-done p{font-size:1rem;font-weight:800;line-height:1.55}
+  .save-reassure{
+    margin-top:12px;padding:11px 13px;border-radius:12px;background:var(--bg);
+    font-size:.92rem;font-weight:600;line-height:1.65;color:var(--sub);
+  }
+  .save-close,.save-hide{
+    display:block;width:100%;margin-top:12px;padding:13px;border-radius:12px;cursor:pointer;
+    font-family:inherit;font-size:1rem;font-weight:800;
+  }
+  .save-close{border:1px solid var(--line);background:transparent;color:var(--ink)}
+  .save-hide{border:0;background:transparent;color:var(--sub);text-decoration:underline;text-underline-offset:3px}
+  .save-thanks{margin-top:18px;text-align:center;font-size:.95rem;font-weight:700;color:var(--accent)}
 </style>
 </head>
 <body>
@@ -283,11 +351,90 @@
     <p class="sub">場面から選ぶ苫小牧生活ナビ</p>
     <span class="free">無料アプリ12件・すべて無料</span>
     
-    <time class="updated" datetime="2026-12-13T12:15+09:00">最終更新：2026年12月13日 12:15</time>
+    <time class="updated" datetime="2026-12-14T07:25+09:00">最終更新：2026年12月14日 07:25</time>
   </header>
 
   
   <p class="lead">使いたいアプリをタップしてください。戻る時は上の「一覧に戻る」をタップしてください。</p>
+
+  <details class="save-box" id="saveBox">
+    <summary class="save-btn">
+      <span class="save-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
+      <span>
+        <span class="save-title">次からすぐ開けるように保存する</span>
+        <span class="save-sub">ホーム画面にアイコンができます・無料・登録なし</span>
+      </span>
+    </summary>
+    <div class="save-panel">
+      <h2>保存のしかた</h2>
+      <div class="save-os" id="saveOs" hidden>
+        <button type="button" data-os="iphone" aria-pressed="true">iPhone</button>
+        <button type="button" data-os="android" aria-pressed="false">Android</button>
+      </div>
+      <p class="save-inapp" id="saveInapp" hidden>いまLINEやInstagramの中で開いています。まず右下の「…」から「Safariで開く」（Androidは「ブラウザで開く」）を選んでください。そのあと、下の手順で保存できます。</p>
+
+      <div class="save-steps" id="saveStepsIphone">
+        <h3>iPhoneの人</h3>
+        <div class="save-step">
+          <span class="num">1</span>
+          <span class="mark" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M7.5 8 12 3.5 16.5 8"/><path d="M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"/></svg></span>
+          <span class="what">画面の下の、このマークを押す
+            <span class="how" style="display:block">四角から矢印が出ているマークです。</span>
+          </span>
+        </div>
+        <div class="save-step">
+          <span class="num">2</span>
+          <span class="mark" aria-hidden="true" style="font-size:1.5rem">＋</span>
+          <span class="what">「ホーム画面に追加」を押す
+            <span class="how" style="display:block">見つからない時は、下へスクロールしてください。</span>
+          </span>
+        </div>
+        <div class="save-step">
+          <span class="num">3</span>
+          <span class="mark"><button type="button" class="toggle-demo" id="saveToggleDemo" aria-label="スイッチの見本。押すと灰色になります"></button><span class="mark-note" id="saveToggleNote">緑色（押してみて）</span></span>
+          <span class="what">緑色のスイッチがあれば押して灰色にする
+            <span class="how" style="display:block">灰色にしないと、戻るボタンが出なくなります。</span>
+          </span>
+        </div>
+        <div class="save-step">
+          <span class="num">4</span>
+          <span class="mark" aria-hidden="true">追加</span>
+          <span class="what">右上の「追加」を押す</span>
+        </div>
+      </div>
+
+      <div class="save-steps" id="saveStepsAndroid">
+        <h3>Androidの人</h3>
+        <div class="save-step">
+          <span class="num">1</span>
+          <span class="mark" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg></span>
+          <span class="what">画面の右上の「︙」を押す
+            <span class="how" style="display:block">点が3つ並んだマークです。</span>
+          </span>
+        </div>
+        <div class="save-step">
+          <span class="num">2</span>
+          <span class="mark" aria-hidden="true" style="font-size:1.5rem">＋</span>
+          <span class="what">「ホーム画面に追加」を押す
+            <span class="how" style="display:block">「インストール」と出る場合もあります。</span>
+          </span>
+        </div>
+        <div class="save-step">
+          <span class="num">3</span>
+          <span class="mark" aria-hidden="true">追加</span>
+          <span class="what">「追加」を押す</span>
+        </div>
+      </div>
+
+      <div class="save-done">
+        <img src="icon.svg" alt="苫小牧生活ナビのアイコン">
+        <p>ホーム画面にこのアイコンが出たら完了です。次からはアイコンを押すだけで開けます。</p>
+      </div>
+      <p class="save-reassure">保存しなくてもこのまま使えます。途中で閉じても大丈夫です。</p>
+      <button type="button" class="save-close" id="saveClose">閉じる</button>
+      <button type="button" class="save-hide" id="saveHide">もう保存したので、この案内を表示しない</button>
+    </div>
+  </details>
 
   <main class="tiles" aria-label="困りごとの場面からアプリを選ぶ">
 
@@ -503,5 +650,62 @@
   })();
 </script>
 <p style="text-align:center;font-size:12px;color:#6b7d87;padding:0 18px 28px;line-height:1.7">Safari・Chromeなどのブラウザ、LINE・Instagramの中で開いた場合も使えます。上の「一覧に戻る」で戻れます。</p>
+<script>
+  // ホーム画面への保存案内: 端末に合わせた手順だけを表示する補助。
+  // JSが動かない表示でも、detailsの開閉で両方の手順が読める。
+  (function () {
+    var box = document.getElementById("saveBox");
+    if (!box) return;
+    var KEY = "tomakomai-seikatsu-navi-save-done";
+    var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+    var saved = false;
+    try { saved = window.localStorage.getItem(KEY) === "1"; } catch (e) { saved = false; }
+    if (standalone || saved) { box.hidden = true; return; }
+
+    var ua = window.navigator.userAgent || "";
+    var isIphone = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && window.navigator.maxTouchPoints > 1);
+    var isAndroid = /Android/i.test(ua);
+    var inApp = /Line\/|Instagram|FBAN|FBAV|Twitter/i.test(ua);
+
+    var osBox = document.getElementById("saveOs");
+    var stepsIphone = document.getElementById("saveStepsIphone");
+    var stepsAndroid = document.getElementById("saveStepsAndroid");
+    function setOs(os) {
+      stepsIphone.hidden = os !== "iphone";
+      stepsAndroid.hidden = os !== "android";
+      var buttons = osBox.querySelectorAll("button[data-os]");
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-os") === os ? "true" : "false");
+      }
+    }
+    osBox.hidden = false;
+    setOs(isAndroid && !isIphone ? "android" : "iphone");
+    var osButtons = osBox.querySelectorAll("button[data-os]");
+    for (var i = 0; i < osButtons.length; i++) {
+      (function (button) {
+        button.addEventListener("click", function () { setOs(button.getAttribute("data-os")); });
+      })(osButtons[i]);
+    }
+    if (inApp) document.getElementById("saveInapp").hidden = false;
+
+    var toggle = document.getElementById("saveToggleDemo");
+    var toggleNote = document.getElementById("saveToggleNote");
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        var off = toggle.classList.toggle("off");
+        toggleNote.textContent = off ? "灰色 ○ これでOK" : "緑色（押してみて）";
+      });
+    }
+    document.getElementById("saveClose").addEventListener("click", function () { box.open = false; });
+    document.getElementById("saveHide").addEventListener("click", function () {
+      try { window.localStorage.setItem(KEY, "1"); } catch (e) { /* 保存できない端末では今回だけ閉じる */ }
+      var thanks = document.createElement("p");
+      thanks.className = "save-thanks";
+      thanks.textContent = "ありがとうございます。次からはホーム画面のアイコンから開けます。";
+      box.parentNode.insertBefore(thanks, box);
+      box.hidden = true;
+    });
+  })();
+</script>
 </body>
 </html>
