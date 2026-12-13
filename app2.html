@@ -43,6 +43,12 @@ header{border-bottom:3px solid var(--brand);padding-bottom:6px}
 input[type=search]{flex:1;min-width:0;width:100%;padding:9px 16px;font-size:16px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);outline:none;font-family:inherit}
 input[type=search]:focus{border-color:var(--accent)}
 input[type=search]::placeholder{color:var(--dim)}
+.btn-clear-search{flex:none;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--dim);padding:8px 14px;font-size:14px;font-weight:800}
+.search-meta{margin:6px 2px 0;font-size:12px;font-weight:700;color:var(--dim)}
+.search-meta:empty{display:none}
+.empty-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.empty-actions .btn-fill{flex:none;padding:8px 18px}
+.empty-actions .btn-clear-search{padding:8px 18px}
 .btn-search{flex:none;border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);padding:8px 20px;font-size:14px;font-weight:800}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chip{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:800}
@@ -282,7 +288,7 @@ textarea.shop-input::placeholder{color:var(--dim)}
 </style></head><body><div id="seikatsu-navi-back" style="position:fixed;top:0;left:0;right:0;height:44px;background:#0e7c86;color:#fff;z-index:99999;display:flex;align-items:center;padding:0 14px;font-family:sans-serif"><a href="./" style="color:#fff;text-decoration:none;font-weight:bold;font-size:15px">← 一覧に戻る</a></div><style>body{padding-top:44px !important}</style><main>
 <header>
 <p class="hd-title" id="hd-title"></p>
-<p class="updated-line"><span class="hd-today" id="hd-today"></span>最終更新：<span class="page-updated-at">2026年12月13日 09:38</span><span class="sep">／データ時点：</span><span class="data-as-of">2026年12月12日 21:10</span><span class="sep">／出典：</span><a href="https://tokubai.co.jp/prefectures/1/cities/%E8%8B%AB%E5%B0%8F%E7%89%A7%E5%B8%82/leaflet" target="_blank" rel="noreferrer">くふう トクバイ</a></p>
+<p class="updated-line"><span class="hd-today" id="hd-today"></span>最終更新：<span class="page-updated-at">2026年12月13日 23:08</span><span class="sep">／データ時点：</span><span class="data-as-of">2026年12月12日 21:10</span><span class="sep">／出典：</span><a href="https://tokubai.co.jp/prefectures/1/cities/%E8%8B%AB%E5%B0%8F%E7%89%A7%E5%B8%82/leaflet" target="_blank" rel="noreferrer">くふう トクバイ</a></p>
 <p class="snapshot-note" id="snapshot-note" hidden></p>
 </header>
 <div class="tabs" role="group" aria-label="表示を切り替える">
@@ -294,9 +300,9 @@ textarea.shop-input::placeholder{color:var(--dim)}
 <div id="panel"></div>
 <footer>
 <details class="about"><summary>このページについて・注意事項（データ時点・保存・共有コード・年末年始など）</summary>
-<p class="notice"><strong>最終更新：<span class="page-updated-at">2026年12月13日 09:38</span>（ページ更新）／データ時点：<span class="data-as-of">2026年12月12日 21:10</span>の共有ページです。</strong>チラシ一覧・カテゴリ絞り込み・店名検索・期限バッジ・本日まで表示・お気に入りピン留め・商品検索・価格比較・ランキング・買い物リスト（おすすめ店舗・実店舗単位の1軒案と2軒回りプラン、購入済みチェック、家族や「苫小牧 冷蔵庫・献立・チラシ連動」アプリとの共有コード受け渡し）・底値判定・年末年始営業時間は元のページと同じ機能です。店舗は102店舗で、住所・座標は102店舗すべて確認済みです（座標未確認のお店は推測で埋めず、その旨を表示します）。商品データは、掲載中のチラシ（256枚）から読み取った商品2,277件を収録しています。掲載が終わったチラシの商品は含みません。商品データの出典は、くふう トクバイに掲載された各店舗のチラシで、確認日は2026年12月12日です。価格・在庫は各店舗の公式情報でご確認ください。チラシ画像はこのページには掲載せず、チラシをタップすると掲載元サイトのチラシが開きます。底値判定の価格履歴は2026年12月12日時点の固定スナップショットで、履歴は1日分のため「履歴蓄積中」と表示し、判定は出しません（判定は履歴7日分からで、過去最安の3%以内＝底値圏、過去平均より5%超＝高め、それ以外＝平均的）。「現在地から距離を表示」を押した場合も、現在地は距離計算のためこの端末内でのみ使います。保存も外部送信もされません。この共有ページは上記のデータ時点の固定データで、<strong>このページ自体は自動更新されません</strong>（通常は夜に再構築して再共有した時点で新しくなります。再共有が遅れると、前回の内容のまま表示されます）。ホーム画面ウィジェット・お気に入りや買い物リストのサーバー保存・家族とのリアルタイム同期はできません（受け渡しは買い物リストの共有コードのコピー＆貼り付けで行います）。新しいチラシが出たり期間が変わったりした場合は、各お店のページ（お店名やチラシをタップ）で最新をご確認ください。お気に入り（☆）・買い物リスト・検索や絞り込みの条件など、入力した内容は<strong>この端末内に保存されます。外部には送信されません</strong>（再読み込みしても残ります。消すときは買い物リストの「すべて消す」、お気に入りの☆の再タップ、またはページ下部の「保存データをすべて消去」を使ってください）。共有コードは、<strong>コードを渡した相手に買い物リストが見えます</strong>。コードに含まれるのは品名・数量・単位・購入済みチェックのみで、氏名・住所・電話番号などの個人情報は含まれません。年末年始（2027年1月1日）は公式情報で確認済み59店舗（営業34・休業25）、未確認43店舗です（2026年12月11〜12日に公式情報を確認）。「未確認」のお店は公式発表を確認できていないため、来店前に店舗・公式情報をご確認ください。営業時間は変更される場合があります。</p>
+<p class="notice"><strong>最終更新：<span class="page-updated-at">2026年12月13日 23:08</span>（ページ更新）／データ時点：<span class="data-as-of">2026年12月12日 21:10</span>の共有ページです。</strong>チラシ一覧・カテゴリ絞り込み・店名検索・期限バッジ・本日まで表示・お気に入りピン留め・商品検索・価格比較・ランキング・買い物リスト（おすすめ店舗・実店舗単位の1軒案と2軒回りプラン、購入済みチェック、家族や「苫小牧 冷蔵庫・献立・チラシ連動」アプリとの共有コード受け渡し）・底値判定・年末年始営業時間は元のページと同じ機能です。店舗は102店舗で、住所・座標は102店舗すべて確認済みです（座標未確認のお店は推測で埋めず、その旨を表示します）。商品データは、掲載中のチラシ（256枚）から読み取った商品2,277件を収録しています。掲載が終わったチラシの商品は含みません。商品データの出典は、くふう トクバイに掲載された各店舗のチラシで、確認日は2026年12月12日です。価格・在庫は各店舗の公式情報でご確認ください。チラシ画像はこのページには掲載せず、チラシをタップすると掲載元サイトのチラシが開きます。底値判定の価格履歴は2026年12月12日時点の固定スナップショットで、履歴は1日分のため「履歴蓄積中」と表示し、判定は出しません（判定は履歴7日分からで、過去最安の3%以内＝底値圏、過去平均より5%超＝高め、それ以外＝平均的）。「現在地から距離を表示」を押した場合も、現在地は距離計算のためこの端末内でのみ使います。保存も外部送信もされません。この共有ページは上記のデータ時点の固定データで、<strong>このページ自体は自動更新されません</strong>（通常は夜に再構築して再共有した時点で新しくなります。再共有が遅れると、前回の内容のまま表示されます）。ホーム画面ウィジェット・お気に入りや買い物リストのサーバー保存・家族とのリアルタイム同期はできません（受け渡しは買い物リストの共有コードのコピー＆貼り付けで行います）。新しいチラシが出たり期間が変わったりした場合は、各お店のページ（お店名やチラシをタップ）で最新をご確認ください。お気に入り（☆）・買い物リスト・検索や絞り込みの条件など、入力した内容は<strong>この端末内に保存されます。外部には送信されません</strong>（再読み込みしても残ります。消すときは買い物リストの「すべて消す」、お気に入りの☆の再タップ、またはページ下部の「保存データをすべて消去」を使ってください）。共有コードは、<strong>コードを渡した相手に買い物リストが見えます</strong>。コードに含まれるのは品名・数量・単位・購入済みチェックのみで、氏名・住所・電話番号などの個人情報は含まれません。年末年始（2027年1月1日）は公式情報で確認済み61店舗（営業34・休業27）、未確認41店舗です（2026年12月11〜13日に公式情報を確認）。「未確認」のお店は公式発表を確認できていないため、来店前に店舗・公式情報をご確認ください。営業時間は変更される場合があります。</p>
 </details>
-<p class="updated-line">最終更新：<span class="page-updated-at">2026年12月13日 09:38</span><span class="sep">（ページ更新）／データ時点：</span><span class="data-as-of">2026年12月12日 21:10</span></p>
+<p class="updated-line">最終更新：<span class="page-updated-at">2026年12月13日 23:08</span><span class="sep">（ページ更新）／データ時点：</span><span class="data-as-of">2026年12月12日 21:10</span></p>
 <p>チラシをタップすると掲載先が開きます。期間・内容は変更される場合があります。この共有ページは自動更新されません（再構築・再共有された時点で新しくなります）。</p>
 <p class="storage-note">お気に入り（☆）・買い物リスト・検索や絞り込みの条件など、入力した内容はこの端末内に保存されます。外部には送信されません。再読み込みしても残ります。消すときは、買い物リストの「すべて消す」、お気に入りの☆の再タップ、または下のボタンでまとめて消去できます。現在地は距離計算のためこの端末内でのみ使い、保存も外部送信もされません。</p>
 <p><button type="button" class="btn-clear-saved" id="clear-saved-data" aria-label="この端末内に保存したお気に入り・買い物リスト・検索条件などをすべて消去する">保存データをすべて消去</button><span class="clear-status" id="clear-saved-status" role="status"></span></p>
@@ -309,7 +315,7 @@ textarea.shop-input::placeholder{color:var(--dim)}
 // 【再構築時の必須更新】実際のページ更新時刻と元データ時点。古いデータに
 // 現在時刻を付けて新しく見せないこと。ヘッダー・フッター・冒頭注意書きの
 // 静的テキスト（.page-updated-at / .data-as-of）も同じ値に更新すること。
-var PAGE_UPDATED_AT = "2026年12月13日 09:38";
+var PAGE_UPDATED_AT = "2026年12月13日 23:08";
 var DATA_AS_OF = "2026年12月12日 21:10";
 document.querySelectorAll(".page-updated-at").forEach(function (el) { el.textContent = PAGE_UPDATED_AT; });
 document.querySelectorAll(".data-as-of").forEach(function (el) { el.textContent = DATA_AS_OF; });
@@ -4494,6 +4500,90 @@ function searchProductsData(query) {
     for (var i = 0; i < CATEGORIES.length; i++) if (CATEGORIES[i].key === key) return CATEGORIES[i];
     return CATEGORIES[CATEGORIES.length - 1];
   }
+  // Shop search must forgive how people actually type on a phone: hiragana
+  // for a katakana shop name (つるは for ツルハドラッグ, いおん for イオン),
+  // halfwidth kana, fullwidth spaces, a missing long-vowel mark or hyphen
+  // (こぷ / セブンイレブン), small kana, and word order (苫小牧 イオン).
+  // Both the query and the shop name/address/category go through the same
+  // folding, so an exact substring test on the folded text matches all of
+  // those. The previous exact-match test returned 0 shops for every one of
+  // them, with only a generic "no flyers match" line. (Same fix as the
+  // original page, 2026-12-13.)
+  var SMALL_KANA = {
+    "ァ": "ア", "ィ": "イ", "ゥ": "ウ", "ェ": "エ", "ォ": "オ", "ッ": "ツ",
+    "ャ": "ヤ", "ュ": "ユ", "ョ": "ヨ", "ヵ": "カ", "ヶ": "ケ", "ヮ": "ワ"
+  };
+  function normalizeShopSearchText(value) {
+    return String(value == null ? "" : value)
+      .normalize("NFKC")
+      .toLowerCase()
+      .replace(/[ぁ-ゖ]/g, function (ch) { return String.fromCharCode(ch.charCodeAt(0) + 0x60); })
+      .replace(/[ァィゥェォッャュョヵヶヮ]/g, function (ch) { return SMALL_KANA[ch] || ch; })
+      .replace(/[\s・･\-‐‑‒–—―ー~〜～＆&'’"“”()（）【】[\]!！?？:：;；,，.。/／\\|｜+＋=＝]/g, "");
+  }
+  // Nicknames and readings people search by that the printed shop name does
+  // not contain. Keyed by text that appears in the name/address.
+  var SHOP_SEARCH_ALIASES = [
+    ["ドン・キホーテ", "ドンキ"],
+    ["イオン", "aeon"],
+    ["ユニクロ", "uniqlo"],
+    ["DCM", "ホーマック"],
+    ["セイコーマート", "セコマ"],
+    ["MEGA", "メガ"],
+    ["PROX", "プロックス"],
+    ["業務スーパー", "ぎょうむすーぱー"],
+    ["苫小牧", "とまこまい"],
+    ["沼ノ端", "ぬまのはた"]
+  ];
+  function shopSearchHaystack(shop) {
+    var parts = [shop.name, shop.address || "", categoryOf(shop.category).label];
+    SHOP_SEARCH_ALIASES.forEach(function (pair) {
+      if (shop.name.indexOf(pair[0]) !== -1 || (shop.address || "").indexOf(pair[0]) !== -1) {
+        parts.push(pair[1]);
+      }
+    });
+    return normalizeShopSearchText(parts.join(" "));
+  }
+  // One query term matches when it appears in the folded haystack, or when
+  // it is the shop name's words typed in a different order with no space
+  // (苫小牧イオン for イオン 苫小牧店).
+  function shopMatchesSearchTerm(shop, haystack, term) {
+    if (haystack.indexOf(term) !== -1) return true;
+    var words = shop.name.split(/\s+/).map(normalizeShopSearchText)
+      .filter(function (word) { return word.length >= 2; });
+    var rest = term;
+    while (rest.length > 0) {
+      var word = null;
+      for (var i = 0; i < words.length; i++) {
+        if (rest.indexOf(words[i]) === 0 || (rest.length >= 2 && words[i].indexOf(rest) === 0)) {
+          word = words[i];
+          break;
+        }
+      }
+      if (word) {
+        rest = rest.slice(Math.min(word.length, rest.length));
+        continue;
+      }
+      var prefix = 0;
+      words.forEach(function (w) {
+        var n = 0;
+        while (n < w.length && n < rest.length && w[n] === rest[n]) n += 1;
+        if (n > prefix) prefix = n;
+      });
+      if (prefix < 2) return false;
+      rest = rest.slice(prefix);
+    }
+    return true;
+  }
+  function shopSearchTerms(search) {
+    return String(search || "").split(/\s+/).map(normalizeShopSearchText)
+      .filter(function (term) { return term.length > 0; });
+  }
+  function shopMatchesSearch(shop, terms) {
+    if (terms.length === 0) return true;
+    var haystack = shopSearchHaystack(shop);
+    return terms.every(function (term) { return shopMatchesSearchTerm(shop, haystack, term); });
+  }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -4780,12 +4870,12 @@ function searchProductsData(query) {
   }
 
   // Year-end/New Year data as confirmed on the original page
-  // (checked 2026-12-11/12): confirmed 59 shops (1/1 open 34,
-  // closed 25), unconfirmed 43. Entry: [confirmed, jan1Status,
+  // (checked 2026-12-11 to 12-13): confirmed 61 shops (1/1 open 34,
+  // closed 27), unconfirmed 41. Entry: [confirmed, jan1Status,
   // jan1Hours, periodNote, scopeNote, official source URL,
   // checkedDate].
-  var HOLIDAY_CHECKED = "2026-12-12";
-  var HOLIDAY = {"12234":[1,"open","食品売場 9:00～22:00／その他売場 9:00～21:00","12/31 食品売場8:00〜22:00・その他9:00〜21:00／1/1 食品売場9:00〜22:00・その他9:00〜21:00（イオン北海道公式一覧で訂正）","この店舗の直営売場（専門店は別）","https://www.aeon-hokkaido.jp/time/","2026-12-12"],"279389":[1,"closed",null,"12/31 9:00〜18:00／1/1 休業／1/2 休業／1/3 10:00〜通常閉店","全店共通の案内（1/1・1/2は全店休業）","https://www.sapporo.coop/information/news/2026/6234.html","2026-12-11"],"13332":[1,"closed",null,"12/31 9:00〜18:00／1/1 休業／1/2 休業／1/3 10:00〜通常閉店","全店共通の案内（1/1・1/2は全店休業）","https://www.sapporo.coop/information/news/2026/6234.html","2026-12-11"],"71907":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"13324":[1,"closed",null,"12/31 9:00〜18:00／1/1 休業／1/2 休業／1/3 10:00〜通常閉店","全店共通の案内（1/1・1/2は全店休業）","https://www.sapporo.coop/information/news/2026/6234.html","2026-12-11"],"188075":[1,"open","10:00〜19:00","12/31 8:00〜20:00／1/1 10:00〜19:00／1/2・1/3は公式一覧に個別記載なし","この店舗の案内（イオン北海道公式一覧）","https://www.aeon-hokkaido.jp/time/","2026-12-12"],"314669":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"277957":[1,"open","10:00〜19:00","12/31 9:00〜20:00／1/1 10:00〜19:00／1/2・1/3は公式一覧に個別記載なし","この店舗の案内（イオン北海道公式一覧）","https://www.aeon-hokkaido.jp/time/","2026-12-12"],"188077":[1,"open","10:00〜19:00","12/31 8:00〜20:00／1/1 10:00〜19:00／1/2・1/3は公式一覧に個別記載なし","この店舗の案内（イオン北海道公式一覧）","https://www.aeon-hokkaido.jp/time/","2026-12-12"],"71900":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"188076":[1,"open","10:00〜19:00","12/31 8:00〜20:00／1/1 10:00〜19:00／1/2・1/3は公式一覧に個別記載なし","この店舗の案内（イオン北海道公式一覧）","https://www.aeon-hokkaido.jp/time/","2026-12-12"],"4483":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"13633":[1,"open","10:00〜19:00","12/31 8:00〜20:00／1/1 10:00〜19:00／1/2・1/3は公式一覧に個別記載なし","この店舗の案内（イオン北海道公式一覧）","https://www.aeon-hokkaido.jp/time/","2026-12-12"],"4481":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"4482":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"13653":[1,"open","10:00〜19:00","12/31 8:00〜20:00／1/1 10:00〜19:00／1/2・1/3は公式一覧に個別記載なし","この店舗の案内（イオン北海道公式一覧）","https://www.aeon-hokkaido.jp/time/","2026-12-12"],"13325":[1,"closed",null,"12/31 10:00〜18:00／1/1 休業／1/2 休業／1/3 10:00〜通常閉店","全店共通の案内（1/1・1/2は全店休業）。栄町店は12/31が10:00～18:00の例外店舗","https://www.sapporo.coop/information/news/2026/6234.html","2026-12-11"],"263576":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"13654":[1,"open","10:00〜19:00","12/31 8:00〜20:00／1/1 10:00〜19:00／1/2・1/3は公式一覧に個別記載なし","この店舗の案内（イオン北海道公式一覧）","https://www.aeon-hokkaido.jp/time/","2026-12-12"],"371210":[1,"closed",null,"1/1・1/2 休業（年末年始は営業時間変更。12/31・1/3の具体時間は公式店舗ページに記載なし）","この店舗の案内（運営会社公式店舗ページ）","https://ryochi-group.co.jp/shop-list/%E7%94%9F%E9%AE%AE%EF%BC%86%E6%A5%AD%E5%8B%99%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC%E3%80%80%E6%9F%B3%E7%94%BAHA%E3%83%BBRERU%E3%82%BF%E3%82%A6%E3%83%B3%E5%BA%97/","2026-12-12"],"5302":[0,"unknown",null,"通常営業時間 9:00～0:00・定休日なし。年末年始の特別営業は未確認","公式店舗ページに年末年始の特別案内なし（通常時間・定休日なしのみ確認）","https://www.donki.com/store/shop_detail.php?shop_id=236","2026-12-11"],"75595":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"290815":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"74652":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"366764":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"75373":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"75349":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"42488":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"290814":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"284593":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"20329":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"193235":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"75213":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"74709":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"75025":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"74807":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"75250":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"74828":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"75472":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"75351":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"20343":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"74799":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"25525":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"78215":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"29672":[1,"closed",null,"12/31 通常開店〜18:00／1/1 休業／1/2 10:00〜18:00／1/3 10:00〜18:00","この店舗の案内（通常営業時間 9:30～20:00）","https://www.dcm-hc.co.jp/feature/nybh_2027/pdf/DCM_nybh2026-2027_01.pdf","2026-12-11"],"29730":[1,"closed",null,"12/31 通常開店〜18:00／1/1 休業／1/2 10:00〜18:00／1/3 10:00〜18:00","この店舗の案内（通常営業時間 9:30～20:00）","https://www.dcm-hc.co.jp/feature/nybh_2027/pdf/DCM_nybh2026-2027_01.pdf","2026-12-11"],"29739":[1,"closed",null,"12/31 通常開店〜18:00／1/1 休業／1/2 10:00〜18:00／1/3 10:00〜18:00","この店舗の案内（通常営業時間 9:30～20:00）","https://www.dcm-hc.co.jp/feature/nybh_2027/pdf/DCM_nybh2026-2027_01.pdf","2026-12-11"],"29742":[1,"closed",null,"12/31 通常開店〜18:00／1/1 休業／1/2 休業／1/3 休業","この店舗の案内（通常営業時間 9:30～19:00）","https://www.dcm-hc.co.jp/feature/nybh_2027/pdf/DCM_nybh2026-2027_01.pdf","2026-12-11"],"28314":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"28552":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"57422":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"28062":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"237380":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"91310":[1,"open","9:00〜21:00","12/31 通常開店〜21:00／1/1 9:00〜21:00／1/2 9:00〜21:00／1/3 8:00〜21:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22298","2026-12-11"],"91291":[1,"open","9:00〜21:00","12/31 通常開店〜21:00／1/1 9:00〜21:00／1/2 8:00〜21:00／1/3 8:00〜通常閉店","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21331","2026-12-11"],"91295":[1,"open","9:00〜19:00","12/31 通常開店〜21:00／1/1 9:00〜19:00／1/2 9:00〜21:00／1/3 8:00〜21:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21729","2026-12-11"],"91316":[1,"open","9:00〜20:00","12/31 通常開店〜21:00／1/1 9:00〜20:00／1/2 8:00〜22:00／1/3 8:00〜通常閉店","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22154","2026-12-11"],"91312":[1,"open","9:00〜21:00","12/31 通常開店〜21:00／1/1 9:00〜21:00／1/2 9:00〜21:00／1/3 8:00〜21:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21115","2026-12-11"],"91315":[1,"open","9:00〜21:00","12/31 通常開店〜19:00／1/1 9:00〜21:00／1/2 9:00〜21:00／1/3 8:00〜21:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22301","2026-12-11"],"91285":[1,"open","9:00〜15:00","12/31 通常開店〜21:00／1/1 9:00〜15:00／1/2 9:00〜18:00／1/3 9:00〜21:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22207","2026-12-11"],"91280":[1,"closed",null,"12/31 9:00〜18:00／1/1 休業／1/2 9:00〜18:00／1/3 9:00〜18:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21902","2026-12-11"],"91301":[1,"open","9:00〜21:00","12/31 通常開店〜21:00／1/1 9:00〜21:00／1/2 9:00〜21:00／1/3 8:00〜21:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22164","2026-12-11"],"91286":[1,"open","9:00〜21:00","12/31 通常開店〜20:00／1/1 9:00〜21:00／1/2 7:00〜21:00／1/3 7:00〜通常閉店","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22165","2026-12-11"],"91298":[1,"open","9:00〜21:00","12/31 通常開店〜19:00／1/1 9:00〜21:00／1/2 9:00〜21:00／1/3 7:00〜通常閉店","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21615","2026-12-11"],"91307":[1,"closed",null,"12/31 通常開店〜19:00／1/1 休業／1/2 9:00〜18:00／1/3 8:00〜18:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21571","2026-12-11"],"91313":[1,"open","7:00〜22:00","12/31 通常開店〜22:00／1/1 7:00〜22:00／1/2 7:00〜22:00／1/3 7:00〜通常閉店","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21400","2026-12-11"],"91278":[1,"open","9:00〜19:00","12/31 通常開店〜19:00／1/1 9:00〜19:00／1/2 8:00〜18:00／1/3 8:00〜21:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21928","2026-12-11"],"91282":[1,"closed",null,"12/31 通常開店〜18:00／1/1 休業／1/2 休業／1/3 休業","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22127","2026-12-11"],"91292":[1,"closed",null,"12/31 通常開店〜19:00／1/1 休業／1/2 9:00〜18:00／1/3 8:00〜20:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21585","2026-12-11"],"91300":[1,"closed",null,"12/31 休業／1/1 休業／1/2 休業／1/3 休業","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22031","2026-12-11"],"193331":[1,"open","9:00〜19:00","12/31 通常開店〜22:00／1/1 9:00〜19:00／1/2 9:00〜21:00／1/3 8:00〜21:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21305","2026-12-11"],"279044":[1,"open","9:00〜19:00","12/31 通常開店〜21:00／1/1 9:00〜19:00／1/2 9:00〜21:00／1/3 8:00〜通常閉店","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22450","2026-12-11"],"91283":[1,"open","9:00〜21:00","12/31 通常開店〜21:00／1/1 9:00〜21:00／1/2 8:00〜22:00／1/3 6:00〜通常閉店","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22161","2026-12-11"],"91299":[1,"open","10:00〜21:00","12/31 通常開店〜21:00／1/1 10:00〜21:00／1/2 9:00〜21:00／1/3 9:00〜21:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21277","2026-12-11"],"91302":[1,"closed",null,"12/31 通常開店〜19:00／1/1 休業／1/2 9:00〜18:00／1/3 8:00〜18:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22209","2026-12-11"],"91309":[1,"open","9:00〜19:00","12/31 通常開店〜21:00／1/1 9:00〜19:00／1/2 9:00〜21:00／1/3 8:00〜通常閉店","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21228","2026-12-11"],"91279":[1,"closed",null,"12/31 9:00〜18:00／1/1 休業／1/2 9:00〜18:00／1/3 9:00〜18:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21358","2026-12-11"],"91281":[1,"closed",null,"12/31 通常開店〜19:00／1/1 休業／1/2 9:00〜18:00／1/3 8:00〜18:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22032","2026-12-11"],"91284":[1,"closed",null,"12/31 通常開店〜21:00／1/1 休業／1/2 9:00〜18:00／1/3 8:00〜通常閉店","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22017","2026-12-11"],"91289":[1,"closed",null,"12/31 休業／1/1 休業／1/2 休業／1/3 休業","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22104","2026-12-11"],"91290":[1,"open","9:00〜18:00","12/31 通常開店〜18:00／1/1 9:00〜18:00／1/2 9:00〜18:00／1/3 9:00〜21:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21932","2026-12-11"],"91293":[1,"closed",null,"12/31 休業／1/1 休業／1/2 休業／1/3 休業","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22143","2026-12-11"],"91294":[1,"closed",null,"12/31 休業／1/1 休業／1/2 休業／1/3 休業","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22264","2026-12-11"],"91296":[1,"open","9:00〜22:00","12/31 通常開店〜22:00／1/1 9:00〜22:00／1/2 9:00〜22:00／1/3 8:00〜通常閉店","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22206","2026-12-11"],"91303":[1,"open","9:00〜21:00","12/31 通常開店〜21:00／1/1 9:00〜21:00／1/2 9:00〜21:00／1/3 8:00〜通常閉店","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21439","2026-12-11"],"91304":[1,"open","9:00〜19:00","12/31 通常開店〜21:00／1/1 9:00〜19:00／1/2 9:00〜21:00／1/3 8:00〜通常閉店","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21165","2026-12-11"],"91305":[1,"open","9:00〜21:00","12/31 通常開店〜21:00／1/1 9:00〜21:00／1/2 8:00〜21:00／1/3 8:00〜通常閉店","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22128","2026-12-11"],"91306":[1,"open","9:00〜22:00","12/31 通常開店〜21:00／1/1 9:00〜22:00／1/2 7:00〜22:00／1/3 通常営業","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21376","2026-12-11"],"91308":[1,"closed",null,"12/31 通常開店〜19:00／1/1 休業／1/2 9:00〜18:00／1/3 8:00〜18:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22166","2026-12-11"],"91311":[1,"open","9:00〜21:00","12/31 通常開店〜22:00／1/1 9:00〜21:00／1/2 7:00〜21:00／1/3 7:00〜通常閉店","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21204","2026-12-11"],"193332":[1,"open","8:00〜21:00","12/31 通常開店〜21:00／1/1 8:00〜21:00／1/2 7:00〜21:00／1/3 7:00〜21:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21493","2026-12-11"],"193397":[1,"open","9:00〜19:00","12/31 通常開店〜21:00／1/1 9:00〜19:00／1/2 9:00〜21:00／1/3 8:00〜21:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22434","2026-12-11"],"81004":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"81005":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"88531":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"86914":[1,"closed",null,"12/31 10:00〜18:00／1/1 店休日／1/2・1/3 個別記載なし（通常営業時間 土日10:00〜20:00）","この店舗の案内（公式店舗ページの変則営業日・店休日欄）","https://map.uniqlo.com/jp/ja/detail/10101728","2026-12-12"],"88163":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"73663":[1,"closed",null,"12/31 休業／1/1 休業／1/2 休業／1/3 休業（定休日）","この店舗の案内（公式店舗ページの定休日欄）","https://www.workman.co.jp/store/workmanplus%e8%8b%ab%e5%b0%8f%e7%89%a7%e6%98%8e%e9%87%8e%e3%83%90%e3%82%a4%e3%83%91%e3%82%b9%e5%ba%97","2026-12-12"],"127406":[1,"closed",null,"12/31 10:00〜17:00／1/1 休業／1/2 休業／1/3 10:00〜19:00","この店舗の案内（公式店舗ページの営業カレンダー）","https://www.yellowhat.jp/yellowhat/store/store_information?store_code=0183","2026-12-12"],"127405":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"177842":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"367949":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"]};
+  var HOLIDAY_CHECKED = "2026-12-13";
+  var HOLIDAY = {"12234":[1,"open","食品売場 9:00～22:00／その他売場 9:00～21:00","12/31 食品売場8:00〜22:00・その他9:00〜21:00／1/1 食品売場9:00〜22:00・その他9:00〜21:00（イオン北海道公式一覧で訂正）","この店舗の直営売場（専門店は別）","https://www.aeon-hokkaido.jp/time/","2026-12-12"],"279389":[1,"closed",null,"12/31 9:00〜18:00／1/1 休業／1/2 休業／1/3 10:00〜通常閉店","全店共通の案内（1/1・1/2は全店休業）","https://www.sapporo.coop/information/news/2026/6234.html","2026-12-11"],"13332":[1,"closed",null,"12/31 9:00〜18:00／1/1 休業／1/2 休業／1/3 10:00〜通常閉店","全店共通の案内（1/1・1/2は全店休業）","https://www.sapporo.coop/information/news/2026/6234.html","2026-12-11"],"71907":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"13324":[1,"closed",null,"12/31 9:00〜18:00／1/1 休業／1/2 休業／1/3 10:00〜通常閉店","全店共通の案内（1/1・1/2は全店休業）","https://www.sapporo.coop/information/news/2026/6234.html","2026-12-11"],"188075":[1,"open","10:00〜19:00","12/31 8:00〜20:00／1/1 10:00〜19:00／1/2・1/3は公式一覧に個別記載なし","この店舗の案内（イオン北海道公式一覧）","https://www.aeon-hokkaido.jp/time/","2026-12-12"],"314669":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"277957":[1,"open","10:00〜19:00","12/31 9:00〜20:00／1/1 10:00〜19:00／1/2・1/3は公式一覧に個別記載なし","この店舗の案内（イオン北海道公式一覧）","https://www.aeon-hokkaido.jp/time/","2026-12-12"],"188077":[1,"open","10:00〜19:00","12/31 8:00〜20:00／1/1 10:00〜19:00／1/2・1/3は公式一覧に個別記載なし","この店舗の案内（イオン北海道公式一覧）","https://www.aeon-hokkaido.jp/time/","2026-12-12"],"71900":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"188076":[1,"open","10:00〜19:00","12/31 8:00〜20:00／1/1 10:00〜19:00／1/2・1/3は公式一覧に個別記載なし","この店舗の案内（イオン北海道公式一覧）","https://www.aeon-hokkaido.jp/time/","2026-12-12"],"4483":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"13633":[1,"open","10:00〜19:00","12/31 8:00〜20:00／1/1 10:00〜19:00／1/2・1/3は公式一覧に個別記載なし","この店舗の案内（イオン北海道公式一覧）","https://www.aeon-hokkaido.jp/time/","2026-12-12"],"4481":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"4482":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"13653":[1,"open","10:00〜19:00","12/31 8:00〜20:00／1/1 10:00〜19:00／1/2・1/3は公式一覧に個別記載なし","この店舗の案内（イオン北海道公式一覧）","https://www.aeon-hokkaido.jp/time/","2026-12-12"],"13325":[1,"closed",null,"12/31 10:00〜18:00／1/1 休業／1/2 休業／1/3 10:00〜通常閉店","全店共通の案内（1/1・1/2は全店休業）。栄町店は12/31が10:00～18:00の例外店舗","https://www.sapporo.coop/information/news/2026/6234.html","2026-12-11"],"263576":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"13654":[1,"open","10:00〜19:00","12/31 8:00〜20:00／1/1 10:00〜19:00／1/2・1/3は公式一覧に個別記載なし","この店舗の案内（イオン北海道公式一覧）","https://www.aeon-hokkaido.jp/time/","2026-12-12"],"371210":[1,"closed",null,"1/1・1/2 休業（年末年始は営業時間変更。12/31・1/3の具体時間は公式店舗ページに記載なし）","この店舗の案内（運営会社公式店舗ページ）","https://ryochi-group.co.jp/shop-list/%E7%94%9F%E9%AE%AE%EF%BC%86%E6%A5%AD%E5%8B%99%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC%E3%80%80%E6%9F%B3%E7%94%BAHA%E3%83%BBRERU%E3%82%BF%E3%82%A6%E3%83%B3%E5%BA%97/","2026-12-12"],"5302":[0,"unknown",null,"通常営業時間 9:00～0:00・定休日なし。年末年始の特別営業は未確認","公式店舗ページに年末年始の特別案内なし（通常時間・定休日なしのみ確認）","https://www.donki.com/store/shop_detail.php?shop_id=236","2026-12-11"],"75595":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"290815":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"74652":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"366764":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"75373":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"75349":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"42488":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"290814":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"284593":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"20329":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"193235":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"75213":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"74709":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"75025":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"74807":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"75250":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"74828":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"75472":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"75351":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"20343":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"74799":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"25525":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"78215":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"29672":[1,"closed",null,"12/31 通常開店〜18:00／1/1 休業／1/2 10:00〜18:00／1/3 10:00〜18:00","この店舗の案内（通常営業時間 9:30～20:00）","https://www.dcm-hc.co.jp/feature/nybh_2027/pdf/DCM_nybh2026-2027_01.pdf","2026-12-11"],"29730":[1,"closed",null,"12/31 通常開店〜18:00／1/1 休業／1/2 10:00〜18:00／1/3 10:00〜18:00","この店舗の案内（通常営業時間 9:30～20:00）","https://www.dcm-hc.co.jp/feature/nybh_2027/pdf/DCM_nybh2026-2027_01.pdf","2026-12-11"],"29739":[1,"closed",null,"12/31 通常開店〜18:00／1/1 休業／1/2 10:00〜18:00／1/3 10:00〜18:00","この店舗の案内（通常営業時間 9:30～20:00）","https://www.dcm-hc.co.jp/feature/nybh_2027/pdf/DCM_nybh2026-2027_01.pdf","2026-12-11"],"29742":[1,"closed",null,"12/31 通常開店〜18:00／1/1 休業／1/2 休業／1/3 休業","この店舗の案内（通常営業時間 9:30～19:00）","https://www.dcm-hc.co.jp/feature/nybh_2027/pdf/DCM_nybh2026-2027_01.pdf","2026-12-11"],"28314":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"28552":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"57422":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"28062":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"237380":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"91310":[1,"open","9:00〜21:00","12/31 通常開店〜21:00／1/1 9:00〜21:00／1/2 9:00〜21:00／1/3 8:00〜21:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22298","2026-12-11"],"91291":[1,"open","9:00〜21:00","12/31 通常開店〜21:00／1/1 9:00〜21:00／1/2 8:00〜21:00／1/3 8:00〜通常閉店","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21331","2026-12-11"],"91295":[1,"open","9:00〜19:00","12/31 通常開店〜21:00／1/1 9:00〜19:00／1/2 9:00〜21:00／1/3 8:00〜21:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21729","2026-12-11"],"91316":[1,"open","9:00〜20:00","12/31 通常開店〜21:00／1/1 9:00〜20:00／1/2 8:00〜22:00／1/3 8:00〜通常閉店","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22154","2026-12-11"],"91312":[1,"open","9:00〜21:00","12/31 通常開店〜21:00／1/1 9:00〜21:00／1/2 9:00〜21:00／1/3 8:00〜21:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21115","2026-12-11"],"91315":[1,"open","9:00〜21:00","12/31 通常開店〜19:00／1/1 9:00〜21:00／1/2 9:00〜21:00／1/3 8:00〜21:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22301","2026-12-11"],"91285":[1,"open","9:00〜15:00","12/31 通常開店〜21:00／1/1 9:00〜15:00／1/2 9:00〜18:00／1/3 9:00〜21:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22207","2026-12-11"],"91280":[1,"closed",null,"12/31 9:00〜18:00／1/1 休業／1/2 9:00〜18:00／1/3 9:00〜18:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21902","2026-12-11"],"91301":[1,"open","9:00〜21:00","12/31 通常開店〜21:00／1/1 9:00〜21:00／1/2 9:00〜21:00／1/3 8:00〜21:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22164","2026-12-11"],"91286":[1,"open","9:00〜21:00","12/31 通常開店〜20:00／1/1 9:00〜21:00／1/2 7:00〜21:00／1/3 7:00〜通常閉店","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22165","2026-12-11"],"91298":[1,"open","9:00〜21:00","12/31 通常開店〜19:00／1/1 9:00〜21:00／1/2 9:00〜21:00／1/3 7:00〜通常閉店","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21615","2026-12-11"],"91307":[1,"closed",null,"12/31 通常開店〜19:00／1/1 休業／1/2 9:00〜18:00／1/3 8:00〜18:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21571","2026-12-11"],"91313":[1,"open","7:00〜22:00","12/31 通常開店〜22:00／1/1 7:00〜22:00／1/2 7:00〜22:00／1/3 7:00〜通常閉店","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21400","2026-12-11"],"91278":[1,"open","9:00〜19:00","12/31 通常開店〜19:00／1/1 9:00〜19:00／1/2 8:00〜18:00／1/3 8:00〜21:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21928","2026-12-11"],"91282":[1,"closed",null,"12/31 通常開店〜18:00／1/1 休業／1/2 休業／1/3 休業","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22127","2026-12-11"],"91292":[1,"closed",null,"12/31 通常開店〜19:00／1/1 休業／1/2 9:00〜18:00／1/3 8:00〜20:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21585","2026-12-11"],"91300":[1,"closed",null,"12/31 休業／1/1 休業／1/2 休業／1/3 休業","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22031","2026-12-11"],"193331":[1,"open","9:00〜19:00","12/31 通常開店〜22:00／1/1 9:00〜19:00／1/2 9:00〜21:00／1/3 8:00〜21:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21305","2026-12-11"],"279044":[1,"open","9:00〜19:00","12/31 通常開店〜21:00／1/1 9:00〜19:00／1/2 9:00〜21:00／1/3 8:00〜通常閉店","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22450","2026-12-11"],"91283":[1,"open","9:00〜21:00","12/31 通常開店〜21:00／1/1 9:00〜21:00／1/2 8:00〜22:00／1/3 6:00〜通常閉店","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22161","2026-12-11"],"91299":[1,"open","10:00〜21:00","12/31 通常開店〜21:00／1/1 10:00〜21:00／1/2 9:00〜21:00／1/3 9:00〜21:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21277","2026-12-11"],"91302":[1,"closed",null,"12/31 通常開店〜19:00／1/1 休業／1/2 9:00〜18:00／1/3 8:00〜18:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22209","2026-12-11"],"91309":[1,"open","9:00〜19:00","12/31 通常開店〜21:00／1/1 9:00〜19:00／1/2 9:00〜21:00／1/3 8:00〜通常閉店","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21228","2026-12-11"],"91279":[1,"closed",null,"12/31 9:00〜18:00／1/1 休業／1/2 9:00〜18:00／1/3 9:00〜18:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21358","2026-12-11"],"91281":[1,"closed",null,"12/31 通常開店〜19:00／1/1 休業／1/2 9:00〜18:00／1/3 8:00〜18:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22032","2026-12-11"],"91284":[1,"closed",null,"12/31 通常開店〜21:00／1/1 休業／1/2 9:00〜18:00／1/3 8:00〜通常閉店","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22017","2026-12-11"],"91289":[1,"closed",null,"12/31 休業／1/1 休業／1/2 休業／1/3 休業","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22104","2026-12-11"],"91290":[1,"open","9:00〜18:00","12/31 通常開店〜18:00／1/1 9:00〜18:00／1/2 9:00〜18:00／1/3 9:00〜21:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21932","2026-12-11"],"91293":[1,"closed",null,"12/31 休業／1/1 休業／1/2 休業／1/3 休業","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22143","2026-12-11"],"91294":[1,"closed",null,"12/31 休業／1/1 休業／1/2 休業／1/3 休業","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22264","2026-12-11"],"91296":[1,"open","9:00〜22:00","12/31 通常開店〜22:00／1/1 9:00〜22:00／1/2 9:00〜22:00／1/3 8:00〜通常閉店","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22206","2026-12-11"],"91303":[1,"open","9:00〜21:00","12/31 通常開店〜21:00／1/1 9:00〜21:00／1/2 9:00〜21:00／1/3 8:00〜通常閉店","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21439","2026-12-11"],"91304":[1,"open","9:00〜19:00","12/31 通常開店〜21:00／1/1 9:00〜19:00／1/2 9:00〜21:00／1/3 8:00〜通常閉店","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21165","2026-12-11"],"91305":[1,"open","9:00〜21:00","12/31 通常開店〜21:00／1/1 9:00〜21:00／1/2 8:00〜21:00／1/3 8:00〜通常閉店","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22128","2026-12-11"],"91306":[1,"open","9:00〜22:00","12/31 通常開店〜21:00／1/1 9:00〜22:00／1/2 7:00〜22:00／1/3 通常営業","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21376","2026-12-11"],"91308":[1,"closed",null,"12/31 通常開店〜19:00／1/1 休業／1/2 9:00〜18:00／1/3 8:00〜18:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22166","2026-12-11"],"91311":[1,"open","9:00〜21:00","12/31 通常開店〜22:00／1/1 9:00〜21:00／1/2 7:00〜21:00／1/3 7:00〜通常閉店","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21204","2026-12-11"],"193332":[1,"open","8:00〜21:00","12/31 通常開店〜21:00／1/1 8:00〜21:00／1/2 7:00〜21:00／1/3 7:00〜21:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=21493","2026-12-11"],"193397":[1,"open","9:00〜19:00","12/31 通常開店〜21:00／1/1 9:00〜19:00／1/2 9:00〜21:00／1/3 8:00〜21:00","この店舗の案内","https://store.seicomart.co.jp/detail.php?nbr=22434","2026-12-11"],"81004":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"81005":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"88531":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"86914":[1,"closed",null,"12/31 10:00〜18:00／1/1 店休日／1/2・1/3 個別記載なし（通常営業時間 土日10:00〜20:00）","この店舗の案内（公式店舗ページの変則営業日・店休日欄）","https://map.uniqlo.com/jp/ja/detail/10101728","2026-12-12"],"88163":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"73663":[1,"closed",null,"12/31 休業／1/1 休業／1/2 休業／1/3 休業（定休日）","この店舗の案内（公式店舗ページの定休日欄）","https://www.workman.co.jp/store/workmanplus%e8%8b%ab%e5%b0%8f%e7%89%a7%e6%98%8e%e9%87%8e%e3%83%90%e3%82%a4%e3%83%91%e3%82%b9%e5%ba%97","2026-12-12"],"127406":[1,"closed",null,"12/31 10:00〜17:00／1/1 休業／1/2 休業／1/3 10:00〜19:00","この店舗の案内（公式店舗ページの営業カレンダー）","https://www.yellowhat.jp/yellowhat/store/store_information?store_code=0183","2026-12-12"],"127405":[1,"closed",null,"12/31 10:00〜17:00／1/1 休業／1/2 休業／1/3 10:00〜19:00","この店舗の案内（イエローハット公式店舗ページ）","https://www.yellowhat.jp/yellowhat/store/store_information?store_code=0967","2026-12-13"],"177842":[0,"unknown",null,null,"公式サイトで年末年始（2026/12/31〜2027/1/3）の案内を確認できず",null,"2026-12-11"],"367949":[1,"closed",null,"12/31 10:00〜18:00／1/1 休業／1/2 休業／1/3 10:00〜18:00","PROX全店の案内（ジョイフルエーケー公式「年末年始営業時間のお知らせ」2026/12/10）","https://www.joyful-ak.com/ozhi-rase/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B","2026-12-13"]};
   function holidayOf(shop) { return HOLIDAY[shop.id] || [0, "unknown", null, null, null, null]; }
   function newYearHtml(shop) {
     var h = holidayOf(shop);
@@ -4860,11 +4950,19 @@ function searchProductsData(query) {
           pair[1] + ' <span class="n">' + count + "</span></button>";
       }).join("") + currentLocationButtonHtml();
 
-    var query = state.search.trim().toLowerCase();
+    var query = state.search.trim();
+    var searchTerms = shopSearchTerms(state.search);
+    // Shops the search text alone matches, ignoring the category / 本日まで /
+    // 1/1 chips: when the chips hide every match, the empty state can say so
+    // and offer to clear them instead of looking like the shop is missing.
+    var searchOnlyCount = searchTerms.length === 0
+      ? shops.length
+      : shops.filter(function (shop) { return shopMatchesSearch(shop, searchTerms); }).length;
+    var hasActiveFilters = state.category !== "all" || state.todayOnly || state.jan1Filter !== "all";
     var visible = shops.filter(function (shop) {
       if (state.category === "favorite" && !FAVORITES.has(shop.id)) return false;
       if (state.category !== "all" && state.category !== "favorite" && shop.category !== state.category) return false;
-      if (query && shop.name.toLowerCase().indexOf(query) === -1) return false;
+      if (!shopMatchesSearch(shop, searchTerms)) return false;
       if (state.jan1Filter !== "all" && holidayOf(shop)[1] !== state.jan1Filter) return false;
       return true;
     }).map(function (shop) {
@@ -4881,9 +4979,21 @@ function searchProductsData(query) {
     if (shops.length === 0) {
       body = '<p class="empty">この時点のチラシはすべて期間が終わりました。<br>最新のチラシは下の出典リンクからご確認ください。</p>';
     } else if (visible.length === 0) {
-      body = '<p class="empty">' + (state.category === "favorite" && !query
+      body = '<div class="empty"><p style="margin:0">' + (state.category === "favorite" && !query
         ? "お気に入りはまだありません。お店の☆をタップすると上に固定できます。"
-        : "条件に合うチラシがありません。") + "</p>";
+        : query && searchOnlyCount > 0
+          ? "「" + esc(query) + "」に合うお店は" + searchOnlyCount + "店舗ありますが、今の絞り込み（カテゴリ・本日まで・1/1など）で隠れています。"
+          : query
+            ? "「" + esc(query) + "」に合うお店が見つかりませんでした。ひらがなでも検索できます（例：つるは、いおん）。"
+            : "条件に合うチラシがありません。") + "</p>" +
+        '<div class="empty-actions">' +
+        (hasActiveFilters
+          ? '<button type="button" class="btn-fill" id="clear-flyer-filters" aria-label="カテゴリなどの絞り込みを解除して表示する">絞り込みを解除して表示</button>'
+          : "") +
+        (query
+          ? '<button type="button" class="btn-clear-search" id="clear-shop-search-empty" aria-label="お店名の検索をクリアしてすべて表示する">検索をクリア</button>'
+          : "") +
+        "</div></div>";
     } else if (grouped) {
       var favEntries = visible.filter(function (e) { return FAVORITES.has(e.shop.id); });
       var rest = visible.filter(function (e) { return !FAVORITES.has(e.shop.id); });
@@ -4908,11 +5018,13 @@ function searchProductsData(query) {
         sorted.map(function (e) { return shopCard(e.shop, e.leaflets); }).join("") + "</div>";
     }
 
-    panel.innerHTML =
-      '<div class="sticky">' +
-      '<label class="sr-only" for="shop-search">お店名で検索</label>' +
-      '<input id="shop-search" type="search" placeholder="お店名で検索（例：ツルハ、イオン）" value="' + esc(state.search) + '">' +
-      '<div class="chips" role="group" aria-label="カテゴリで絞り込む">' + chips + "</div></div>" + body +
+    var searchMeta = query
+      ? "「" + esc(query) + "」の検索結果 " + visible.length + "店舗" +
+        (hasActiveFilters && searchOnlyCount > visible.length
+          ? "（カテゴリなどの絞り込みを外すと" + searchOnlyCount + "店舗）"
+          : "")
+      : "";
+    var resultsHtml = body +
       (shops.length > 0
         ? '<details class="about fold-end"><summary>年末年始・店舗座標の確認状況</summary>' +
           '<p class="ny-summary"><strong>年末年始（2027年1月1日）</strong>：公式情報で確認済み ' +
@@ -4934,15 +5046,62 @@ function searchProductsData(query) {
           "。座標は各店の店舗ページの住所・地図情報から確認したもので、未確認のお店は推測で埋めず「座標未確認」と表示します。現在地は距離計算のためこの端末内でのみ使い、保存も外部送信もされません。</span></p></details>"
         : "");
 
-    var input = document.getElementById("shop-search");
-    input.addEventListener("input", function () {
-      state.search = input.value;
+    // The search input itself is never recreated while the flyer tab stays
+    // open: replacing it on every keystroke (the old behaviour) broke
+    // Japanese IME composition mid-typing. Only the chips, the result
+    // count, and the results below are re-rendered.
+    var existingInput = document.getElementById("shop-search");
+    if (existingInput && document.getElementById("flyer-results")) {
+      if (document.activeElement !== existingInput && existingInput.value !== state.search) {
+        existingInput.value = state.search;
+      }
+      document.getElementById("flyer-chips").innerHTML = chips;
+      document.getElementById("search-meta").innerHTML = searchMeta;
+      var clearBtn = document.getElementById("clear-shop-search");
+      if (clearBtn) clearBtn.hidden = !state.search;
+      document.getElementById("flyer-results").innerHTML = resultsHtml;
+    } else {
+      panel.innerHTML =
+        '<div class="sticky">' +
+        '<div class="searchrow">' +
+        '<label class="sr-only" for="shop-search">お店名で検索</label>' +
+        '<input id="shop-search" type="search" placeholder="お店名で検索（例：つるは、いおん、ドンキ）" enterkeyhint="search" autocomplete="off" value="' + esc(state.search) + '">' +
+        '<button type="button" class="btn-clear-search" id="clear-shop-search" aria-label="お店名の検索をクリアする"' +
+        (state.search ? "" : " hidden") + ">クリア</button>" +
+        "</div>" +
+        '<div class="chips" id="flyer-chips" role="group" aria-label="カテゴリで絞り込む">' + chips + "</div>" +
+        '<p class="search-meta" id="search-meta" aria-live="polite">' + searchMeta + "</p></div>" +
+        '<div id="flyer-results">' + resultsHtml + "</div>";
+      var input = document.getElementById("shop-search");
+      input.addEventListener("input", function () {
+        state.search = input.value;
+        saveUiState();
+        renderFlyers();
+      });
+      document.getElementById("clear-shop-search").addEventListener("click", function () {
+        state.search = "";
+        input.value = "";
+        saveUiState();
+        renderFlyers();
+        input.focus();
+      });
+    }
+
+    var clearFiltersBtn = document.getElementById("clear-flyer-filters");
+    if (clearFiltersBtn) clearFiltersBtn.addEventListener("click", function () {
+      state.category = "all";
+      state.todayOnly = false;
+      state.jan1Filter = "all";
       saveUiState();
-      var pos = input.selectionStart;
       renderFlyers();
-      var next = document.getElementById("shop-search");
-      next.focus();
-      try { next.setSelectionRange(pos, pos); } catch (e) {}
+    });
+    var clearSearchEmptyBtn = document.getElementById("clear-shop-search-empty");
+    if (clearSearchEmptyBtn) clearSearchEmptyBtn.addEventListener("click", function () {
+      state.search = "";
+      var searchInput = document.getElementById("shop-search");
+      if (searchInput) searchInput.value = "";
+      saveUiState();
+      renderFlyers();
     });
     panel.querySelectorAll("[data-cat]").forEach(function (btn) {
       btn.addEventListener("click", function () { state.category = btn.getAttribute("data-cat"); saveUiState(); renderFlyers(); });
