@@ -341,6 +341,11 @@
   .save-close{border:1px solid var(--line);background:transparent;color:var(--ink)}
   .save-hide{border:0;background:transparent;color:var(--sub);text-decoration:underline;text-underline-offset:3px}
   .save-thanks{margin-top:18px;text-align:center;font-size:.95rem;font-weight:700;color:var(--accent)}
+  .save-reopen{margin-top:14px;text-align:center}
+  .save-reopen button{
+    border:0;background:none;cursor:pointer;padding:8px 10px;
+    font-size:.95rem;font-weight:700;color:var(--accent);text-decoration:underline;
+  }
   /* 図解（実際の画面に似せた見本） */
   .save-step .step-body{flex:1;min-width:0}
   .illus{margin-top:9px;padding:12px;border-radius:14px;background:var(--bg)}
@@ -388,7 +393,7 @@
     <p class="sub">場面から選ぶ苫小牧生活ナビ</p>
     <span class="free">無料アプリ12件・すべて無料</span>
     
-    <time class="updated" datetime="2026-12-14T07:38+09:00">最終更新：2026年12月14日 07:38</time>
+    <time class="updated" datetime="2026-12-14T07:44+09:00">最終更新：2026年12月14日 07:44</time>
   </header>
 
   
@@ -746,7 +751,27 @@
     var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
     var saved = false;
     try { saved = window.localStorage.getItem(KEY) === "1"; } catch (e) { saved = false; }
-    if (standalone || saved) { box.hidden = true; return; }
+    var initialized = false;
+    function showReopen() {
+      var wrap = document.createElement("p");
+      wrap.className = "save-reopen";
+      var button = document.createElement("button");
+      button.type = "button";
+      button.textContent = "保存のしかたを見る";
+      button.addEventListener("click", function () {
+        try { window.localStorage.removeItem(KEY); } catch (e) { /* 消せなくても今回は表示する */ }
+        wrap.remove();
+        box.hidden = false;
+        box.open = true;
+        if (!initialized) init();
+      });
+      wrap.appendChild(button);
+      box.parentNode.insertBefore(wrap, box.nextSibling);
+    }
+    if (standalone || saved) { box.hidden = true; showReopen(); return; }
+    init();
+    function init() {
+    initialized = true;
 
     var ua = window.navigator.userAgent || "";
     var isIphone = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && window.navigator.maxTouchPoints > 1);
@@ -791,7 +816,9 @@
       thanks.textContent = "ありがとうございます。次からはホーム画面のアイコンから開けます。";
       box.parentNode.insertBefore(thanks, box);
       box.hidden = true;
+      showReopen();
     });
+    }
   })();
 </script>
 </body>
