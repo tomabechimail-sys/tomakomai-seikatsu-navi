@@ -1,0 +1,17 @@
+{
+  "name": "苫小牧生活ナビ 無料アプリ一覧",
+  "short_name": "苫小牧生活ナビ",
+  "start_url": ".",
+  "scope": ".",
+  "display": "browser",
+  "background_color": "#fdf8f1",
+  "theme_color": "#0e7c86",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
