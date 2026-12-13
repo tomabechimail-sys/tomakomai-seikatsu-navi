@@ -10,23 +10,27 @@
 :root{--bg:#fff1f2;--surface:#fff;--alt:#ffe4e6;--text:#4a1520;--dim:#7c3f4d;--border:#fecdd3;--accent:#fb7185;--accent-strong:#be123c;--on:#500724;--amber:#b45309;--coral:#dc2626;--pink:#e11d48;--yellow:#facc15;--yellow-soft:#fef9c3}
 @media(prefers-color-scheme:dark){:root{--bg:#2a1218;--surface:#3a1a22;--alt:#4c2430;--text:#fff1f2;--dim:#fecdd3;--border:#7f2d3f;--accent:#fb7185;--accent-strong:#fda4af;--on:#500724;--amber:#fde68a;--coral:#f87171;--pink:#fda4af;--yellow:#facc15;--yellow-soft:#713f12}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-main{max-width:780px;margin:0 auto;padding:18px 14px 44px}
-h1{font-size:25px;line-height:1.35;margin:8px 0 6px}h2{font-size:17px;margin:0 0 8px}h3{font-size:16px;margin:0}
-.city-badge{display:inline-block;background:var(--yellow);color:#500724;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:800;letter-spacing:.08em}
+main{max-width:780px;margin:0 auto;padding:14px 14px 44px}
+h1{font-size:21px;line-height:1.35;margin:0}h2{font-size:17px;margin:0 0 8px}h3{font-size:16px;margin:0}
 a{color:var(--accent-strong)}
 :focus-visible{outline:3px solid var(--accent-strong);outline-offset:2px}
-.sub{color:var(--dim);font-size:14px;line-height:1.6;margin:0}
-.notice{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.65;margin-top:14px}
-.notice{border-top:4px solid var(--accent)}
-.notice b{color:var(--accent-strong)}
+.topmeta{color:var(--dim);font-size:13px;line-height:1.55;margin:3px 0 0}
+.topmeta b{color:var(--accent-strong)}
+.safetybar{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;border:1px solid var(--coral);background:var(--surface);color:var(--coral);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;line-height:1.5;text-align:left}
+.safetybar .go{margin-left:auto;flex-shrink:0;text-decoration:underline;background:none;border:0;padding:6px 2px;min-height:36px;color:inherit;font-weight:700}
+.safetybar a{color:inherit}
+.tellink{font-weight:700;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+a[href^="tel:"]{touch-action:manipulation}
+.safetybar[hidden]{display:none}
+.viewtitle{font-size:19px;margin:16px 0 0}
 .updated{margin:0 0 8px;font-size:14px}.updated b{color:var(--accent-strong)}
-nav.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:16px}
+nav.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
 @media(min-width:640px){nav.tabs{grid-template-columns:repeat(6,1fr)}}
 button,select,input{font:inherit;color:inherit}button{cursor:pointer}
 .tab{min-height:48px;border:1px solid var(--border);background:var(--surface);border-radius:14px;font-weight:700;font-size:14px;padding:8px 2px}
 .tab[aria-pressed="true"]{background:var(--accent);color:var(--on);border-color:var(--accent);box-shadow:inset 0 -4px 0 var(--yellow)}
 .tab.em[aria-pressed="true"]{background:var(--coral);border-color:var(--coral);color:#fff}
-section{margin-top:20px}.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:15px;margin-top:12px}
+section{margin-top:12px}.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:15px;margin-top:12px}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
 .chip{min-height:38px;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600}
 .chip[aria-pressed="true"]{background:var(--accent);color:var(--on);border-color:var(--accent)}
@@ -59,24 +63,42 @@ dl div{margin-top:3px;overflow-wrap:anywhere}
 .warn{color:var(--amber);font-weight:700}
 ul.plain{list-style:none;padding:0;margin:0}
 .linklike{background:none;border:0;padding:6px 0;text-align:left;font-weight:700;font-size:15px;min-height:36px}
-footer{margin-top:34px;font-size:13px;color:var(--dim);line-height:1.8;border-top:1px solid var(--border);padding-top:16px}
+footer{margin-top:34px}
+details.about{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:4px 15px}
+details.about summary{cursor:pointer;font-weight:700;font-size:15px;padding:12px 0;min-height:48px;display:flex;align-items:center}
+.about-body{font-size:13px;color:var(--dim);line-height:1.8;padding-bottom:12px}
+.about-body b{color:var(--accent-strong)}
+.about-body p{margin:0 0 10px}
 .stepnum{display:inline-flex;width:30px;height:30px;border-radius:999px;background:var(--yellow);color:#500724;align-items:center;justify-content:center;font-weight:800;margin-right:8px}
 </style>
 </head>
 <body><div id="seikatsu-navi-back" style="position:fixed;top:0;left:0;right:0;height:44px;background:#0e7c86;color:#fff;z-index:99999;display:flex;align-items:center;padding:0 14px;font-family:sans-serif"><a href="./" style="color:#fff;text-decoration:none;font-weight:bold;font-size:15px">← 一覧に戻る</a></div><style>body{padding-top:44px !important}</style>
 <main>
-<span class="city-badge">苫小牧</span>
-<h1 id="title"></h1>
-<p class="sub" id="subtitle"></p>
-<div class="notice"><p class="updated"><b>最終更新：2026年12月12日 20:19</b>（ページ更新）／データ時点：2026年12月12日（時刻未確認のため日付のみ）・全345件</p><b>共有用ページです。</b>掲載データは <b>2026年12月12日時点・全345件</b>（元アプリと同件数）で固定表示しています。この共有用ページは自動更新されません（再共有されるまで同じ内容です）。ホーム画面ウィジェットもありません。町名・給食の選択（献立・学校）・お気に入り・登録した子どものニックネームと生年月日（期限リマインダー用）は、この端末内に保存されます。外部には送信されません。現在地は距離計算のためこの端末内でのみ使います。次回も同じ端末・同じブラウザで開くと復元されます（別の端末・ブラウザや開き方が違う場合は引き継がれません）。未確認の情報は推測で埋めず「未確認」と表示します。利用前に電話・公式サイトでご確認ください。<p id="storageStatus" role="status" style="margin:8px 0 0"></p><div class="actions"><button class="btn" id="clearSavedBtn" data-act="clearSaved">保存した設定をすべて消す</button></div><p style="margin:8px 0 0">保存した設定を消すには上のボタンを押してください（子どもの登録は期限画面で個別にも削除できます）。ブラウザのサイトデータを削除しても消えます。</p></div>
+
+<h1>苫小牧市 子育て生活ナビ（共有用）</h1>
+<p class="topmeta">全345件（共有用・固定データ）　<b>最終更新：2026年12月13日 19:09</b>／データ時点：2026年12月12日　<small>2026/12/13 電話リンク修正版</small></p>
+<div class="safetybar" id="safetyBar"><span>緊急時は<a class="tellink" href="tel:119" target="_blank" rel="noopener" aria-label="119番に電話する">119番</a>・小児救急 <a class="tellink" href="tel:%238000" target="_blank" rel="noopener" aria-label="#8000に電話する">#8000</a>。申請期限は公式で確認</span><button type="button" class="go" data-act="view" data-v="emergency" aria-label="緊急・相談窓口を見る">緊急・相談へ</button></div>
 <nav class="tabs" id="tabs" aria-label="表示切り替え"></nav>
+<h2 class="viewtitle" id="viewTitle"></h2>
 <div id="app"></div>
 <footer>
-<p>緊急時は迷わず119番へ。掲載内容は各施設・苫小牧市の公式情報をもとに2026年12月12日時点で確認したものです。営業時間・空き状況・料金・申込期限は変わることがあります。</p>
-<p><b>最終更新：2026年12月12日 20:19</b>（ページ更新）／データ時点：2026年12月12日（時刻未確認のため日付のみ）。この共有用ページは自動更新されません。</p>
+<details class="about">
+<summary>このアプリについて・更新と出典</summary>
+<div class="about-body">
+<p>苫小牧市の保育・学童・児童館・小児科・授乳室・一時預かり・遊び場（プール・スケート含む）・習い事・給食・イベント・療育・子ども食堂・産婦人科・買い物（全345件・2026年12月12日時点）をお子さんの年齢で探せます。</p>
+<p>今日画面は、今日の給食・イベント・期限・近くの遊び場・夜間急病を一画面で表示します。雨・雪プランは屋内遊び場＋授乳・おむつ替え＋近くのお店の半日プランです。期限リマインダーは生年月日から健診・予防接種・申請の期限を逆算します（この端末に保存）。</p>
+<p class="updated"><b>最終更新：2026年12月13日 19:09</b>（ページ更新）／データ時点：2026年12月12日（時刻未確認のため日付のみ）・全345件　<small>2026/12/13 電話リンク修正版</small></p>
+<p><b>共有用ページです。</b>掲載データは <b>2026年12月12日時点・全345件</b>（元アプリと同件数）で固定表示しています。この共有用ページは自動更新されません（再共有されるまで同じ内容です）。ホーム画面ウィジェットもありません。町名・給食の選択（献立・学校）・お気に入り・登録した子どものニックネームと生年月日（期限リマインダー用）は、この端末内に保存されます。外部には送信されません。現在地は距離計算のためこの端末内でのみ使います。次回も同じ端末・同じブラウザで開くと復元されます（別の端末・ブラウザや開き方が違う場合は引き継がれません）。未確認の情報は推測で埋めず「未確認」と表示します。利用前に電話・公式サイトでご確認ください。</p>
+<p id="storageStatus" role="status"></p>
+<div class="actions" style="margin:0 0 10px"><button class="btn" id="clearSavedBtn" data-act="clearSaved">保存した設定をすべて消す</button></div>
+<p>保存した設定を消すには上のボタンを押してください（子どもの登録は期限画面で個別にも削除できます）。ブラウザのサイトデータを削除しても消えます。</p>
+<p>緊急時は迷わず<a class="tellink" href="tel:119" target="_blank" rel="noopener" aria-label="119番に電話する">119番</a>へ。掲載内容は各施設・苫小牧市の公式情報をもとに2026年12月12日時点で確認したものです。営業時間・空き状況・料金・申込期限は変わることがあります。</p>
+<p><b>最終更新：2026年12月13日 19:09</b>（ページ更新）／データ時点：2026年12月12日（時刻未確認のため日付のみ）。この共有用ページは自動更新されません。 <small>2026/12/13 電話リンク修正版</small></p>
 <p>※このページはブラウザで開くWebアプリです。インストールは不要ですが、利用にはインターネット接続が必要です（通信料はご利用者様のご負担となります）。圏外・機内モードでは使えません。</p>
 <p>この共有用ページでは、町名・給食の選択・お気に入り・登録した子どものニックネームと生年月日は、この端末内に保存されます。外部には送信されません。現在地は距離計算のためこの端末内でのみ使います。検索語や絞り込み条件など保存しない項目は、各画面で「保存されません」と表示しています。</p>
-<p>運営：苫小牧生活ナビ（公的機関とは関係のない非公式ページです）。掲載情報は2026年12月12日時点のもので正確性・網羅性を保証しません。空き状況・料金・申込条件は各施設の公式情報でご確認ください。緊急時は119へ。訂正・削除、権利に関するご連絡は苫小牧生活ナビのSNSアカウントのDMへお願いします。</p>
+<p>運営：苫小牧生活ナビ（公的機関とは関係のない非公式ページです）。掲載情報は2026年12月12日時点のもので正確性・網羅性を保証しません。空き状況・料金・申込条件は各施設の公式情報でご確認ください。緊急時は<a class="tellink" href="tel:119" target="_blank" rel="noopener" aria-label="119番に電話する">119</a>へ。訂正・削除、権利に関するご連絡は苫小牧生活ナビのSNSアカウントのDMへお願いします。</p>
+</div>
+</details>
 </footer>
 </main>
 <script>
@@ -163,6 +185,8 @@ function daysUntil(d,t){return Math.round((Date.parse(d+"T00:00:00Z")-Date.parse
 function hav(a,b,c,d){var r=6371,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180;var h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)*Math.sin(y/2);return 2*r*Math.asin(Math.sqrt(h))}
 function fmtDist(km){return km<1?Math.round(km*1000)+"m":km.toFixed(1)+"km"}
 function telHref(p){return "tel:"+p.replace(/[^0-9+#]/g,"").replace("#","%23")}
+/* 説明文・注記の中の電話番号も押して発信できるようにする。日付・料金・台数などは対象外。「中毒110番」の110は警察への発信ではないためリンクにしない（実際の番号は電話ボタン側）。 */
+function linkPhones(s){return esc(s).replace(/0\d{1,4}-\d{1,4}-\d{3,4}(?:\s*[（(]?内線\s*\d+[）)]?)?|#\d{4}|119|110|189/g,function(m,off,str){var before=off>0?str.charAt(off-1):"",after=str.charAt(off+m.length)||"";if(/[0-9-]/.test(before)||/[0-9-]/.test(after))return m;if(m==="110"&&str.slice(Math.max(0,off-2),off)==="中毒")return m;if((m==="119"||m==="110"||m==="189")&&/^[円台人件歳m]/.test(after))return m;var ext=m.match(/内線\s*(\d+)/),num=m.match(/^0\d{1,4}-\d{1,4}-\d{3,4}|^#\d{4}|^\d{3}/)[0];if(num.charAt(0)==='0'&&num.replace(/[^0-9]/g,'').length<10)return m;var href=telHref(num)+(ext?";ext="+ext[1]:"");return '<a class="tellink" href="'+href+'" target="_blank" rel="noopener" aria-label="'+m+'に電話する">'+m+"</a>"})}
 function ageLabel(t){return{"0-2":"0〜2歳","3-5":"3〜5歳",elem:"小学生",junior:"中学生対象",all:"年齢問わず"}[t]||t}
 /* ---- 今利用できる判定（祝日・年末年始等を含む。未確認は未確認のまま） ---- */
 function parseSpec(p){if(!p.hoursJson)return null;try{var j=JSON.parse(p.hoursJson);if(j.v===2)return j;return{v:2,days:j,holiday:null}}catch(e){return null}}
@@ -242,27 +266,27 @@ var official=p.website||p.sourceUrl;
 var h='<article class="card" data-place-id="'+p.id+'">';
 h+='<button class="fav" aria-pressed="'+!!S.favs[p.id]+'" aria-label="'+esc(p.name)+'をお気に入り'+(S.favs[p.id]?"から外す":"にする")+'（この端末に保存されます）" data-act="fav" data-id="'+p.id+'">'+(S.favs[p.id]?"♥":"♡")+'</button>';
 h+='<p style="margin:0 0 6px"><span class="badge catb">'+esc(p.category)+(p.subtype?"・"+esc(p.subtype):"")+'</span> '+badge(p)+'</p>';
-h+='<h3>'+esc(p.name)+'</h3>';
+h+='<h3>'+linkPhones(p.name)+'</h3>';
 h+='<p class="meta">対象：'+esc(p.ageTags.map(ageLabel).join("・"))+(p.category==="授乳・おむつ"?"（乳児向け）":"")+(p.area?"／"+esc(p.area):"")+(p.town?"／"+esc(p.town):"")+'</p>';
 if(p.features&&p.features.length)h+='<p class="chips" style="margin-top:6px">'+p.features.map(function(f){return'<span class="badge">'+esc(f)+'</span>'}).join("")+'</p>';
 h+='<dl>';
 if(p.eventDate)h+='<div><dt>開催 </dt><dd>'+dateLabel(p.eventDate)+(eventEnd(p)&&eventEnd(p)!==p.eventDate?"〜"+dateLabel(eventEnd(p)):"")+'</dd></div>';
 if(p.applicationDeadline){var du=daysUntil(p.applicationDeadline,todayJst());h+='<div><dt>申込期限 </dt><dd>'+dateLabel(p.applicationDeadline)+(du>=0?"（あと"+du+"日）":"（期限を過ぎています）")+'</dd></div>'}
-if(p.periodText)h+='<div><dt>期間 </dt><dd>'+esc(p.periodText)+'</dd></div>';
-h+='<div><dt>時間 </dt><dd>'+(p.hoursText?esc(p.hoursText):'<span class="warn">公式公表なし（電話・公式サイトでご確認ください）</span>')+'</dd></div>';
+if(p.periodText)h+='<div><dt>期間 </dt><dd>'+linkPhones(p.periodText)+'</dd></div>';
+h+='<div><dt>時間 </dt><dd>'+(p.hoursText?linkPhones(p.hoursText):'<span class="warn">公式公表なし（電話・公式サイトでご確認ください）</span>')+'</dd></div>';
 if(p.address)h+='<div><dt>住所 </dt><dd>'+esc(p.address)+'</dd></div>';
-if(p.phoneNote)h+='<div><dt>電話 </dt><dd>'+esc(p.phoneNote)+'</dd></div>';
+if(p.phoneNote)h+='<div><dt>電話 </dt><dd>'+linkPhones(p.phoneNote)+'</dd></div>';
 if(centre)h+='<div><dt>距離 </dt><dd>'+(d!==null?esc(centreLabel)+"から約"+fmtDist(d)+"（直線距離）":'<span class="warn">距離未確認（座標がありません）</span>')+'</dd></div>';
 if(exp){
-if(p.targetText)h+='<div><dt>対象・内容 </dt><dd>'+esc(p.targetText)+'</dd></div>';
-h+='<div><dt>料金 </dt><dd>'+(p.feeText?esc(p.feeText):'<span class="warn">未確認</span>')+'</dd></div>';
-h+='<div><dt>予約 </dt><dd>'+esc(reservation(p))+'／空き状況：要確認</dd></div>';
-if(p.note)h+='<div><dt>備考 </dt><dd>'+esc(p.note)+'</dd></div>';
+if(p.targetText)h+='<div><dt>対象・内容 </dt><dd>'+linkPhones(p.targetText)+'</dd></div>';
+h+='<div><dt>料金 </dt><dd>'+(p.feeText?linkPhones(p.feeText):'<span class="warn">未確認</span>')+'</dd></div>';
+h+='<div><dt>予約 </dt><dd>'+linkPhones(reservation(p))+'／空き状況：要確認</dd></div>';
+if(p.note)h+='<div><dt>備考 </dt><dd>'+linkPhones(p.note)+'</dd></div>';
 h+='<div><dt>確認日 </dt><dd>'+esc(p.verifiedAt||"未確認")+'（2026年12月12日時点の固定データ）</dd></div>';
 }
 h+='</dl><div class="actions">';
-if(p.phone)h+='<a class="btn primary" href="'+telHref(p.phone)+'" aria-label="'+esc(p.name)+'に電話する（'+esc(p.phone)+'）">電話 '+esc(p.phone)+'</a>';
-(ALT[p.name]||[]).forEach(function(a){h+='<a class="btn" href="'+telHref(a[1])+'">'+esc(a[0])+' '+esc(a[1])+'</a>'});
+if(p.phone)h+='<a class="btn primary" href="'+telHref(p.phone)+'" target="_blank" rel="noopener" aria-label="'+esc(p.name)+'に電話する（'+esc(p.phone)+'）">電話 '+esc(p.phone)+'</a>';
+(ALT[p.name]||[]).forEach(function(a){h+='<a class="btn" href="'+telHref(a[1])+'" target="_blank" rel="noopener">'+esc(a[0])+' '+esc(a[1])+'</a>'});
 if(!p.phone&&official)h+='<a class="btn primary" target="_blank" rel="noreferrer" href="'+esc(official)+'">'+(p.name.indexOf("休日当番")===0?"公式当番表で今日（"+dateLabel(todayJst())+"）の当番を確認":"公式ページで確認")+'</a>';
 if(hasAddr)h+='<a class="btn" target="_blank" rel="noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent("苫小牧市 "+p.name+" "+p.address)+'">地図</a>';
 if(p.website&&(p.phone||p.website!==official))h+='<a class="btn" target="_blank" rel="noreferrer" href="'+esc(p.website)+'">公式サイト</a>';
@@ -402,7 +426,7 @@ h+='<div class="actions"><button class="btn" data-act="view" data-v="lunch">給�
 var evs=PLACES.filter(function(p){return p.category==="イベント"&&p.eventDate&&p.eventDate<=t&&(eventEnd(p)||p.eventDate)>=t}).sort(function(a,b){return a.name.localeCompare(b.name,"ja")});
 var nextEv=PLACES.filter(function(p){return p.category==="イベント"&&p.eventDate&&p.eventDate>t}).map(function(p){return p.eventDate}).sort()[0];
 h+='<div class="card"><h2>今日のイベント（'+evs.length+'件）</h2>';
-if(evs.length)h+=evs.map(function(p){return miniRow(p,esc(p.hoursText||"時間は未確認")+(p.address?"／"+esc(p.address):""))}).join("");
+if(evs.length)h+=evs.map(function(p){return miniRow(p,linkPhones(p.hoursText||"時間は未確認")+(p.address?"／"+esc(p.address):""))}).join("");
 else h+='<p class="meta">今日開催のイベントは掲載データにありません。'+(nextEv?"次回は"+dateLabel(nextEv)+"開催のイベントがあります。":"")+'</p><div class="actions"><button class="btn" data-act="catJump" data-c="イベント">イベント一覧へ</button></div>';
 h+='</div>';
 var deadlines=PLACES.filter(function(p){return p.applicationDeadline&&p.applicationDeadline>=t}).sort(function(a,b){return a.applicationDeadline<b.applicationDeadline?-1:1});
@@ -418,12 +442,12 @@ function byDist(a,b){var da=distFrom(centre,a),db=distFrom(centre,b);da=da===nul
 var open=play.filter(function(p){return openNow(p)===true}).sort(byDist);
 var unk=play.filter(function(p){return openNow(p)===null&&!exemptLabel(p)}).sort(byDist);
 h+='<div class="card"><h2>近くで今利用できる遊び場</h2><p class="meta">'+(centre?esc(centre.basis)+"からの直線距離が近い順です。":"")+'今利用できると判定できた遊び場は'+open.length+'件です。</p>';
-if(open.length)h+=open.slice(0,3).map(function(p){var d=distFrom(centre,p);return miniRow(p,(d!==null?"約"+fmtDist(d)+"／":"距離未確認／")+esc(p.hoursText||"時間は未確認"))}).join("");
+if(open.length)h+=open.slice(0,3).map(function(p){var d=distFrom(centre,p);return miniRow(p,(d!==null?"約"+fmtDist(d)+"／":"距離未確認／")+linkPhones(p.hoursText||"時間は未確認"))}).join("");
 else h+='<p class="meta">今利用できると判定できた遊び場はありません（時間外・判定未確認の場合があります）。</p>';
-if(unk.length)h+='<p class="meta" style="margin-top:10px">判定未確認の近くの遊び場：</p>'+unk.slice(0,3).map(function(p){return miniRow(p,esc(p.hoursText||"時間は未確認"))}).join("");
+if(unk.length)h+='<p class="meta" style="margin-top:10px">判定未確認の近くの遊び場：</p>'+unk.slice(0,3).map(function(p){return miniRow(p,linkPhones(p.hoursText||"時間は未確認"))}).join("");
 h+='<div class="actions"><button class="btn" data-act="view" data-v="plan">雨・雪プランを作る</button><button class="btn" data-act="catJump" data-c="遊び場">遊び場一覧へ</button></div></div>';
 var nc=nightClinic();
-if(nc)h+='<div class="card" style="border-color:var(--coral)"><h2>夜間・休日に具合が悪くなったら</h2><p class="big">'+esc(nc.name)+'</p><p class="meta">'+esc(nc.hoursText||"時間は未確認")+(nc.address?"／"+esc(nc.address):"")+'</p><div class="actions">'+(nc.phone?'<a class="btn danger" href="'+telHref(nc.phone)+'">電話 '+esc(nc.phone)+'</a>':"")+'<button class="btn" data-act="view" data-v="emergency">緊急・相談窓口へ</button></div><p class="meta">命に関わる緊急時は119番へ。</p></div>';
+if(nc)h+='<div class="card" style="border-color:var(--coral)"><h2>夜間・休日に具合が悪くなったら</h2><p class="big">'+linkPhones(nc.name)+'</p><p class="meta">'+linkPhones(nc.hoursText||"時間は未確認")+(nc.address?"／"+esc(nc.address):"")+'</p><div class="actions">'+(nc.phone?'<a class="btn danger" href="'+telHref(nc.phone)+'" target="_blank" rel="noopener">電話 '+esc(nc.phone)+'</a>':"")+'<button class="btn" data-act="view" data-v="emergency">緊急・相談窓口へ</button></div><p class="meta">命に関わる緊急時は<a class="tellink" href="tel:119" target="_blank" rel="noopener" aria-label="119番に電話する">119番</a>へ。</p></div>';
 return h+'</section>'}
 function viewSearch(){
 var pool=searchPool(),counts={};pool.forEach(function(p){counts[p.category]=(counts[p.category]||0)+1});
@@ -494,13 +518,13 @@ if(p.category==="授乳・おむつ")chips.push("乳児向け");if(p.subtype)chi
 if(chips.length)h+='<p class="chips">'+chips.map(function(c){return'<span class="badge">'+esc(c)+'</span>'}).join("")+'</p>';
 h+='<dl>';
 if(fromLabel)h+='<div><dt>距離 </dt><dd>'+(fromDist!==null?esc(fromLabel)+"約"+fmtDist(fromDist)+"（直線距離）":'<span class="warn">'+esc(fromLabel)+'の距離は未確認（座標がありません）</span>')+'</dd></div>';
-h+='<div><dt>今日の開館状況 </dt><dd>'+(p.hoursText?esc(p.hoursText):"時間は未確認")+'</dd></div>';
+h+='<div><dt>今日の開館状況 </dt><dd>'+(p.hoursText?linkPhones(p.hoursText):"時間は未確認")+'</dd></div>';
 h+='<div><dt>駐車場 </dt><dd>'+(p.features.indexOf("駐車場あり")>=0?"あり（確認済み）":'<span class="warn">未確認</span>')+'</dd></div>';
-h+='<div><dt>料金 </dt><dd>'+(p.feeText?esc(p.feeText):'<span class="warn">未確認</span>')+'</dd></div>';
-h+='<div><dt>予約・空き状況 </dt><dd>予約：'+esc(reservation(p))+'／空き状況：要確認</dd></div>';
+h+='<div><dt>料金 </dt><dd>'+(p.feeText?linkPhones(p.feeText):'<span class="warn">未確認</span>')+'</dd></div>';
+h+='<div><dt>予約・空き状況 </dt><dd>予約：'+linkPhones(reservation(p))+'／空き状況：要確認</dd></div>';
 if(p.address)h+='<div><dt>住所 </dt><dd>'+esc(p.address)+'</dd></div>';
-if(p.phoneNote)h+='<div><dt>電話 </dt><dd>'+esc(p.phoneNote)+'</dd></div>';
-h+='</dl><div class="actions"><button class="btn" data-act="swap" data-k="'+idxKey+'" '+(poolList.length<=1?"disabled":"")+'>別の候補に差し替え</button><span class="meta">候補'+poolList.length+'件中'+((idx%Math.max(1,poolList.length))+1)+'番目'+(poolList.length<=1?"（差し替え候補はありません）":"")+'</span></div>';
+if(p.phoneNote)h+='<div><dt>電話 </dt><dd>'+linkPhones(p.phoneNote)+'</dd></div>';
+h+='</dl><div class="actions">'+(p.phone?'<a class="btn primary" href="'+telHref(p.phone)+'" target="_blank" rel="noopener" aria-label="'+esc(p.name)+'に電話する（'+esc(p.phone)+'）">電話 '+esc(p.phone)+'</a>':"")+'<button class="btn" data-act="swap" data-k="'+idxKey+'" '+(poolList.length<=1?"disabled":"")+'>別の候補に差し替え</button><span class="meta">候補'+poolList.length+'件中'+((idx%Math.max(1,poolList.length))+1)+'番目'+(poolList.length<=1?"（差し替え候補はありません）":"")+'</span></div>';
 }else{
 var ageName=AGES.filter(function(a){return a[0]===S.planAge})[0][1];
 h+='<p style="margin-top:10px">'+(S.planStrict?"掲載データで"+ageName+"対象と確認できる候補がありません。":"候補がありません。")+'</p>';
@@ -544,7 +568,7 @@ var da=a.applicationDeadline||"9999-12-31",db=b.applicationDeadline||"9999-12-31
 return da!==db?(da<db?-1:1):a.name.localeCompare(b.name,"ja")})}
 function viewDeadline(){
 var t=todayJst(),h='<section aria-label="期限リマインダーと申請・締切">';
-h+='<div class="card"><h2>子どもの生年月日から期限を逆算</h2><p class="meta">乳幼児健診・定期予防接種・児童手当・医療費助成・保育入園申込の対象期間と「あと○日」を表示します。複数人登録できます。</p><p class="meta">登録したニックネームと生年月日は、この端末内に保存されます。外部には送信されません。登録前の入力途中の内容は保存されません（「登録する」を押した時点で保存されます）。次回も同じ端末・同じブラウザで開くと期限リマインダーが復元されます。消す場合は各登録の「削除」か、ページ上部の「保存した設定をすべて消す」を押してください。共用端末では、使い終わったら消去してください。</p>';
+h+='<div class="card"><h2>子どもの生年月日から期限を逆算</h2><p class="meta">乳幼児健診・定期予防接種・児童手当・医療費助成・保育入園申込の対象期間と「あと○日」を表示します。複数人登録できます。</p><p class="meta">登録したニックネームと生年月日は、この端末内に保存されます。外部には送信されません。登録前の入力途中の内容は保存されません（「登録する」を押した時点で保存されます）。次回も同じ端末・同じブラウザで開くと期限リマインダーが復元されます。消す場合は各登録の「削除」か、ページ末尾の「このアプリについて・更新と出典」内の「保存した設定をすべて消す」を押してください。共用端末では、使い終わったら消去してください。</p>';
 if(S.children.length)h+='<ul class="plain" style="margin-top:10px">'+S.children.map(function(c){return'<li class="card" style="margin-top:8px;padding:11px 13px"><b>'+esc(c.name)+'</b> <span class="meta">'+esc(c.birthdate.replace(/-/g,"/"))+'生まれ・'+esc(childAgeLabel(c.birthdate,t))+'</span> <button class="btn" data-act="delChild" data-id="'+c.id+'" style="float:right">削除</button></li>'}).join("")+'</ul>';
 h+='<div class="row"><label class="f">ニックネーム（任意）<input type="text" id="childName" maxlength="20" value="'+esc(S.childName)+'" placeholder="例：長女"></label>';
 h+='<label class="f">生年月日<input type="date" id="childBirth" max="'+t+'" value="'+esc(S.childBirth)+'"></label></div>';
@@ -558,7 +582,7 @@ var past=rems.filter(function(r){return remStatus(r,t).state==="past"});
 if(S.children.length>1)h+='<div class="chips"><button class="chip" data-act="childFilter" data-id="all" aria-pressed="'+(S.childFilter==="all")+'">すべて</button>'+S.children.map(function(c){return'<button class="chip" data-act="childFilter" data-id="'+c.id+'" aria-pressed="'+(S.childFilter===c.id)+'">'+esc(c.name)+'</button>'}).join("")+'</div>';
 h+='<h2 style="margin-top:18px">期限が近い順（'+upcoming.length+'件）</h2><p class="meta">予防接種の回数・接種間隔は接種歴で変わるため断定していません。対象期間の目安として使い、母子健康手帳と「予防接種のしおり」を確認し、かかりつけ医に相談してください。健診の受診票・案内が届いたらそちらの日程を優先してください。</p>';
 function remCard(r){var s=remStatus(r,t);
-return '<li class="card"'+(s.state==="past"?' style="opacity:.65"':"")+'><p style="margin:0"><span class="badge">'+esc(r.kind)+'</span> '+(S.children.length>1&&S.childFilter==="all"?'<span class="badge">'+esc(r.childName)+'</span> ':"")+(s.state==="past"?'<span class="badge">過ぎたもの</span> ':"")+'<span class="badge '+(s.state==="active"?"open":"")+'">'+esc(remLabel(r,t))+'</span></p><h3 style="margin-top:7px">'+esc(r.title)+'</h3><p style="margin:6px 0 0">対象期間：'+dateLabel(r.start)+(r.end?"〜"+dateLabel(r.end):"〜（期限は公式に明示なし）")+'</p><p class="meta">'+esc(r.note)+'</p><p class="meta">'+esc(r.src)+(r.url?' <a target="_blank" rel="noreferrer" href="'+esc(r.url)+'">公式ページ</a>':"")+'</p></li>'}
+return '<li class="card"'+(s.state==="past"?' style="opacity:.65"':"")+'><p style="margin:0"><span class="badge">'+esc(r.kind)+'</span> '+(S.children.length>1&&S.childFilter==="all"?'<span class="badge">'+esc(r.childName)+'</span> ':"")+(s.state==="past"?'<span class="badge">過ぎたもの</span> ':"")+'<span class="badge '+(s.state==="active"?"open":"")+'">'+esc(remLabel(r,t))+'</span></p><h3 style="margin-top:7px">'+esc(r.title)+'</h3><p style="margin:6px 0 0">対象期間：'+dateLabel(r.start)+(r.end?"〜"+dateLabel(r.end):"〜（期限は公式に明示なし）")+'</p><p class="meta">'+linkPhones(r.note)+'</p><p class="meta">'+esc(r.src)+(r.url?' <a target="_blank" rel="noreferrer" href="'+esc(r.url)+'">公式ページ</a>':"")+'</p></li>'}
 h+='<ul class="plain">'+upcoming.map(remCard).join("")+'</ul>';
 if(past.length){h+='<div class="actions"><button class="btn" data-act="showPast" aria-expanded="'+S.showPast+'">'+(S.showPast?"過ぎたものを閉じる":"過ぎたものを見る（"+past.length+"件）")+'</button></div>';
 if(S.showPast)h+='<ul class="plain">'+past.map(remCard).join("")+'</ul>'}
@@ -568,8 +592,8 @@ h+=deadlineList().map(function(p){return card(p,null,"")}).join("");
 return h+'</section>'}
 function viewEmergency(){
 var list=PLACES.filter(function(p){return p.category==="緊急・相談"});
-var h='<section aria-label="緊急・相談窓口"><div class="card" style="border-color:var(--coral)"><h2>命に関わる緊急時</h2><p class="big">119番（救急・火事）</p><p class="meta">意識がない、呼吸がおかしい、けいれんが止まらないなどは迷わず119番へ。</p><div class="actions"><a class="btn danger" href="tel:119">119番に電話する</a></div></div>';
-h+='<p class="meta" style="margin-top:14px">夜間・休日急病、子ども医療電話相談（#8000）、休日当番医、子育て相談などの窓口'+list.length+'件です。受付時間は各カードでご確認ください。</p>';
+var h='<section aria-label="緊急・相談窓口"><div class="card" style="border-color:var(--coral)"><h2>命に関わる緊急時</h2><p class="big"><a class="tellink" href="tel:119" target="_blank" rel="noopener" aria-label="119番に電話する">119番</a>（救急・火事）</p><p class="meta">意識がない、呼吸がおかしい、けいれんが止まらないなどは迷わず<a class="tellink" href="tel:119" target="_blank" rel="noopener" aria-label="119番に電話する">119番</a>へ。</p><div class="actions"><a class="btn danger" href="tel:119" target="_blank" rel="noopener">119番に電話する</a></div></div>';
+h+='<p class="meta" style="margin-top:14px">夜間・休日急病、子ども医療電話相談（<a class="tellink" href="tel:%238000" target="_blank" rel="noopener" aria-label="#8000に電話する">#8000</a>）、休日当番医、子育て相談などの窓口'+list.length+'件です。受付時間は各カードでご確認ください。</p>';
 h+=list.map(function(p){return card(p,null,"")}).join("");
 return h+'</section>'}
 function viewLunch(){
@@ -580,7 +604,7 @@ var h='<section aria-label="給食・今日の献立"><div class="card"><h2>献�
 ["A","B"].forEach(function(c){h+='<button class="chip" data-act="lunchCourse" data-c="'+c+'" aria-pressed="'+(S.lunchCourse===c)+'">'+c+'献立</button>'});
 h+='</div><label class="f">学校（この端末に保存されます）<select id="lunchSchool"><option value="">学校を選ばない</option>'+schools().map(function(s){return'<option '+(S.lunchSchool===s?"selected":"")+'>'+esc(s)+'</option>'}).join("")+'</select></label>';
 if(S.lunchSchool)h+='<p class="meta">選択中：'+esc(S.lunchSchool)+'。どの献立かは学校・学年で変わる場合があるため、学校からの案内でご確認ください（このページでは断定しません）。</p>';
-h+='<p class="meta">献立・学校の選択はこの端末に保存され、次回も復元されます。消す場合はページ上部の「保存した設定をすべて消す」を押してください。</p></div>';
+h+='<p class="meta">献立・学校の選択はこの端末に保存され、次回も復元されます。消す場合はページ末尾の「このアプリについて・更新と出典」内の「保存した設定をすべて消す」を押してください。</p></div>';
 h+='<div class="card"><h2>'+(lunch&&lunch.isToday?"今日の献立":"次回の給食日の献立")+'（'+S.lunchCourse+'献立）</h2>';
 if(lunch){h+='<p class="meta">'+dateLabel(lunch.menu.menuDate)+'</p><p class="big">'+esc(lunch.menu.menuText)+'</p>';
 if(!lunch.isToday)h+='<p class="meta">今日の献立は取り込まれていないため（休日等）、次回の給食日を表示しています。</p>';
@@ -594,11 +618,10 @@ return h+'</section>'}
 /* ---- 描画・操作 ---- */
 var TABS=[["today","今日"],["search","探す"],["plan","雨・雪プラン"],["deadline","期限"],["emergency","緊急・相談"],["lunch","給食"]];
 var TITLES={today:function(){return Number(todayJst().slice(0,4))+"年"+dateLabel(todayJst())+"の子育て"},search:function(){return"お子さんの年齢で探す"},plan:function(){return"雨・雪の日の行き先プラン"},deadline:function(){return"期限リマインダー"},emergency:function(){return"緊急・相談窓口"},lunch:function(){return"給食・今日の献立"}};
-var SUBS={today:"今日の給食・イベント・期限・近くの遊び場・夜間急病を一画面で",plan:"屋内遊び場＋授乳・おむつ替え＋近くのお店の半日プラン",deadline:"生年月日から健診・予防接種・申請の期限を逆算します（この端末に保存）"};
 function render(keepFocus){
 updateStorageStatus();
-document.getElementById("title").textContent=TITLES[S.view]();
-document.getElementById("subtitle").textContent=SUBS[S.view]||"苫小牧市の保育・学童・児童館・小児科・授乳室・一時預かり・遊び場（プール・スケート含む）・習い事・給食・イベント・療育・子ども食堂・産婦人科・買い物（全345件・2026年12月12日時点）";
+document.getElementById("viewTitle").textContent=TITLES[S.view]();
+document.getElementById("safetyBar").hidden=S.view==="emergency";
 document.getElementById("tabs").innerHTML=TABS.map(function(t){return'<button class="tab'+(t[0]==="emergency"?" em":"")+'" data-act="view" data-v="'+t[0]+'" aria-pressed="'+(S.view===t[0])+'">'+t[1]+'</button>'}).join("");
 var html=S.view==="today"?viewToday():S.view==="search"?viewSearch():S.view==="plan"?viewPlan():S.view==="deadline"?viewDeadline():S.view==="emergency"?viewEmergency():viewLunch();
 document.getElementById("app").innerHTML=html;

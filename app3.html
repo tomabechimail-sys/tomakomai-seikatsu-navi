@@ -131,6 +131,7 @@ details.explain .note{font-size:.75rem}
 .band-notice a{font-weight:700}
 footer{margin-top:2rem;font-size:.75rem;line-height:1.7;color:var(--dim)}
 footer p+p{margin-top:.5rem}
+a[href^="tel:"]{touch-action:manipulation}
 </style>
 </head>
 <body><div id="seikatsu-navi-back" style="position:fixed;top:0;left:0;right:0;height:44px;background:#0e7c86;color:#fff;z-index:99999;display:flex;align-items:center;padding:0 14px;font-family:sans-serif"><a href="./" style="color:#fff;text-decoration:none;font-weight:bold;font-size:15px">← 一覧に戻る</a></div><style>body{padding-top:44px !important}</style>
@@ -144,7 +145,7 @@ footer p+p{margin-top:.5rem}
     </div>
     <p class="meta-line" id="intro" aria-live="polite"></p>
     <div class="warn-bar">
-      受診前に必ず電話で確認してください。緊急のときは<a href="tel:119">119</a>へ。
+      受診前に必ず電話で確認してください。緊急のときは<a href="tel:119" target="_blank" rel="noopener">119</a>へ。
     </div>
     <p class="note" id="favSaveNote" hidden></p>
   </header>
@@ -234,6 +235,7 @@ footer p+p{margin-top:.5rem}
   <footer>
     <p>掲載施設は北海道「医療機関名簿」（令和8年4月1日現在）と北海道厚生局「全保険医療機関一覧」（令和8年12月1日現在）を母集団とし、標榜診療科は同名簿の「標ぼう診療科目」、診療時間・休診日・公式サイト等は厚生労働省「医療情報ネット」オープンデータ（2026年6月1日時点）などで補っています。老人ホームの医務室など一般の外来を受け付けない施設も含まれるため、受診可否は電話で確認してください。診療時間・休診日・受付状況は変更されることがあります。受診前に各施設へ電話で確認してください。「今受付中」は確認できた診療時間からの判定で、受付終了が診療終了より早い施設もあります。夜間・休日／救急対応の表示は確認できた施設のみです。</p>
     <p id="staticNote"></p>
+    <p>2026/12/13 電話リンク修正版</p>
     <p>※このページはブラウザで開くWebアプリです。インストールは不要ですが、利用にはインターネット接続が必要です（通信料はご利用者様のご負担となります）。圏外・機内モードでは使えません。</p>
     <p>運営：苫小牧生活ナビ（公的機関・医療機関とは関係のない非公式ページです）。掲載情報は2026年12月12日時点のもので正確性・網羅性を保証しません。診療時間・対応可否は各医療機関の公式情報・電話でご確認ください。訂正・削除、権利に関するご連絡は苫小牧生活ナビのSNSアカウントのDMへお願いします。</p>
   </footer>
@@ -245,7 +247,7 @@ var FACILITIES = [{"id":1,"name":"錦岡医院","address":"苫小牧市宮前町
 var DATA_AS_OF = "2026年12月12日 06:55";
 /* ページ自体を更新・再構築した日時（日本時間）。再構築のたびに実際の更新時刻へ書き換えること。
    掲載データの時点（DATA_AS_OF）とは区別して表示し、古いデータに現在時刻を付けない。 */
-var PAGE_UPDATED_AT = "2026年12月13日 09:49";
+var PAGE_UPDATED_AT = "2026年12月13日 20:22";
 
 var SYMPTOM_CHIPS = [
   "発熱", "咳・のどの痛み", "腹痛・下痢", "頭痛", "めまい", "腰痛", "膝の痛み",
@@ -769,7 +771,7 @@ function badgesHtml(f, open){
 }
 function actionButtonsHtml(f, withWebsite){
   var h = '<div class="btnrow">';
-  if(f.phone) h += '<a class="btn call" href="tel:'+esc(f.phone.replace(/[^\d+]/g,""))+'" aria-label="'+esc(f.name)+'に電話する">'+ICON_PHONE+esc(f.phone)+'</a>';
+  if(f.phone) h += '<a class="btn call" href="tel:'+esc(f.phone.replace(/[^\d#]/g,"").replace(/#/g,"%23"))+'" target="_blank" rel="noopener" aria-label="'+esc(f.name)+'に電話する">'+ICON_PHONE+esc(f.phone)+'</a>';
   h += '<a class="btn" href="'+esc(mapUrl(f))+'" target="_blank" rel="noreferrer" aria-label="'+esc(f.name)+'を地図で開く">'+ICON_PIN+'地図</a>';
   if(withWebsite && f.website) h += '<a class="btn" href="'+esc(f.website)+'" target="_blank" rel="noreferrer" aria-label="'+esc(f.name)+'の公式サイトを開く">'+ICON_GLOBE+'公式サイト</a>';
   var fav = state.favorites.has(f.id);
@@ -914,7 +916,7 @@ function renderEmergencyAndResult(now){
       '<p class="ttl">'+ICON_SIREN+'すぐに119番へ電話してください</p>'+
       '<p class="small" style="margin-top:.375rem;line-height:1.7">「'+esc(rec.symptom)+'」には'+esc(rec.emergencySigns.join("・"))+
       'など、すぐに救急対応が必要なサインが含まれている可能性があります。様子を見たり自分で運転したりせず、ただちに救急車を呼んでください。</p>'+
-      '<a class="call119" href="tel:119" aria-label="119番に電話する">'+ICON_PHONE+'119番へ電話する</a>';
+      '<a class="call119" href="tel:119" target="_blank" rel="noopener" aria-label="119番に電話する">'+ICON_PHONE+'119番へ電話する</a>';
   } else { emg.hidden = true; emg.innerHTML = ""; }
 
   var box = $("symptomResult");
@@ -1061,7 +1063,7 @@ function renderResults(now){
   var bandNotice = $("bandNotice");
   if(state.bandId==="eveningHoliday"){
     bandNotice.hidden = false;
-    bandNotice.innerHTML = "ここに表示されるのは、公式情報などで夜間・休日対応または救急対応が確認できた施設のみです（土日診療や18時以降の診療だけの施設は含みません）。対応可否は日によって変わるため、受診前に必ず電話で確認してください。緊急のときは"+'<a href="tel:119">119</a>'+"へ。";
+    bandNotice.innerHTML = "ここに表示されるのは、公式情報などで夜間・休日対応または救急対応が確認できた施設のみです（土日診療や18時以降の診療だけの施設は含みません）。対応可否は日によって変わるため、受診前に必ず電話で確認してください。緊急のときは"+'<a href="tel:119" target="_blank" rel="noopener">119</a>'+"へ。";
   }else{
     bandNotice.hidden = true;
     bandNotice.innerHTML = "";
@@ -1165,6 +1167,7 @@ function clearSymptoms(){
 
 /* ---------- イベント ---------- */
 document.addEventListener("click", function(e){
+  if(e.target.closest('a[href^="tel:"]')) return;
   var fav = e.target.closest("[data-fav]");
   if(fav){
     var id = Number(fav.getAttribute("data-fav"));

@@ -9,21 +9,36 @@
 @media(prefers-color-scheme:dark){:root{--bg:#17102a;--surface:#221840;--surface-alt:#2e2154;--text:#f4f0ff;--dim:#cfc3f0;--border:#5b4a8a;--accent:#a78bfa;--on-accent:#1e1033;--call:#f59e0b;--on-call:#2a1a02;--danger:#f87171}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;font-size:17px;line-height:1.55}
-main{max-width:1024px;margin:0 auto;padding:20px 16px 90px}
+main{max-width:1024px;margin:0 auto;padding:14px 16px 90px}
+.top-title{font-size:1.12em;margin:0;line-height:1.35}
+.top-meta{margin:4px 0 0;color:var(--dim);font-size:.95em;font-weight:700}
+.safety-bar{display:flex;gap:10px;align-items:stretch;margin-top:12px;background:var(--surface);border:2px solid var(--danger);border-radius:var(--radius);padding:10px}
+.safety-bar p{flex:1;margin:0;font-size:.95em;line-height:1.6}
+.quicknav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.quicknav a{display:flex;align-items:center;justify-content:center;min-height:52px;border:2px solid var(--accent);border-radius:var(--radius);background:var(--surface);color:var(--accent);font-weight:800;font-size:.95em;text-decoration:none;text-align:center;padding:8px 4px;line-height:1.3}
+.searchrow{display:flex;gap:8px;margin-top:12px;align-items:stretch}
+.searchrow input[type="search"]{flex:1;min-width:0}
+#results{margin-top:16px;scroll-margin-top:12px}
+.result-head h2{margin:0}
+#coverageNote{color:var(--dim);margin:6px 0 0}
+.filter-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+@media(min-width:760px){.filter-grid{grid-template-columns:repeat(4,1fr)}}
+.filter-grid select{min-height:50px;padding:10px;font-size:.95em}
+.filter-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.filter-actions button{flex:1 1 160px;min-height:50px;border-radius:12px;font-weight:800;padding:10px}
+#resetFilters{border:2px solid var(--accent);background:var(--surface);color:var(--accent)}
+#situationsSection,#categorySection,#townSection{scroll-margin-top:12px}
+.about-body p{margin:12px 0 0;line-height:1.7}
+.settings-block{margin-top:30px}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px}
 a{color:var(--accent)}
-.city-badge{display:inline-block;background:var(--accent);color:var(--on-accent);border-radius:999px;padding:4px 16px;font-weight:800;font-size:.95em;margin-bottom:12px}
-.lead{font-size:1.05em;margin:0}
-.toprow{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;align-items:stretch}
-.emergency-btn{flex:1 1 240px;min-height:60px;border:0;border-radius:var(--radius);background:var(--danger);color:#fff;font-size:1.15em;font-weight:800;padding:14px}
+.emergency-btn{flex:0 0 7em;min-height:56px;border:0;border-radius:var(--radius);background:var(--danger);color:#fff;font-size:1em;font-weight:800;padding:10px 6px;line-height:1.35}
 @media(prefers-color-scheme:dark){.emergency-btn{color:#2a0505}}
-.fontgroup{display:flex;align-items:center;gap:4px;border:2px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:4px}
-.fontgroup span{padding:0 6px;font-weight:700;color:var(--dim);font-size:.9em}
-.fontgroup button{border:0;background:transparent;border-radius:10px;padding:8px 14px;font-weight:800}
+.fontgroup{display:flex;flex-shrink:0;align-items:center;gap:2px;border:2px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:4px}
+.fontgroup span{padding:0 2px;font-weight:700;color:var(--dim);font-size:.9em}
+.fontgroup button{border:0;background:transparent;border-radius:10px;padding:8px 10px;font-weight:800}
 .fontgroup button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
-.notice{margin-top:16px;background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:14px 16px}
-.notice strong{color:var(--accent)}
 .settings-status{margin:10px 0 0;font-weight:700}
 .updated-line{font-weight:800;margin:10px 0 0}
 .save-note{color:var(--dim);margin:10px 0 0;font-size:.94em;line-height:1.65}
@@ -44,11 +59,10 @@ h3{margin:0}
 .step em{display:block;margin-top:8px;font-style:normal;font-weight:800;color:var(--accent)}
 label.f{display:block;font-weight:800;margin:14px 0 6px}
 input[type="search"],select{width:100%;padding:13px;border:2px solid var(--border);border-radius:12px;background:var(--surface);min-height:52px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:640px){.grid2{grid-template-columns:1fr}}
 .townbtn{width:100%;text-align:left;border:2px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:15px;font-weight:800}
 .hokatsu{margin-top:12px;background:var(--surface-alt);border-radius:var(--radius);padding:15px}
-.call{display:flex;align-items:center;justify-content:center;min-height:58px;background:var(--call);color:var(--on-call);border-radius:var(--radius);font-weight:800;font-size:1.12em;text-decoration:none;padding:12px;text-align:center;margin-top:12px}
+.tel-inline{touch-action:manipulation;font-weight:800;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:3px 4px;margin:-3px -2px;border-radius:6px;overflow-wrap:anywhere}
+.call{touch-action:manipulation;display:flex;align-items:center;justify-content:center;min-height:58px;background:var(--call);color:var(--on-call);border-radius:var(--radius);font-weight:800;font-size:1.12em;text-decoration:none;padding:12px;text-align:center;margin-top:12px}
 .kana{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .kana button{border:2px solid var(--border);background:var(--surface);border-radius:10px;padding:8px 12px;font-weight:700}
 .kana button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
@@ -107,10 +121,20 @@ footer{margin-top:36px;color:var(--dim);font-size:.9em;line-height:1.7}
 </head>
 <body><div id="seikatsu-navi-back" style="position:fixed;top:0;left:0;right:0;height:44px;background:#0e7c86;color:#fff;z-index:99999;display:flex;align-items:center;padding:0 14px;font-family:sans-serif"><a href="./" style="color:#fff;text-decoration:none;font-weight:bold;font-size:15px">← 一覧に戻る</a></div><style>body{padding-top:44px !important}</style>
 <main id="app">
-  <span class="city-badge">苫小牧</span>
-  <p class="lead">苫小牧市で、食事・買い物・移動・介護の相談など、毎日の暮らしを支えるサービスを探せます。困りごとのボタンを押すか、町名や言葉で検索してください。</p>
-  <div class="toprow">
+  
+  <h1 class="top-title">苫小牧市 高齢者・家族の生活支援ナビ</h1>
+  <p class="top-meta">全454件（共有用・固定データ）　最終更新：2026年12月13日 20:28（2026/12/13 電話リンク修正版）／データ時点：2026年12月12日</p>
+  <div class="safety-bar" role="note">
+    <p><strong>緊急時は<a class="tel-inline" href="tel:119" target="_blank" rel="noopener">119</a>へ。</strong>認知症・虐待などの相談窓口は「緊急・相談」から。料金・空き状況は事業者により異なります。利用前に電話でご確認ください。</p>
     <button type="button" class="emergency-btn" id="openEmergency">🚨 緊急・相談はこちら</button>
+  </div>
+  <nav class="quicknav" aria-label="探し方">
+    <a href="#situationsSection" aria-label="困りごとから探す">困りごと</a>
+    <a href="#categorySection" aria-label="カテゴリから探す">カテゴリ</a>
+    <a href="#townSection" id="quickTown" aria-label="お住まいの町を選ぶ（50音表・よみがな検索）"><span id="quickTownLabel">町を選ぶ</span></a>
+  </nav>
+  <div class="searchrow">
+    <input type="search" id="keyword" placeholder="言葉で探す" aria-label="キーワード（事業所名・種類・特徴・町名など）">
     <div class="fontgroup" role="group" aria-label="文字の大きさ"><span>文字</span>
       <button type="button" data-font="17" aria-pressed="true">標準</button>
       <button type="button" data-font="20" aria-pressed="false">大</button>
@@ -118,64 +142,20 @@ footer{margin-top:36px;color:var(--dim);font-size:.9em;line-height:1.7}
     </div>
   </div>
 
-  
-  <div class="notice" role="note">
-    <strong>共有用ページについて（全454件）</strong>
-    <p class="updated-line">最終更新：2026年12月12日 20:21（オンライン利用の注意書き追加）／データ時点：2026年12月12日</p>
-    このページの情報はデータ時点の固定データで、共有用ページは自動更新されません（再共有されるまで内容は変わりません）。最新かどうかは、各事業所への電話や公式サイト・出典でご確認ください。町名・文字サイズ・距離の基準（駅）・お気に入り・比較の選択は、この端末内に保存されます。外部には送信されません。次回開いたときも復元されます。現在地そのものと、キーワード・カテゴリ・エリア・対応日・並び替えなどの絞り込みは保存されません（再読込で初期に戻ります）。家族メモの機能はありません。料金・空き状況などは事業者により異なります。利用前に電話でご確認ください。
-    <p class="settings-status" id="settingsStatus" aria-live="polite">町名・文字サイズ・距離の基準・お気に入り・比較を選ぶと、この端末内に保存されます。外部には送信されません。</p>
-    <button type="button" class="clear-settings" id="clearSettings">保存した設定（町名・文字サイズ・距離の基準・お気に入り・比較）を消して初期に戻す</button>
-  </div>
-
-  <section aria-label="困りごとから探す">
-    <h2>困りごとから探す</h2>
-    <div class="situations" id="situations"></div>
-    <div id="situationSteps"></div>
-  </section>
-
-  <section aria-label="町名から探す">
-    <h2>お住まいの町名から探す</h2>
-    <button type="button" class="townbtn" id="townToggle" aria-expanded="false">町名を選ぶ（50音表・よみがな検索）<span id="townSelectedLabel"></span></button>
-    <div class="panel hidden" id="townPanel">
-      <p style="margin:0">町の最初の文字を選ぶか、よみがなで探してください。選んだ町を担当する地域包括支援センターが自動で表示されます。選んだ町名はこの端末・ブラウザ内にのみ保存され、次回もその町で表示されます。</p>
-      <label class="f" for="townSearch">よみがな・町名で探す</label>
-      <input type="search" id="townSearch" placeholder="例：わかくさ、若草">
-      <div class="kana" id="kanaRows"></div>
-      <div class="townlist" id="townList"></div>
-      <button type="button" class="more" id="townClear">町名の選択を解除する</button>
-    </div>
-    <div id="hokatsuBox"></div>
-  </section>
-
-  <section aria-label="カテゴリから探す">
-    <h2>カテゴリから探す</h2>
-    <div class="chips" id="categoryChips"></div>
-    <p id="coverageNote" class="hidden" style="color:var(--dim)"></p>
-  </section>
-
-  <section class="panel" aria-label="絞り込み">
-    <h2 style="margin-top:0">絞り込み・並び替え</h2>
-    <button type="button" class="chip" id="favOnlyToggle" aria-pressed="false">☆ お気に入りだけ表示</button>
-    <p class="save-note">お気に入りは各カードの「☆ お気に入り」ボタンで登録でき、この端末内に保存されます。外部には送信されません。キーワード・エリア・対応日・並び替えなどの絞り込みは保存されません（再読込で初期に戻ります）。</p>
-    <label class="f" for="keyword">キーワード（事業所名・種類・特徴・町名など）</label>
-    <input type="search" id="keyword" placeholder="例：車いす、訪問看護、若草町">
-    <div class="grid2">
-      <div><label class="f" for="areaSel">エリア</label><select id="areaSel"></select></div>
-      <div><label class="f" for="daySel">対応日・時間</label>
-        <select id="daySel"><option value="all">指定なし</option><option value="sat">土曜対応（確認できたもののみ・休止中を除く139件）</option><option value="sun">日曜対応（確認できたもののみ・休止中を除く27件）</option><option value="h24-service">常時サービス（24時間・9件）</option><option value="h24-phone">24時間電話対応（57件）</option><option value="h24-emergency">緊急時対応（24時間・27件）</option></select></div>
-      <div><label class="f" for="baseSel">距離の基準（基準地点）</label>
-        <select id="baseSel"><option value="none">指定なし</option><option value="tomakomai-st">苫小牧駅から</option><option value="numanohata-st">沼ノ端駅から</option><option value="nishikioka-st">錦岡駅から</option><option value="current">現在地から</option></select></div>
-      <div><label class="f" for="sortSel">並び替え</label>
-        <select id="sortSel"><option value="category">カテゴリ順</option><option value="distance">近い順</option><option value="name">名前順</option></select></div>
-    </div>
-    <p class="filter-note">土曜・日曜対応は、サービス提供日として確認できた事業所だけを表示します（休止中は除きます）。事務所の営業日・休日とは異なる場合があります。例えば事務所が土日休みでも、サービス自体は土日に提供される事業所があります。表示されない事業所が必ず休みとは限りません。24時間は「常時サービス」「24時間電話対応」「緊急時対応」の3区分で表示します。</p>
-    <p class="save-note">距離の基準（駅）はこの端末内に保存されます。外部には送信されません。現在地は距離計算のためこの端末内でのみ使います。現在地そのものは保存も外部送信もされません。</p>
-    <p id="posMsg" style="color:var(--dim);margin:10px 0 0"></p>
-    <button type="button" class="more" id="resetFilters">絞り込みをすべて解除する</button>
-  </section>
-
-  <section id="results" aria-label="検索結果">
+  <section id="results" aria-label="絞り込みと検索結果">
     <div class="result-head"><h2 id="resultTitle">すべてのサービス</h2><p id="resultCount" style="font-weight:800;margin:0"></p></div>
+    <p id="coverageNote" class="hidden"></p>
+    <div class="filter-grid">
+      <select id="areaSel" aria-label="エリアで絞り込む"></select>
+      <select id="daySel" aria-label="対応日・時間で絞り込む"><option value="all">対応日：指定なし</option><option value="sat">土曜対応（確認できたもののみ・休止中を除く139件）</option><option value="sun">日曜対応（確認できたもののみ・休止中を除く27件）</option><option value="h24-service">常時サービス（24時間・9件）</option><option value="h24-phone">24時間電話対応（57件）</option><option value="h24-emergency">緊急時対応（24時間・27件）</option></select>
+      <select id="baseSel" aria-label="距離の基準（基準地点）を選ぶ"><option value="none">距離：指定なし</option><option value="tomakomai-st">苫小牧駅から</option><option value="numanohata-st">沼ノ端駅から</option><option value="nishikioka-st">錦岡駅から</option><option value="current">現在地から</option></select>
+      <select id="sortSel" aria-label="並び替えを選ぶ"><option value="category">並び：カテゴリ順</option><option value="distance">近い順</option><option value="name">名前順</option></select>
+    </div>
+    <div class="filter-actions">
+      <button type="button" class="chip" id="favOnlyToggle" aria-pressed="false">☆ お気に入りだけ表示</button>
+      <button type="button" id="resetFilters">絞り込みをすべて解除する</button>
+    </div>
+    <p id="posMsg" style="color:var(--dim);margin:10px 0 0"></p>
     <div class="cards" id="cards"></div>
     <div class="empty hidden" id="emptyBox">条件に合う事業所が見つかりませんでした。キーワードや絞り込みを変えてお試しください。困ったときは「緊急・相談はこちら」から地域包括支援センターへご相談ください。</div>
     <button type="button" class="more hidden" id="moreBtn">もっと見る</button>
@@ -192,11 +172,36 @@ footer{margin-top:36px;color:var(--dim);font-size:.9em;line-height:1.7}
     <div class="compare-grid" id="compareGrid"></div>
   </section>
 
+  <section id="situationsSection" aria-label="困りごとから探す">
+    <h2>困りごとから探す</h2>
+    <div class="situations" id="situations"></div>
+    <div id="situationSteps"></div>
+  </section>
+
+  <section id="categorySection" aria-label="カテゴリから探す">
+    <h2>カテゴリから探す</h2>
+    <div class="chips" id="categoryChips"></div>
+  </section>
+
+  <section id="townSection" aria-label="町名から探す">
+    <h2>お住まいの町名から探す</h2>
+    <button type="button" class="townbtn" id="townToggle" aria-expanded="false">町名を選ぶ（50音表・よみがな検索）<span id="townSelectedLabel"></span></button>
+    <div class="panel hidden" id="townPanel">
+      <p style="margin:0">町の最初の文字を選ぶか、よみがなで探してください。選んだ町を担当する地域包括支援センターが自動で表示されます。選んだ町名はこの端末・ブラウザ内にのみ保存され、次回もその町で表示されます。</p>
+      <label class="f" for="townSearch">よみがな・町名で探す</label>
+      <input type="search" id="townSearch" placeholder="例：わかくさ、若草">
+      <div class="kana" id="kanaRows"></div>
+      <div class="townlist" id="townList"></div>
+      <button type="button" class="more" id="townClear">町名の選択を解除する</button>
+    </div>
+    <div id="hokatsuBox"></div>
+  </section>
+
   <details class="guide">
     <summary>介護保険の申請・相談の流れ</summary>
     <div class="guide-body">
       <ol>
-        <li><strong>まず相談する</strong><br>お住まいの担当地域包括支援センター、または市役所介護福祉課（0144-32-6347）に相談します。担当が分からなくても大丈夫です。</li>
+        <li><strong>まず相談する</strong><br>お住まいの担当地域包括支援センター、または市役所介護福祉課（<a class="tel-inline" href="tel:0144326347" target="_blank" rel="noopener">0144-32-6347</a>）に相談します。担当が分からなくても大丈夫です。</li>
         <li><strong>要介護・要支援認定を申請する</strong><br>市役所介護福祉課（南庁舎1階15番窓口）に介護保険被保険者証を添えて申請します。郵送申請も可能で、地域包括支援センターや居宅介護支援事業所による代行申請もできます。</li>
         <li><strong>認定調査と主治医の意見書</strong><br>市の調査員が自宅や施設・病院を訪問して聞き取り調査を行い、あわせて主治医に意見書を求めます。</li>
         <li><strong>審査・認定結果の通知（約30日）</strong><br>介護認定審査会で介護の必要度が判定され、申請から約30日で結果が通知されます。</li>
@@ -212,9 +217,28 @@ footer{margin-top:36px;color:var(--dim);font-size:.9em;line-height:1.7}
     </div>
   </details>
 
+  <details class="guide about">
+    <summary>このアプリについて・更新と出典</summary>
+    <div class="guide-body about-body">
+      <p style="margin-top:0">苫小牧市で、食事・買い物・移動・介護の相談など、毎日の暮らしを支えるサービスを探せます。困りごとのボタンを押すか、町名や言葉で検索してください。</p>
+      <p><strong>共有用ページについて（全454件）</strong></p>
+      <p class="updated-line">最終更新：2026年12月13日 20:28（2026/12/13 電話リンク修正版）／データ時点：2026年12月12日</p>
+      <p>このページの情報はデータ時点の固定データで、共有用ページは自動更新されません（再共有されるまで内容は変わりません）。最新かどうかは、各事業所への電話や公式サイト・出典でご確認ください。町名・文字サイズ・距離の基準（駅）・お気に入り・比較の選択は、この端末内に保存されます。外部には送信されません。次回開いたときも復元されます。現在地そのものと、キーワード・カテゴリ・エリア・対応日・並び替えなどの絞り込みは保存されません（再読込で初期に戻ります）。家族メモの機能はありません。料金・空き状況などは事業者により異なります。利用前に電話でご確認ください。</p>
+      <p class="filter-note">土曜・日曜対応は、サービス提供日として確認できた事業所だけを表示します（休止中は除きます）。事務所の営業日・休日とは異なる場合があります。例えば事務所が土日休みでも、サービス自体は土日に提供される事業所があります。表示されない事業所が必ず休みとは限りません。24時間は「常時サービス」「24時間電話対応」「緊急時対応」の3区分で表示します。</p>
+      <p class="save-note">お気に入りは各カードの「☆ お気に入り」ボタンで登録でき、この端末内に保存されます。外部には送信されません。キーワード・エリア・対応日・並び替えなどの絞り込みは保存されません（再読込で初期に戻ります）。</p>
+      <p class="save-note">距離の基準（駅）はこの端末内に保存されます。外部には送信されません。現在地は距離計算のためこの端末内でのみ使います。現在地そのものは保存も外部送信もされません。</p>
+    </div>
+  </details>
+
+  <section class="settings-block" aria-label="保存した設定">
+    <h2>保存した設定</h2>
+    <p class="settings-status" id="settingsStatus" aria-live="polite">町名・文字サイズ・距離の基準・お気に入り・比較を選ぶと、この端末内に保存されます。外部には送信されません。</p>
+    <button type="button" class="clear-settings" id="clearSettings">保存した設定（町名・文字サイズ・距離の基準・お気に入り・比較）を消して初期に戻す</button>
+  </section>
+
   <footer>
-    <p style="margin:0">運営：苫小牧生活ナビ（公的機関とは関係のない非公式ページです）。掲載情報は2026年12月12日時点のもので正確性・網羅性を保証しません。料金目安は概算で実際の請求額を保証しません。緊急時は119へ。訂正・削除、権利に関するご連絡は苫小牧生活ナビのSNSアカウントのDMへお願いします。</p>
-    <p class="updated-line">最終更新：2026年12月12日 20:21（オンライン利用の注意書き追加）／データ時点：2026年12月12日</p>
+    <p style="margin:0">運営：苫小牧生活ナビ（公的機関とは関係のない非公式ページです）。掲載情報は2026年12月12日時点のもので正確性・網羅性を保証しません。料金目安は概算で実際の請求額を保証しません。緊急時は<a class="tel-inline" href="tel:119" target="_blank" rel="noopener">119</a>へ。訂正・削除、権利に関するご連絡は苫小牧生活ナビのSNSアカウントのDMへお願いします。</p>
+    <p class="updated-line">最終更新：2026年12月13日 20:28（2026/12/13 電話リンク修正版）／データ時点：2026年12月12日</p>
     <p style="margin:8px 0 0">掲載情報は固定データです（共有用ページは自動更新されません）。料金・空き状況などは事業者により異なります。利用前に電話でご確認ください。営業・受付時間なども変わることがあります。出典は各カードに表示しています。</p>
     <p style="margin:8px 0 0">※このページはブラウザで開くWebアプリです。インストールは不要ですが、利用にはインターネット接続が必要です（通信料はご利用者様のご負担となります）。圏外・機内モードでは使えません。</p>
   </footer>
@@ -252,6 +276,20 @@ var AKI_URL="https://www.city.tomakomai.hokkaido.jp/kenko/kaigo/sisetuaki/akitai
 var state={category:"all",keyword:"",area:"all",day:"all",baseId:"none",sort:"category",town:"",fontSize:"17",show:60,situation:"",kana:"",townSearch:"",myPos:null,compare:{},csort:"distance",favorites:{},favOnly:false};
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+/* Turn phone numbers inside plain text (notes, features, phone notes,
+   emergency descriptions) into tel: links. Short codes (119/110/188) are
+   only linked in dialling contexts (119へ / 119または110へ / （119）) so
+   prices and capacities like 110円・定員110人 stay plain text. */
+function linkify(s){
+  return esc(s).replace(/(^|[^0-9,])(#[0-9]{4}|0[0-9]{1,4}(?:-[0-9]{1,4})?-[0-9]{3,6}(?:\s*[（(]内線[0-9]+[）)])?|(?:119|110|188)(?=へ|または|）|\)))/g,function(m,pre,num){
+    var ext="",main=num,em=num.match(/^(.*?)(?:\s*[（(]内線([0-9]+)[）)])$/);
+    if(em){main=em[1];ext=";ext="+em[2]}
+    var digits=main.replace(/[^0-9]/g,"");
+    if(main.charAt(0)!=="#"&&main.length>3&&(digits.length<9||digits.length>11))return m;
+    var href=main.charAt(0)==="#"?"tel:%23"+digits:"tel:"+digits+ext;
+    return pre+'<a class="tel-inline" href="'+href+'" target="_blank" rel="noopener">'+num+'</a>';
+  });
+}
 function catOf(id){for(var i=0;i<CATEGORIES.length;i++)if(CATEGORIES[i].id===id)return CATEGORIES[i];return{label:id,short:id}}
 function basePos(){if(state.baseId==="current")return state.myPos;return BASES[state.baseId]||null}
 function distKm(a,b,c,d){var r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)*Math.sin(y/2);return 6371*2*Math.asin(Math.sqrt(h))}
@@ -412,15 +450,16 @@ function renderTownList(){
   });
 }
 function renderHokatsu(){
+  var qtLabel=$("quickTownLabel");if(qtLabel)qtLabel.textContent=state.town?state.town:"町を選ぶ";
   $("townSelectedLabel").textContent=state.town?"："+state.town+(settingsPersisted?"（選択中・この端末に保存済み）":"（選択中）"):"";
   var t=townInfo();
   if(!t){$("hokatsuBox").innerHTML="";return}
   var area=t[2],note=t[3]||"";
   if(area&&HOKATSU[area]){
     var h=HOKATSU[area];
-    $("hokatsuBox").innerHTML='<div class="hokatsu"><strong>'+esc(state.town)+'の担当地域包括支援センター</strong><br>'+esc(h.name)+'<br><span style="color:var(--dim)">'+esc(h.address)+'／開設 月〜金8:45〜17:15、緊急時は24時間電話相談できます。</span><a class="call" href="tel:'+h.phone.replace(/[^0-9]/g,"")+'">電話する '+esc(h.phone)+'</a></div>';
+    $("hokatsuBox").innerHTML='<div class="hokatsu"><strong>'+esc(state.town)+'の担当地域包括支援センター</strong><br>'+esc(h.name)+'<br><span style="color:var(--dim)">'+esc(h.address)+'／開設 月〜金8:45〜17:15、緊急時は24時間電話相談できます。</span><a class="call" href="tel:'+h.phone.replace(/[^0-9]/g,"")+'" target="_blank" rel="noopener">電話する '+esc(h.phone)+'</a></div>';
   }else{
-    $("hokatsuBox").innerHTML='<div class="hokatsu"><strong>'+esc(state.town)+'の担当について</strong><br>'+esc(note||"担当地区は番地などにより分かれるため、公式一覧でご確認ください。分からないときは市役所介護福祉課（0144-32-6347）へご相談ください。")+'<div class="guide-links"><a href="https://www.city.tomakomai.hokkaido.jp/kenko/kaigo/kaigoyobou/hokatsu-tomahot.html" target="_blank" rel="noreferrer">市公式：担当地区別の地域包括支援センター一覧</a></div></div>';
+    $("hokatsuBox").innerHTML='<div class="hokatsu"><strong>'+esc(state.town)+'の担当について</strong><br>'+linkify(note||"担当地区は番地などにより分かれるため、公式一覧でご確認ください。分からないときは市役所介護福祉課（0144-32-6347）へご相談ください。")+'<div class="guide-links"><a href="https://www.city.tomakomai.hokkaido.jp/kenko/kaigo/kaigoyobou/hokatsu-tomahot.html" target="_blank" rel="noreferrer">市公式：担当地区別の地域包括支援センター一覧</a></div></div>';
   }
 }
 $("townToggle").addEventListener("click",function(){
@@ -448,11 +487,11 @@ function renderCategories(){
 }
 function selectCategory(id){
   state.category=id;state.show=60;renderCategories();render();
-  document.getElementById("results").scrollIntoView({behavior:"smooth"});
+  document.getElementById("results").scrollIntoView({behavior:"auto"});
 }
 
 /* filters */
-$("areaSel").innerHTML='<option value="all">すべてのエリア</option>'+AREAS.map(function(a){return '<option value="'+a+'">'+a+'エリア</option>'}).join("");
+$("areaSel").innerHTML='<option value="all">エリア：すべて</option>'+AREAS.map(function(a){return '<option value="'+a+'">'+a+'エリア</option>'}).join("");
 $("keyword").addEventListener("input",function(e){state.keyword=e.target.value;state.show=60;render()});
 $("areaSel").addEventListener("change",function(e){state.area=e.target.value;state.show=60;render()});
 $("daySel").addEventListener("change",function(e){state.day=e.target.value;state.show=60;render()});
@@ -545,11 +584,11 @@ function cardHtml(p,compareView){
   compareView=compareView===true;
   var has=function(v){if(v==null)return false;var s=String(v).trim();return s!==""&&s!=="—"&&s!=="-"&&s!=="―"};
   var cat=catOf(p.category),dist=distOf(p);
-  var tel=(p.phone||"").replace(/[^0-9+]/g,"");
+  var tel=(p.phone||"").replace(/[^0-9]/g,"");
   var mapUrl=has(p.address)?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.name+" "+p.address):"";
   var hours="";
   if(has(p.hours)||has(p.serviceTime)||has(p.closedDays)){
-    hours='<div><dt>営業・受付</dt><dd>'+(has(p.hours)?esc(p.hours):"")+(has(p.serviceTime)?'<span style="display:block">サービス提供：'+esc(p.serviceTime)+'</span>':"")+(has(p.closedDays)?'<span style="display:block">休日：'+esc(p.closedDays)+'</span>':"")+'</dd></div>';
+    hours='<div><dt>営業・受付</dt><dd>'+(has(p.hours)?linkify(p.hours):"")+(has(p.serviceTime)?'<span style="display:block">サービス提供：'+linkify(p.serviceTime)+'</span>':"")+(has(p.closedDays)?'<span style="display:block">休日：'+linkify(p.closedDays)+'</span>':"")+'</dd></div>';
   }else{
     hours='<div><dt>営業・受付</dt><dd>未確認（電話でご確認ください）</dd></div>';
   }
@@ -557,24 +596,24 @@ function cardHtml(p,compareView){
   var inCompare=!!state.compare[p.key];
   var inFav=!!state.favorites[p.key];
   var featureList=(p.features||[]).filter(function(f){return has(f)&&f!==p.h24Label});
-  return '<article class="card'+(p.suspended?' suspended':'')+'"><div class="badges"><span class="badge main">'+esc(cat.short)+'</span>'+(p.suspended?'<span class="badge suspended">休止中</span>':'')+(has(p.subcategory)?'<span class="badge">'+esc(p.subcategory)+'</span>':"")
+  return '<article class="card'+(p.suspended?' suspended':'')+'"><div class="badges"><span class="badge main">'+esc(cat.short)+'</span>'+(p.suspended?'<span class="badge suspended">休止中</span>':'')+(has(p.subcategory)?'<span class="badge">'+linkify(p.subcategory)+'</span>':"")
     +(has(p.area)?'<span class="badge">'+(p.area==="全市"?"市内全域":esc(p.area)+"エリア")+'</span>':"")
     +(!p.suspended&&p.sat===1?'<span class="badge">土曜対応</span>':"")
     +(!p.suspended&&p.sun===1?'<span class="badge">日曜対応</span>':"")
     +(!p.suspended&&p.h24Label?'<span class="badge h24">'+esc(p.h24Label)+'</span>':"")
     +(dist!=null?'<span class="badge">📍 '+fmtDist(dist)+'</span>':"")
-    +'</div><h3>'+esc(p.name)+'</h3>'
-    +(has(p.operator)?'<p class="operator">'+esc(p.operator)+'</p>':"")
+    +'</div><h3>'+linkify(p.name)+'</h3>'
+    +(has(p.operator)?'<p class="operator">'+linkify(p.operator)+'</p>':"")
     +'<dl>'
-    +(has(p.address)?'<div><dt>住所</dt><dd>'+esc(p.address)+'</dd></div>':(compareView?'<div><dt>住所</dt><dd>未確認</dd></div>':""))
+    +(has(p.address)?'<div><dt>住所</dt><dd>'+linkify(p.address)+'</dd></div>':(compareView?'<div><dt>住所</dt><dd>未確認</dd></div>':""))
     +hours
-    +(has(p.price)?'<div><dt>料金</dt><dd>'+esc(p.price)+'</dd></div>':'<div><dt>料金</dt><dd>未確認（電話でご確認ください）</dd></div>')
+    +(has(p.price)?'<div><dt>料金</dt><dd>'+linkify(p.price)+'</dd></div>':'<div><dt>料金</dt><dd>未確認（電話でご確認ください）</dd></div>')
     +vacancy+'</dl>'
-    +(featureList.length?'<div class="features">'+featureList.map(function(f){return '<span>'+esc(f)+'</span>'}).join("")+'</div>':"")
-    +(has(p.notes)?'<p class="notes">'+esc(p.notes)+'</p>':"")
+    +(featureList.length?'<div class="features">'+featureList.map(function(f){return '<span>'+linkify(f)+'</span>'}).join("")+'</div>':"")
+    +(has(p.notes)?'<p class="notes">'+linkify(p.notes)+'</p>':"")
     +'<div class="card-actions">'
-    +(tel?'<a class="call" href="tel:'+tel+'" aria-label="'+esc(p.name)+'に電話する '+esc(p.phone)+'">📞 電話する '+esc(p.phone)+'</a>':'')
-    +(has(p.phoneNote)?'<p class="phone-note">電話注記：'+esc(p.phoneNote)+'</p>':"")
+    +(tel?'<a class="call" href="tel:'+tel+'" target="_blank" rel="noopener" aria-label="'+esc(p.name)+'に電話する '+esc(p.phone)+'">📞 電話する '+esc(p.phone)+'</a>':'')
+    +(has(p.phoneNote)?'<p class="phone-note">電話注記：'+linkify(p.phoneNote)+'</p>':"")
     +'<div class="linkrow">'
     +(mapUrl?'<a href="'+mapUrl+'" target="_blank" rel="noreferrer">📍 地図</a>':"")
     +(has(p.website)&&/^https?:\/\//.test(p.website)?'<a href="'+esc(p.website)+'" target="_blank" rel="noreferrer">公式サイト</a>':"")
@@ -679,16 +718,17 @@ function renderEmergency(){
     {title:"消費者ホットライン（188）",desc:"消費者センターが休みのとき・お急ぎのときの全国共通ダイヤル。",phone:"188",label:"188に電話"}
   ]);
   $("emergencyList").innerHTML=items.map(function(it){
-    return '<div class="em-item'+(it.danger?" danger":"")+'"><strong style="font-size:1.1em">'+esc(it.title)+'</strong><p style="margin:6px 0 0">'+esc(it.desc)+'</p><a class="call'+(it.danger?" danger":"")+'" href="tel:'+it.phone.replace(/[^0-9]/g,"")+'">📞 '+esc(it.label)+' '+esc(it.phone)+'</a></div>';
+    return '<div class="em-item'+(it.danger?" danger":"")+'"><strong style="font-size:1.1em">'+linkify(it.title)+'</strong><p style="margin:6px 0 0">'+linkify(it.desc)+'</p><a class="call'+(it.danger?" danger":"")+'" href="tel:'+it.phone.replace(/[^0-9]/g,"")+'" target="_blank" rel="noopener">📞 '+esc(it.label)+' '+esc(it.phone)+'</a></div>';
   }).join("");
   if(!h){
     $("hokatsuList").innerHTML='<h3 style="margin-top:26px;font-size:1.1em">地域包括支援センター（担当地区別）</h3><p style="color:var(--dim)">お住まいの町を選ぶと担当が自動で表示されます。開設は月〜金8:45〜17:15、緊急時は24時間電話相談できます。</p>'
-      +AREAS.map(function(a){var x=HOKATSU[a];return '<div class="em-item"><strong>'+esc(x.name)+'</strong><br><span style="color:var(--dim)">'+esc(x.address)+'</span><a class="call" href="tel:'+x.phone.replace(/[^0-9]/g,"")+'">📞 '+esc(x.phone)+'</a></div>'}).join("");
+      +AREAS.map(function(a){var x=HOKATSU[a];return '<div class="em-item"><strong>'+esc(x.name)+'</strong><br><span style="color:var(--dim)">'+esc(x.address)+'</span><a class="call" href="tel:'+x.phone.replace(/[^0-9]/g,"")+'" target="_blank" rel="noopener">📞 '+esc(x.phone)+'</a></div>'}).join("");
   }else $("hokatsuList").innerHTML="";
 }
 $("openEmergency").addEventListener("click",function(){renderEmergency();$("emergencyOverlay").classList.remove("hidden");document.body.style.overflow="hidden"});
 $("closeEmergency").addEventListener("click",function(){$("emergencyOverlay").classList.add("hidden");document.body.style.overflow=""});
 
+var quickTownBtn=$("quickTown");if(quickTownBtn)quickTownBtn.addEventListener("click",function(){if($("townPanel").classList.contains("hidden"))$("townToggle").click()});
 renderSituations();renderKana();renderTownList();renderHokatsu();renderCategories();updateFavToggle();render();renderCompare();
 </script>
 </body>

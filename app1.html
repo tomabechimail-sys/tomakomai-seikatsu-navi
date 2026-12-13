@@ -13,31 +13,47 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-main{max-width:768px;margin:0 auto;padding:20px 16px 64px}
-h1{font-size:30px;line-height:1.25;margin:10px 0 8px;color:var(--accent-strong)}
+main{max-width:768px;margin:0 auto;padding:12px 16px 64px}
+h1{font-size:24px;line-height:1.25;margin:0;color:var(--accent-strong)}
+.head-meta{margin:2px 0 8px;font-size:13.5px;line-height:1.45;color:var(--dim);font-weight:700}
+#save-status:not(:empty){display:block;margin:0 0 8px;color:var(--red);font-weight:700;font-size:14px;line-height:1.5}
 h2{font-size:24px;margin:0 0 4px}
 h3{font-size:18px;margin:0}
 p{font-size:16px;line-height:1.65}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0}
 a{color:inherit}
+a[href^="tel:"]{touch-action:manipulation}
+.tel-inline{color:var(--accent-strong);font-weight:800;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 .kicker{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:800;margin:0;padding:5px 14px;border-radius:999px;font-size:15px}
 .lead{margin:8px 0 0}
-.top-calls .big-call{min-height:56px;flex-direction:row;gap:8px}
-.top-calls .big-call b{font-size:26px}
-.shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-@media(min-width:640px){.shortcuts{grid-template-columns:repeat(4,1fr)}}
-.shortcut{min-height:52px;border-radius:12px;background:var(--surface);font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;text-decoration:none}
-.sticky-bar{position:sticky;top:0;z-index:30;margin:16px -16px 0;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--border)}
+.emergency-bar{background:var(--surface);border:2px solid var(--red);border-radius:12px;padding:8px}
+.emergency-bar .top-calls{grid-template-columns:1fr 1fr 1.15fr;gap:6px;margin-top:0}
+#emergency-jump{white-space:nowrap;font-size:14px}
+.top-calls .big-call{min-height:46px;flex-direction:row;gap:6px;border-radius:10px;padding:6px 4px}
+.top-calls .big-call b{font-size:22px}
+.top-calls .big-call span{font-size:14px}
+.shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.shortcut{min-height:46px;border-radius:10px;background:var(--bg);font-weight:800;font-size:14.5px;line-height:1.3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px 4px;text-decoration:none}
+.shortcut>span:first-child{white-space:nowrap}
+.sc-num{font-size:12.5px;font-weight:700;color:var(--dim)}
+.safety-note{margin:6px 0 0;font-size:13.5px;line-height:1.55}
+.sticky-bar{position:sticky;top:0;z-index:30;margin:10px -16px 0;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--border)}
 .situation-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
-.situation-chip{flex:0 0 auto;min-height:48px;border-radius:999px;padding:8px 16px;background:var(--red);color:#fff;font-weight:800;font-size:16px;white-space:nowrap}
+.situation-chip{flex:0 0 auto;min-height:42px;border-radius:999px;padding:6px 14px;background:var(--red);color:#fff;font-weight:800;font-size:15px;white-space:nowrap}
 .situation-chip[aria-pressed=true]{background:#a63a0c;outline:2px solid var(--red);outline-offset:1px}
 .situation-chip.all{background:var(--surface);color:var(--text)}
 .situation-chip.all[aria-pressed=true]{background:var(--accent);color:var(--on-accent);outline:none}
 .search-row{display:flex;gap:8px;margin-top:4px}
-.search-row input[type=text]{flex:1;min-width:0;margin-top:0;background:var(--surface)}
-.kw-clear{flex:0 0 auto;min-height:52px;border-radius:12px;background:var(--surface);padding:8px 12px;font-weight:700;font-size:16px}
-.call119-mini{flex:0 0 auto;min-height:52px;border-radius:12px;background:var(--red);color:#fff;padding:8px 16px;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.search-row input[type=text]{flex:1;min-width:0;margin-top:0;background:var(--surface);min-height:46px}
+.kw-clear{flex:0 0 auto;min-height:46px;border-radius:12px;background:var(--surface);padding:8px 12px;font-weight:700;font-size:16px}
+.call119-mini{flex:0 0 auto;min-height:46px;border-radius:12px;background:var(--red);color:#fff;padding:8px 16px;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.list-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#list-section h2{font-size:20px}
+#pos-msg{margin:0}
+#pos-msg:not(:empty){margin-top:8px}
+#list-save-msg{margin:0}
+#list-save-msg:not(:empty){margin-top:6px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .note{background:var(--surface);border-radius:12px;padding:12px;margin-top:12px}
 .share-note{border:2px solid var(--border)}
@@ -66,20 +82,25 @@ ol li,ul li{margin:6px 0}
 label.field{display:block;font-weight:700;font-size:16px;margin-top:12px}
 input[type=text],input[type=tel],select{width:100%;min-height:52px;border:1px solid var(--border);border-radius:12px;background:var(--bg);padding:8px 12px;font-size:17px;margin-top:4px}
 .primary{min-height:56px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:18px;padding:10px 20px;flex:1}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .chips.scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
-.chip{min-height:48px;border-radius:999px;padding:8px 16px;background:var(--surface);font-weight:700;font-size:16px}
+.chip{min-height:42px;border-radius:999px;padding:6px 14px;background:var(--surface);font-weight:700;font-size:15px}
 .chips.scroll .chip{flex:0 0 auto;white-space:nowrap}
 .chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
 .chip.inbox{background:var(--bg)}
-.urgency{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-.urgency button{min-height:52px;border-radius:12px;background:var(--surface);font-weight:800;font-size:16px;padding:8px 2px}
+.chip.inbox[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.urgency{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.urgency button{min-height:42px;border-radius:12px;background:var(--surface);font-weight:800;font-size:13.5px;padding:6px 2px;white-space:nowrap}
 .urgency button[aria-pressed=true]{background:var(--red);color:#fff}
-.filters{background:var(--surface);border-radius:16px;padding:16px;margin-top:16px}
-.filter-grid{display:grid;grid-template-columns:1fr;gap:4px}
-@media(min-width:640px){.filter-grid{grid-template-columns:1fr 1fr 1fr;gap:12px}}
-.count{font-size:18px;font-weight:800;margin:16px 0 0}
-.provider{background:var(--surface);border-radius:16px;padding:16px;margin-top:12px;box-shadow:0 1px 3px rgba(0,0,0,.10)}
+@media(min-width:640px){.urgency button{font-size:15px}.shortcut{font-size:15px}}
+.filters{background:var(--surface);border-radius:16px;padding:12px;margin-top:10px}
+.filter-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.filters label.field{font-size:14px}
+.filters select{min-height:44px;font-size:14px;padding:6px 4px}
+.filters .chips{margin-top:8px}
+.filters .chip{min-height:40px;font-size:14px;padding:6px 12px}
+.count{font-size:16px;font-weight:800;margin:0}
+.provider{background:var(--surface);border-radius:16px;padding:16px;margin-top:10px;box-shadow:0 1px 3px rgba(0,0,0,.10)}
 .provider h3{font-size:20px;line-height:1.4}
 .fav-star{color:#b97d0a}
 .provider-actions{display:flex;gap:8px;margin-top:12px}
@@ -109,21 +130,22 @@ dl div{margin-top:6px} dt{display:inline;font-weight:800} dd{display:inline;marg
 <body><div id="seikatsu-navi-back" style="position:fixed;top:0;left:0;right:0;height:44px;background:#0e7c86;color:#fff;z-index:99999;display:flex;align-items:center;padding:0 14px;font-family:sans-serif"><a href="./" style="color:#fff;text-decoration:none;font-weight:bold;font-size:15px">← 一覧に戻る</a></div><style>body{padding-top:44px !important}</style>
 <main>
 <section>
-<p class="kicker">苫小牧市の冬の困りごと</p>
-<h1>今すぐ困っている</h1>
-<p class="lead">状況を選ぶと、すぐ対応できる業者・施設を先に表示します。最初は上位10件だけを表示し、続きは「さらに10件見る」で開けます。<span id="counts"></span></p>
+<h1>苫小牧市 冬の困りごとナビ</h1>
+<p class="head-meta"><span id="counts"></span><span id="page-updated">最終更新：2026年12月13日 20:54 電話リンク修正版（ページ更新）／掲載データ時点：2026年12月12日</span></p>
+<span id="save-status" role="status"></span>
+<div class="emergency-bar" role="group" aria-label="緊急連絡先">
 <div class="emergency-grid top-calls">
-<a class="big-call call119" href="tel:119" aria-label="119番 火事・救急に電話する"><b>119</b><span>火事・救急</span></a>
-<a class="big-call call110" href="tel:110" aria-label="110番 警察に電話する"><b>110</b><span>警察・事故</span></a>
-</div>
-<div class="shortcuts" role="group" aria-label="緊急連絡先への近道">
-<a class="shortcut" href="tel:0120165597" aria-label="停電情報 自動応答 0120-165-597に電話する">停電 0120-165-597</a>
-<a class="shortcut" href="tel:0144325384" aria-label="苫小牧ガス 緊急連絡先 0144-32-5384に電話する">ガス漏れ 0144-32-5384</a>
-<a class="shortcut" href="tel:0144314747" aria-label="水道修理センター 0144-31-4747に電話する">水道凍結・漏水 0144-31-4747</a>
+<a class="big-call call119" href="tel:119" target="_blank" rel="noopener" aria-label="119番 火事・救急に電話する"><b>119</b><span>火事・救急</span></a>
+<a class="big-call call110" href="tel:110" target="_blank" rel="noopener" aria-label="110番 警察に電話する"><b>110</b><span>警察・事故</span></a>
 <button type="button" class="shortcut" id="emergency-jump">緊急連絡先一覧 ↓</button>
 </div>
-<p class="note">賃貸・アパートの方は、まず大家さん・管理会社へ連絡を（市の案内）。水道管が凍ったときは熱湯をかけず、ぬるま湯でゆっくり温めてください。</p>
-<p class="note share-note"><span class="updated" id="page-updated">最終更新：2026年12月13日 09:35（ページ更新）／掲載データ時点：2026年12月12日</span>掲載情報は<strong>2026年12月12日時点</strong>の固定データです。この共有ページは自動では更新されません（再公開されるまでこの内容のままです）。ホーム画面ウィジェットもありません。お気に入り、マイ緊急連絡先、電話する前の確認チェックリスト、検索・絞り込み条件は、この端末内に保存されます。外部には送信されません。次回開いたときも復元されます。<span id="save-status" role="status"></span></p>
+<div class="shortcuts" role="group" aria-label="緊急連絡先への近道">
+<a class="shortcut" href="tel:0120165597" target="_blank" rel="noopener" aria-label="停電情報 自動応答 0120-165-597に電話する"><span>停電</span><span class="sc-num">0120-165-597</span></a>
+<a class="shortcut" href="tel:0144325384" target="_blank" rel="noopener" aria-label="苫小牧ガス 緊急連絡先 0144-32-5384に電話する"><span>ガス漏れ</span><span class="sc-num">0144-32-5384</span></a>
+<a class="shortcut" href="tel:0144314747" target="_blank" rel="noopener" aria-label="水道修理センター 0144-31-4747に電話する"><span>水道凍結・漏水</span><span class="sc-num">0144-31-4747</span></a>
+</div>
+<p class="safety-note">賃貸・アパートの方は、まず大家さん・管理会社へ連絡を（市の案内）。水道管が凍ったときは熱湯をかけず、ぬるま湯でゆっくり温めてください。</p>
+</div>
 </section>
 
 <div class="sticky-bar">
@@ -132,12 +154,12 @@ dl div{margin-top:6px} dt{display:inline;font-weight:800} dd{display:inline;marg
 <label class="sr-only" for="kw">キーワード検索</label>
 <input type="text" id="kw" placeholder="検索：凍結・灯油・沼ノ端" autocomplete="off">
 <button type="button" class="kw-clear" id="kw-clear" aria-label="検索をクリア" hidden>クリア</button>
-<a class="call119-mini" href="tel:119" aria-label="119番 火事・救急に電話する">119</a>
+<a class="call119-mini" href="tel:119" target="_blank" rel="noopener" aria-label="119番 火事・救急に電話する">119</a>
 </div>
 </div>
 
-<section id="list-section" style="margin-top:20px;scroll-margin-top:132px">
-<h2>業者・施設を探す</h2>
+<section id="list-section" style="margin-top:12px;scroll-margin-top:116px">
+<div class="list-head"><h2>業者・施設を探す</h2><p class="count" id="result-count" role="status"></p></div>
 <div class="chips scroll" id="cats" role="group" aria-label="目的カテゴリー"></div>
 <div class="urgency" id="urgency" role="group" aria-label="緊急度"></div>
 <div class="filters">
@@ -150,24 +172,22 @@ dl div{margin-top:6px} dt{display:inline;font-weight:800} dd{display:inline;marg
 <option value="name">名前順</option>
 </select></label>
 </div>
-<p class="dim">現在地は距離計算のためこの端末内でのみ使います。現在地そのものと「現在地から」の選択は保存されません。検索語・所在地エリア・距離の基準（駅／市役所）・並び替え・カテゴリーなどの絞り込み条件は、この端末内に保存されます。外部には送信されません。消去は下の「マイ緊急連絡先」内の「保存データをすべて消去」からできます。</p>
 <p id="pos-msg"></p>
-<div class="chips" id="toggles"></div>
+<div class="chips scroll" id="toggles"></div>
 </div>
-<p class="count" id="result-count" role="status"></p>
 <p class="dim" id="list-save-msg" role="status"></p>
 <div id="list"></div>
 <div id="list-more"></div>
 </section>
 
-<section class="card" id="emergency-section" style="scroll-margin-top:132px">
+<section class="card" id="emergency-section" style="scroll-margin-top:116px">
 <h2>緊急連絡先</h2>
 <div class="emergency-grid">
-<a class="big-call call119" href="tel:119" aria-label="119番 火事・救急に電話する"><b>119</b><span>火事・救急</span></a>
-<a class="big-call call110" href="tel:110" aria-label="110番 警察に電話する"><b>110</b><span>警察・事故</span></a>
+<a class="big-call call119" href="tel:119" target="_blank" rel="noopener" aria-label="119番 火事・救急に電話する"><b>119</b><span>火事・救急</span></a>
+<a class="big-call call110" href="tel:110" target="_blank" rel="noopener" aria-label="110番 警察に電話する"><b>110</b><span>警察・事故</span></a>
 </div>
 <div id="emergency"></div>
-<p>苫小牧市役所 代表（夜間・休日の窓口案内）：<a href="tel:0144326111" aria-label="苫小牧市役所代表 0144-32-6111に電話する"><strong>0144-32-6111</strong></a></p>
+<p>苫小牧市役所 代表（夜間・休日の窓口案内）：<a href="tel:0144326111" target="_blank" rel="noopener" aria-label="苫小牧市役所代表 0144-32-6111に電話する"><strong>0144-32-6111</strong></a></p>
 </section>
 
 <section class="card">
@@ -199,7 +219,7 @@ dl div{margin-top:6px} dt{display:inline;font-weight:800} dd{display:inline;marg
 
 <section class="card">
 <h2>自分でできる応急処置</h2>
-<p>業者を呼ぶ前に確認できる手順です。危険な作業は無理せず、業者や119へつないでください。</p>
+<p>業者を呼ぶ前に確認できる手順です。危険な作業は無理せず、業者や<a class="tel-inline" href="tel:119" target="_blank" rel="noopener" aria-label="119番 火事・救急に電話する">119</a>へつないでください。</p>
 <div id="diy"></div>
 </section>
 
@@ -234,21 +254,28 @@ dl div{margin-top:6px} dt{display:inline;font-weight:800} dd{display:inline;marg
 <section class="card">
 <h2>苫小牧市の公式情報</h2>
 <div id="official"></div>
-<p>道路の除雪に関する相談：道路管理事務所 0144-73-5000。水道の相談：上下水道部 水道窓口課 0144-32-6695。</p>
+<p>道路の除雪に関する相談：道路管理事務所 <a class="tel-inline" href="tel:0144735000" target="_blank" rel="noopener" aria-label="道路管理事務所 0144-73-5000に電話する">0144-73-5000</a>。水道の相談：上下水道部 水道窓口課 <a class="tel-inline" href="tel:0144326695" target="_blank" rel="noopener" aria-label="上下水道部 水道窓口課 0144-32-6695に電話する">0144-32-6695</a>。</p>
 <p class="dim">営業時間・料金・対応可否は変わることがあります。電話で最新情報をご確認ください。距離は所在地の町名の位置からの目安です。掲載情報は2026年12月12日に公式情報で確認した固定データで、この共有ページでは自動更新されません。</p>
 </section>
 
+<details class="card">
+<summary>このアプリについて・更新と出典</summary>
+<p>状況を選ぶと、すぐ対応できる業者・施設を先に表示します。最初は上位10件だけを表示し、続きは「さらに10件見る」で開けます。</p>
+<p>掲載情報は<strong>2026年12月12日時点</strong>の固定データです。この共有ページは自動では更新されません（再公開されるまでこの内容のままです）。ホーム画面ウィジェットもありません。お気に入り、マイ緊急連絡先、電話する前の確認チェックリスト、検索・絞り込み条件は、この端末内に保存されます。外部には送信されません。次回開いたときも復元されます。</p>
+<p>現在地は距離計算のためこの端末内でのみ使います。現在地そのものと「現在地から」の選択は保存されません。検索語・所在地エリア・距離の基準（駅／市役所）・並び替え・カテゴリーなどの絞り込み条件は、この端末内に保存されます。外部には送信されません。消去は「マイ緊急連絡先」内の「保存データをすべて消去」からできます。</p>
+</details>
+
 <footer class="legal-footer">
-<p id="footer-updated">最終更新：2026年12月13日 09:35（ページ更新）／掲載データ時点：2026年12月12日</p>
+<p id="footer-updated">最終更新：2026年12月13日 20:54 電話リンク修正版（ページ更新）／掲載データ時点：2026年12月12日</p>
 <p>※このページはブラウザで開くWebアプリです。インストールは不要ですが、利用にはインターネット接続が必要です（通信料はご利用者様のご負担となります）。圏外・機内モードでは使えません。</p>
-<p>この共有ページは自動では更新されません。運営：苫小牧生活ナビ（公的機関とは関係のない非公式ページです）。掲載情報は2026年12月12日時点のもので正確性・網羅性を保証しません。料金・対応可否は各事業者へ直接ご確認ください。緊急時は119・110へ。訂正・削除、権利に関するご連絡は苫小牧生活ナビのSNSアカウントのDMへお願いします。</p>
+<p>この共有ページは自動では更新されません。運営：苫小牧生活ナビ（公的機関とは関係のない非公式ページです）。掲載情報は2026年12月12日時点のもので正確性・網羅性を保証しません。料金・対応可否は各事業者へ直接ご確認ください。緊急時は<a class="tel-inline" href="tel:119" target="_blank" rel="noopener" aria-label="119番 火事・救急に電話する">119</a>・<a class="tel-inline" href="tel:110" target="_blank" rel="noopener" aria-label="110番 警察に電話する">110</a>へ。訂正・削除、権利に関するご連絡は苫小牧生活ナビのSNSアカウントのDMへお願いします。</p>
 </footer>
 </main>
 <script>
 "use strict";
 /* Rebuild note: update PAGE_UPDATED_AT (JST) whenever this page is rebuilt/re-shared.
    DATA_AS_OF is the provider-data snapshot date; advance it only when the data itself is refreshed. */
-var PAGE_UPDATED_AT="2026年12月13日 09:35";
+var PAGE_UPDATED_AT="2026年12月13日 20:54 電話リンク修正版";
 var DATA_AS_OF="2026年12月12日";
 function renderUpdated(){var t="最終更新："+PAGE_UPDATED_AT+"（ページ更新）／掲載データ時点："+DATA_AS_OF;var a=document.getElementById("page-updated"),b=document.getElementById("footer-updated");if(a)a.textContent=t;if(b)b.textContent=t;}
 var CATS=[
@@ -287,7 +314,7 @@ var EMERGENCY=[
 {title:"停電",desc:"北海道電力ネットワークの停電情報。自動音声でも確認できます。",phone:"0120-165-597",phoneLabel:"停電情報 自動応答（24時間）",links:[{label:"停電情報マップ・一覧",url:"https://teiden-info.hepco.co.jp/teiden_top.html"},{label:"北海道電力ネットワーク 問い合わせ",url:"https://www.hepco.co.jp/network/stable_supply/safety/contact.html"}]},
 {title:"ガス漏れ・ガス臭い",desc:"火を使わず、換気扇や電気のスイッチにも触らず（火花の原因）、すぐ契約先へ。都市ガスは苫小牧ガス、プロパンは契約中の販売店へ。",phone:"0144-32-5384",phoneLabel:"苫小牧ガス 緊急連絡先（24時間・都市ガス）",links:[{label:"苫小牧ガス ガス漏れの注意",url:"https://www.tomagas.co.jp/caution02/"},{label:"苫ガス燃料 ガス臭いときは（プロパンの例）",url:"https://nenryo.tomagas.co.jp/%e3%82%ac%e3%82%b9%e8%87%ad%e3%81%84%e3%81%a8%e3%81%8d%e3%81%af/"}]},
 {title:"水道の凍結・漏水",desc:"市の水道修理センターと上下水道部。夜間・休日の市の窓口は代表電話へ。",phone:"0144-31-4747",phoneLabel:"水道修理センター",links:[{label:"苫小牧市 上下水道部の案内",url:"https://www.city.tomakomai.hokkaido.jp/group/group_212.html"}]},
-{title:"道路の通行止め・路面状況",desc:"国道・道道は道路情報システム、市道は市の案内。道路の異常（落下物・陥没等）は道路緊急ダイヤル#9910（24時間・無料）。事故は110へ。",links:[{label:"国道・道道 通行止め情報",url:"https://www.road-info-prvs.mlit.go.jp/roadinfo/fp/fp111TsukodomeList_PR_saigai_81.html"},{label:"苫小牧市道の案内",url:"https://www.city.tomakomai.hokkaido.jp/shisei/toshikensetsu/midorikosenkyou.html"},{label:"道路緊急ダイヤル#9910（国土交通省）",url:"https://www.mlit.go.jp/road/dia/"}]},
+{title:"道路の通行止め・路面状況",desc:"国道・道道は道路情報システム、市道は市の案内。道路の異常（落下物・陥没等）は道路緊急ダイヤル#9910（24時間・無料）。事故は110へ。",phone:"#9910",phoneLabel:"道路緊急ダイヤル（24時間・無料）",links:[{label:"国道・道道 通行止め情報",url:"https://www.road-info-prvs.mlit.go.jp/roadinfo/fp/fp111TsukodomeList_PR_saigai_81.html"},{label:"苫小牧市道の案内",url:"https://www.city.tomakomai.hokkaido.jp/shisei/toshikensetsu/midorikosenkyou.html"},{label:"道路緊急ダイヤル（国土交通省）",url:"https://www.mlit.go.jp/road/dia/"}]},
 {title:"JR・バスの運休",desc:"JR北海道の運行情報と道南バスの案内。",phone:"0144-55-7125",phoneLabel:"道南バス 苫小牧営業所",links:[{label:"JR北海道 列車運行情報",url:"https://www3.jrhokkaido.co.jp/webunkou/"},{label:"道南バス 公式",url:"https://www.donanbus.co.jp/"}]},
 {title:"気象警報・注意報",desc:"気象庁の警報・注意報。北海道→胆振地方→苫小牧市を選んで確認してください。",links:[{label:"気象庁 警報・注意報",url:"https://www.data.jma.go.jp/multi/warn/index.html?lang=jp"}]}];
 var DIY=[
@@ -376,6 +403,24 @@ var RAW=[
 ];
 var PROVIDERS=RAW.map(function(r){return{id:r[0],name:r[1],cats:r[2],urgency:r[3],district:r[4],area:r[5],address:r[6],lat:r[7],lng:r[8],phone:r[9],hours:r[10],openTime:r[11],closeTime:r[12],closed:r[13],price:r[14],note:r[15]==="S"?SNOTE:r[15],url:r[16],source:r[17]==="P"?PDF:(r[17]||r[16]),is24:!!r[18],emergency:!!r[19],checkedAt:r[20]||"2026-12-12"};});
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+/* tel: href for a displayed number. "#" must be percent-encoded (%23),
+   otherwise it starts a URL fragment and #9910 / #8139 dial nothing. */
+function telHref(phone){return "tel:"+String(phone).replace(/[^0-9+#]/g,"").replace(/#/g,"%23");}
+/* Wrap phone numbers inside descriptive text (notes, warnings, memos) in
+   tel: links so no displayed number is text-only. Matches #9910-style short
+   dials, hyphenated / bare Japanese numbers, and 119 / 110 when used as
+   "119へ" etc. Address and price figures do not match these shapes. */
+function linkifyPhones(text){
+ return esc(text).replace(/(^|[^0-9A-Za-z#])(\+81(?:-\d+)+|#\d{4}|0120-\d{6}|0\d{1,4}-\d{1,4}-\d{4}|0\d{9,10}|119|110)(?=$|[^0-9])/g,
+  function(m,prefix,num,offset,whole){
+   if(num==="119"||num==="110"){
+    var next=whole.charAt(offset+m.length);
+    if("へ・番にを".indexOf(next)<0)return m;
+   }
+   var label=(num==="119"||num==="110")?num+"番に電話する":num+"に電話する";
+   return prefix+'<a class="tel-inline" href="'+telHref(num)+'" target="_blank" rel="noopener" aria-label="'+label+'">'+num+"</a>";
+  });
+}
 function distKm(aLat,aLng,bLat,bLng){var R=6371,dLat=(bLat-aLat)*Math.PI/180,dLng=(bLng-aLng)*Math.PI/180;var s=Math.pow(Math.sin(dLat/2),2)+Math.cos(aLat*Math.PI/180)*Math.cos(bLat*Math.PI/180)*Math.pow(Math.sin(dLng/2),2);return 2*R*Math.asin(Math.sqrt(s));}
 var holidayCache={};
 function jpHolidays(year){
@@ -602,15 +647,15 @@ function renderStatic(){
  var open=PROVIDERS.filter(function(p){return openState(p)==="open";}).length;
  $("counts").textContent="掲載"+PROVIDERS.length+"件／24時間対応"+h24+"件／今営業中"+open+"件。";
  $("emergency").innerHTML=EMERGENCY.map(function(e){
-  var h='<div class="subbox"><h3>'+esc(e.title)+'</h3><p>'+esc(e.desc)+'</p><div class="btnrow">';
-  if(e.phone)h+='<a class="btn phone" style="flex:1 1 auto" href="tel:'+e.phone.replace(/[^0-9+#]/g,"")+'" aria-label="'+esc(e.phoneLabel+" "+e.phone)+'に電話する">📞 '+esc(e.phoneLabel+" "+e.phone)+'</a>';
+  var h='<div class="subbox"><h3>'+esc(e.title)+'</h3><p>'+linkifyPhones(e.desc)+'</p><div class="btnrow">';
+  if(e.phone)h+='<a class="btn phone" style="flex:1 1 auto" href="'+telHref(e.phone)+'" target="_blank" rel="noopener" aria-label="'+esc(e.phoneLabel+" "+e.phone)+'に電話する">📞 '+esc(e.phoneLabel+" "+e.phone)+'</a>';
   h+=e.links.map(function(l){return '<a class="btn surface" href="'+esc(l.url)+'" target="_blank" rel="noreferrer" aria-label="'+esc(l.label)+'">'+esc(l.label)+' ↗</a>';}).join("");
   return h+"</div></div>";
  }).join("");
  $("diy").innerHTML=DIY.map(function(d){
   return '<details class="sub"><summary>'+esc(d.title)+'</summary><ol>'+
-   d.steps.map(function(st){return "<li>"+esc(st)+"</li>";}).join("")+
-   '</ol><p class="warn"><strong>注意：</strong>'+esc(d.warn)+'</p>'+
+   d.steps.map(function(st){return "<li>"+linkifyPhones(st)+"</li>";}).join("")+
+   '</ol><p class="warn"><strong>注意：</strong>'+linkifyPhones(d.warn)+'</p>'+
    '<a class="btn surface" href="'+esc(d.source)+'" target="_blank" rel="noreferrer" aria-label="出典 '+esc(d.sourceLabel)+'">出典：'+esc(d.sourceLabel)+' ↗</a></details>';
  }).join("");
  $("official").innerHTML=OFFICIAL_LINKS.map(function(l){
@@ -722,17 +767,17 @@ function renderList(){
   /* Phone and detail toggle are siblings (never nested), so tapping the
      phone button cannot open/close the detail. */
   h+='<div class="provider-actions">';
-  if(p.phone)h+='<a class="btn phone" href="tel:'+p.phone.replace(/[^0-9+#]/g,"")+'" aria-label="'+esc(p.name+"に電話する "+p.phone)+'">📞 '+esc(p.phone)+"</a>";
+  if(p.phone)h+='<a class="btn phone" href="'+telHref(p.phone)+'" target="_blank" rel="noopener" aria-label="'+esc(p.name+"に電話する "+p.phone)+'">📞 '+esc(p.phone)+"</a>";
   else h+='<span class="btn phone" style="background:var(--bg);color:var(--text);font-size:16px">電話番号は公式サイトで確認</span>';
   h+='<button type="button" class="detail-toggle" data-detail="'+p.id+'" aria-expanded="'+isOpen+'" aria-controls="'+detailId+'" aria-label="'+esc(p.name+"の詳細を"+(isOpen?"閉じる":"見る"))+'">'+(isOpen?"閉じる ▲":"詳細 ▼")+"</button></div>";
   if(isOpen){
    h+='<div class="provider-detail" id="'+detailId+'"><dl>'+
-    "<div><dt>料金目安：</dt><dd>"+esc(price)+"</dd></div>"+
-    "<div><dt>営業時間：</dt><dd>"+esc(hours)+"</dd></div>"+
+    "<div><dt>料金目安：</dt><dd>"+linkifyPhones(price)+"</dd></div>"+
+    "<div><dt>営業時間：</dt><dd>"+linkifyPhones(hours)+"</dd></div>"+
     "<div><dt>対応エリア：</dt><dd>"+esc(p.area||"要確認")+(p.district?"（所在地："+esc(p.district)+"）":"")+"</dd></div>";
    if(p.address)h+="<div><dt>住所：</dt><dd>"+esc(p.address)+(x.dist!=null?"（"+esc(base.label)+" 約"+x.dist.toFixed(1)+"km）":"（距離未確認）")+"</dd></div>";
    else if(x.dist==null)h+="<div><dt>距離：</dt><dd>距離未確認</dd></div>";
-   if(p.note)h+="<div>"+esc(p.note)+"</div>";
+   if(p.note)h+="<div>"+linkifyPhones(p.note)+"</div>";
    h+='<div class="dim">情報確認日：'+esc(p.checkedAt||"未確認")+'</div></dl><div class="btnrow">';
    h+='<button type="button" class="btn" data-fav="'+p.id+'" aria-pressed="'+fav+'" aria-label="'+esc(p.name+"をお気に入り"+(fav?"から外す":"に保存"))+'">'+(fav?"★ お気に入り登録済み":"☆ お気に入りに保存")+"</button>";
    if(p.url)h+='<a class="btn official" href="'+esc(p.url)+'" target="_blank" rel="noreferrer" aria-label="'+esc(p.name)+'の公式サイト">公式サイト</a>';
@@ -791,8 +836,8 @@ function renderContacts(){
  }
  $("contacts").innerHTML=contacts.map(function(c){
   var h='<div class="subbox"><h3>'+esc(c.name)+' <span class="kind">'+esc(kindLabel(c.kind))+"</span></h3>";
-  if(c.memo)h+="<p>"+esc(c.memo)+"</p>";
-  h+='<div class="btnrow"><a class="btn phone" href="tel:'+c.phone.replace(/[^0-9+#]/g,"")+'" aria-label="'+esc(c.name+"に電話する "+c.phone)+'">📞 '+esc(c.phone)+"</a>"+
+  if(c.memo)h+="<p>"+linkifyPhones(c.memo)+"</p>";
+  h+='<div class="btnrow"><a class="btn phone" href="'+telHref(c.phone)+'" target="_blank" rel="noopener" aria-label="'+esc(c.name+"に電話する "+c.phone)+'">📞 '+esc(c.phone)+"</a>"+
    '<button type="button" class="btn surface" data-edit="'+c.id+'" aria-label="'+esc(c.name)+'を編集">編集</button>';
   if(confirmDeleteId===c.id)h+='<button type="button" class="btn danger" data-del="'+c.id+'" aria-label="'+esc(c.name)+'の削除を確定">本当に削除</button>';
   else h+='<button type="button" class="btn surface" data-confirm-del="'+c.id+'" aria-label="'+esc(c.name)+'を削除">削除</button>';
