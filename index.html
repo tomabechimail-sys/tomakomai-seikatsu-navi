@@ -167,12 +167,17 @@
   .tile.coral .icon{color:#be123c}
   .hint{margin-top:18px;text-align:center;font-size:.92rem;color:var(--sub)}
 
-  .share-card{margin-top:28px;padding:24px 18px;text-align:center;background:#fff;border:2px solid var(--line);border-radius:20px}
-  .share-card h2{font-size:1.15rem;font-weight:800;line-height:1.5;color:var(--ink)}
-  .share-card .share-lead{margin-top:10px;font-size:.95rem;font-weight:600;line-height:1.7;color:var(--sub)}
+  .share-card{margin-top:24px;padding:18px;text-align:center;background:#fff;border:2px solid var(--line);border-radius:20px}
+  .share-card h2{font-size:1.15rem;font-weight:800;line-height:1.5;color:#3d2c1e}
+  .share-card .share-lead{margin-top:10px;font-size:.95rem;font-weight:600;line-height:1.7;color:#6f5c4b}
   .share-card .qr{margin:16px auto 4px;width:200px;max-width:70vw;height:auto;padding:12px;background:#fff;border:1px solid var(--line);border-radius:14px;box-sizing:border-box}
-  .share-card .share-note{margin-top:14px;font-size:.9rem;line-height:1.7;color:var(--sub)}
-  .share-card .url-text{font-size:.72rem;text-align:left}
+  .share-card .share-note{margin-top:14px;font-size:.9rem;line-height:1.7;color:#6f5c4b}
+  .share-card .url-text{font-size:.72rem;text-align:left;color:#3d2c1e;background:#fff}
+  .share-card summary{cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+  .share-card summary::-webkit-details-marker{display:none}
+  .share-card .share-summary-title{display:block;font-size:1.05rem;font-weight:800;line-height:1.5;color:#3d2c1e}
+  .share-card .share-summary-sub{display:block;margin-top:4px;font-size:.88rem;font-weight:700;color:#0b6e6e}
+  .share-card[open] summary{margin-bottom:6px}
 
   footer{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);font-size:.85rem;color:var(--sub);line-height:1.8}
   footer .operator{font-weight:700;color:var(--ink);font-size:.92rem}
@@ -400,7 +405,7 @@
     <p class="sub">場面から選ぶ苫小牧生活ナビ</p>
     <span class="free">無料アプリ14件・すべて無料</span>
     
-    <time class="updated" datetime="2026-12-16T10:20+09:00">最終更新：2026年12月16日 10:20</time>
+    <time class="updated" datetime="2026-12-16T10:27+09:00">最終更新：2026年12月16日 10:27</time>
   </header>
 
   
@@ -691,8 +696,11 @@
 
   <p class="hint">戻るときは上の「一覧に戻る」をタップしてください</p>
 
-  <section class="share-card" aria-label="お友達への紹介">
-    <h2>便利だなと思ったら、お友達にも教えてあげてください</h2>
+  <details class="share-card" aria-label="お友達への紹介">
+    <summary>
+      <span class="share-summary-title">便利だなと思ったら、お友達に紹介してね</span>
+      <span class="share-summary-sub">タップするとQRコードが出ます</span>
+    </summary>
     <p class="share-lead">お友達のスマホのカメラで下のQRコードを読み取ると、このアプリ一覧が開きます。無料・登録なし・インストール不要です。</p>
     <img class="qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlgAAAJYAQAAAACWHaVxAAAEL0lEQVR4nO3dQW7yMBQE4BmClO7CDdKbhJsFbkZuUm5AdlRKMv/CdhKgSKV/Kygdr6wkfCIb6/n5OabwbW3xfZQtW7Zs2bJly5YtW7Zs2bJly9ZTWVBob/Nrdbh2AABKOqLULnSlN1TSMH88j8ajvqMtW7b+s43jRBwcpN28CwDI9QagljoUknbQgCw9M3icsGXL1qfbctYnABSH2M2P7arSdjv0y3eWAqAF0HJ8vF0BwGx96VHf0ZYtWz9jZWq5AlD3XCJXwzW2ixiQ7O74v2zZsvW7reXVO7mAhqD66ZmexWH/Wl2pd3nUd7Rly9bjWFdyMMh0BBATL0AZbo1d52Bs2fqT1paxrdOVQjtAzHUE0HAj5joAaAigT48vPrC+83/ZsmXrmaw01ynP5jh9ysky3qgEXV79sf9ly5at57Tm86HxWi11yFOGN0yNqlTPUoY16bPfez5ky9bzWvMaN0lHFJI2GMeJekCmI0pJGyCb17gV4UfOm9iyZeuGNq+rnZacpSkgmSVoEbsAshimxGpbjzm2bNn6VBtHjM3JzKdDyPHWA6Zi/Tj87MJAcwi/d5xjy9azWyd5kxSbjCmUSuNtACcBSRcfgPf82LJl6/Ptol6uXVUC1C/zY1x9zjqgVLNGWDXasxLE7HKF6FHf0ZYtW//ZzmOTQ7gcumPeBEBI24aGEKYAcN7Eli1bN7XLdeQxbyJJG47dWdoW05gjecyxZcvW59vpmDMrWNG8+zbVrgBIOZi4auQcjC1bz22d1K6cRSFFWr0JKz0bIBSsxH2Grl2xZcvW7e08NjlMVw/TUzEKGTcXTkvKng/ZsmXrC1YpThGNRJIs02AStjmDeif5CiBuVNxzDYgvP/i/bNmydX/ropYfQErbFikKya/kTWbFLY5NbNmydZtVCz3DMEMik7Rn/Khcy1c0JLmMORj1zONA5djElq2nt66t6QAnsUnccpiugepS2ta1K7Zs2fqapQ5Ayzpt/2lJbhBjk0rM1CEkSzTEsv4tZ59D+A3vaMuWrcexmOuIQlsq7TOsQtK2UMM1AGTap6kRyTAS0fMhW7ae3JqvA8/a9L3aYdylvAGQzgwKadv4qSbXrtiyZetWa89Z22DcNASgZ6iMqwcAbfg4rpg2KDKNTo//jrZs2bq/df27/OOexXSGan328clD6Dvva8vWX7JIkqvQ72N3m6rZajEbJ0HjkyfHB/2Gd7Rly9Z9rWvnlGUd0K4axoCkfGsIMOsK7VmJHNIZqhDz4/f/L1u2bP0tK8Q5lbhAzxfsuUY9oI9hkHqS5Wlh7+97R1u2bH2uzWMTnXTfX4pDw3jUe7zaL1vG04WyriXQ0Oe727Jl65Y22z80tnH/0C7sFMrD7enD2PG2a3Rt2foT1ocHE36xPeo72rJly5YtW7Zs2bJly5YtW7Zs3dv6B4gs+fKDq5AJAAAAAElFTkSuQmCC" width="200" height="200" alt="苫小牧生活ナビ 無料アプリ一覧のQRコード">
     <p class="share-note">自分のスマホで見ているときはQRコードを読み取れません。そのときは下のリンクをコピーして、LINEなどでお友達に送ってください。</p>
@@ -701,7 +709,7 @@
       <button type="button" class="copy-btn" data-url="https://tomabechimail-sys.github.io/tomakomai-seikatsu-navi/" hidden>リンクをコピーする</button>
       <p class="copy-result" aria-live="polite"></p>
     </div>
-  </section>
+  </details>
 
 
   <footer>
