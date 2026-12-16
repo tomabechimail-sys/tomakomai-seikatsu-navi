@@ -67,13 +67,16 @@ a{color:var(--accent)}
 footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;font-size:12px;line-height:1.7}
 .about p{font-size:14px;line-height:1.7}
 select{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px;padding:4px 8px;font-size:14px}
+.slabel{display:inline-block;border:1px solid var(--border);border-radius:4px;padding:0 4px;font-size:10px;font-weight:700;color:var(--dim);line-height:1.5;vertical-align:middle}
+.kwlabel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 2px;font-size:12px;color:var(--dim)}
+footer p{margin:4px 0}
+.erase{border:1px solid var(--border);background:var(--surface);color:var(--accent);border-radius:12px;padding:10px 16px;font-weight:700;margin-top:6px}
 </style>
 </head>
 <body>
 <div id="seikatsu-navi-back" style="position:fixed;top:0;left:0;right:0;height:44px;background:#0e7c86;color:#fff;z-index:99999;display:flex;align-items:center;padding:0 14px;font-family:sans-serif"><a href="./" style="color:#fff;text-decoration:none;font-weight:bold;font-size:15px">← 一覧に戻る</a></div><style>body{padding-top:44px !important}</style>
-
 <main>
-<div class="disclaimer">非公式（運営: 苫小牧生活ナビ）。市の公式アプリではありません。掲載内容の正確性・網羅性は保証しません。利用前に公式・電話で当日確認を。掲載内容の利用により生じた損害について、運営者は責任を負いません。訂正・削除・権利侵害の申し出: Instagram DM @tomakomai_life_navi</div>
+<div class="disclaimer">非公式（運営: 苫小牧生活ナビ（個人運営））。市の公式アプリではありません。掲載内容の正確性・網羅性は保証しません。利用前に公式・電話で当日確認を。掲載内容の利用により生じた損害について、運営者は責任を負いません。データ時点 2026-12-14／最終照合 2026-12-14（この共有用ページは自動更新されません）</div>
 <header>
 <h1 style="font-size:17px;line-height:1.3">苫小牧市 公共施設ナビ</h1>
 <p class="meta" id="meta"></p>
@@ -81,9 +84,10 @@ select{border:1px solid var(--border);background:var(--surface);color:var(--text
 </header>
 <section aria-label="日付を選ぶ"><div class="row scrollrow" id="dates"></div><p class="p" id="viewnote" style="font-weight:700;color:var(--accent);margin:0"></p></section>
 <section aria-label="今日の苫小牧"><h2 id="scenetitle" style="font-size:14px"></h2><div class="tiles" id="tiles"></div></section>
+<div class="kwlabel"><b>キーワード検索</b><span class="slabel">保存なし</span><span>検索語は保存・送信しません</span></div>
 <div class="search"><input id="kw" aria-label="キーワード検索（かな検索・複数語可）" placeholder="プール、たっきゅう、こことま、500円以下 など（複数語OK）"><button class="reset" id="reset" hidden>リセット</button></div>
 <div class="row scrollrow" id="cats" role="group" aria-label="カテゴリー"></div>
-<p class="locnote">現在地は「絞り込み・並び替え」内の「現在地から」を押したときだけ取得し、端末内の距離計算にのみ使います（保存・送信しません）。</p>
+<p class="locnote">現在地は「絞り込み・並び替え」内の「現在地から」ボタンを押したときだけ取得し、この端末内での距離計算にのみ使います（保存・送信しません）。現在地を使わなくても、基準点（苫小牧駅など）を選んで距離順に並べ替えられます。 <span class="slabel">保存なし</span></p>
 <details class="box" id="filterbox"><summary id="filtersummary">絞り込み・並び替え</summary><div id="filters"></div></details>
 <p class="meta" id="count"></p>
 <div id="list"></div>
@@ -165,7 +169,7 @@ return{kind:"before",label:s.checkCalendar?"一般滑走予定・月間予定表
 /* ---- search (ported) ---- */
 function toHiragana(s){return s.replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60)})}
 function normalize(s){return toHiragana(s.toLowerCase()).replace(/[\s　・ー]/g,"")}
-var READINGS={"卓球":"たっきゅう","図書":"としょ","無料":"むりょう","予約":"よやく","子ども":"こども","児童":"じどう こども","幼児":"ようじ こども","絵本":"えほん こども","遊具":"ゆうぐ こども","体育館":"たいいくかん","公園":"こうえん","相談":"そうだん","貸館":"かしかん","貸室":"かししつ","駐車場":"ちゅうしゃじょう","授乳室":"じゅにゅうしつ","展望台":"てんぼうだい","一般滑走":"いっぱんかっそう すけーと","貸スケート":"かしすけーと","住民票":"じゅうみんひょう","戸籍":"こせき","健康":"けんこう","健診":"けんしん","生活館":"せいかつかん","児童センター":"じどうせんたー"};
+var READINGS={"卓球":"たっきゅう","図書":"としょ","無料":"むりょう","予約":"よやく","子ども":"こども","児童":"じどう こども","幼児":"ようじ こども","絵本":"えほん こども","遊具":"ゆうぐ こども","体育館":"たいいくかん","公園":"こうえん","相談":"そうだん","貸館":"かしかん","貸室":"かししつ","駐車場":"ちゅうしゃじょう","授乳室":"じゅにゅうしつ","展望台":"てんぼうだい","一般滑走":"いっぱんかっそう すけーと","貸スケート":"かしすけーと","住民票":"じゅうみんひょう","戸籍":"こせき","健康":"けんこう","健診":"けんしん","生活館":"せいかつかん"};
 function haystack(f){var u=USAGE.find(function(x){return x.id===f.usageType});var parts=[f.name,f.kana,f.address,f.area,f.childBasis,u?u.label:"",RESERVE_LABEL[f.reserveType]||""];
 f.tags.forEach(function(t){if(t==="スケートボード")return;if(t.includes("併設"))return;parts.push(t)});
 var joined=parts.join(" ");Object.keys(READINGS).forEach(function(k){if(joined.includes(k))parts.push(READINGS[k])});
@@ -183,11 +187,12 @@ if(kw==="よやく"||kw==="予約")return f.reserveType!=="none";
 if(kw==="こども"||kw==="子ども")return f.childOk;
 return hay.includes(kw)})}
 function distanceKm(a,b,c,d){var rad=function(x){return x*Math.PI/180};var h=Math.sin(rad(c-a)/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(rad(d-b)/2)**2;return 6371*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h))}
+function sourceName(url){var host="";try{host=new URL(url).hostname}catch(e){return"公式情報"}if(host.includes("city.tomakomai"))return"苫小牧市公式サイト";if(host.includes("tomakomai-lib"))return"苫小牧市立中央図書館公式サイト";if(host.includes("comicen"))return"コミュニティセンター公式サイト";if(host.includes("p-kashikan"))return"市公共施設予約システム「いつでも貸館」";if(host.includes("pref.hokkaido"))return"北海道公式サイト";return"施設公式サイト（"+host+"）"}
 function feeText(v){if(v===null)return"—";if(v===0)return"無料";return v.toLocaleString()+"円"}
 function addDays(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
 function dateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 /* ---- state ---- */
-var state={keyword:"",scene:null,category:null,area:null,usage:null,flags:{},sort:"recommend",refPoint:"station",myPos:null,posError:"",viewDateKey:null,visible:PAGE_SIZE,favorites:new Set()};
+var state={keyword:"",scene:null,category:null,area:null,usage:null,flags:{},sort:"recommend",refPoint:"station",myPos:null,posError:"",viewDateKey:null,visible:PAGE_SIZE,favorites:new Set(),erased:false};
 var EXCLUSIVE=new Set(["athletic-stadium","tomasei-football","shimizu-baseball","tomashin-stadium","boys-baseball","tennis-court"]);
 var SHARED_PARKING=new Set(["central-library","museum","sungarden","culture-park","shimin-katsudo","danjo-center","consumer-center"]);
 var SITE_GROUP={"culture-park":"culture-park-site","central-library":"culture-park-site","museum":"culture-park-site","sungarden":"culture-park-site","midorigaoka-park":"midorigaoka-site","midorigaoka-observatory":"midorigaoka-site","athletic-stadium":"midorigaoka-site","tomasei-football":"midorigaoka-site","tomashin-stadium":"midorigaoka-site","boys-baseball":"midorigaoka-site","tennis-court":"midorigaoka-site","shimizu-baseball":"midorigaoka-site","kawazoe-park":"kawazoe-site","kawazoe-taiikukan":"kawazoe-site"};
@@ -212,7 +217,7 @@ var nyStart=new Date(today.getMonth()===0?today.getFullYear()-1:today.getFullYea
 var quick=[{label:"今日",key:null},{label:"明日",key:dateKey(addDays(today,1))}].concat(weekend,[{label:"年末年始 12/29",key:dateKey(nyStart)},{label:"12/31",key:dateKey(addDays(nyStart,2))},{label:"1/1",key:dateKey(addDays(nyStart,3))},{label:"1/3",key:dateKey(addDays(nyStart,5))}])
 .filter(function(q){return q.key===null||q.key>=dateKey(today)})
 .filter(function(q,i,arr){return arr.findIndex(function(x){return (x.key||dateKey(today))===(q.key||dateKey(today))})===i});
-document.getElementById("dates").innerHTML='<span style="font-weight:700;color:var(--dim);font-size:14px">いつ？</span>'+quick.map(function(q){
+document.getElementById("dates").innerHTML='<span style="font-weight:700;color:var(--dim);font-size:14px">いつ？</span><span class="slabel">保存なし</span>'+quick.map(function(q){
 var active=(q.key===null&&isToday)||q.key===state.viewDateKey;
 return '<button type="button" class="chip'+(active?" on":"")+'" aria-pressed="'+active+'" data-date="'+(q.key||"")+'">'+esc(q.label)+"</button>"}).join("")
 +'<input type="date" aria-label="日付を指定" id="dateinput" min="'+dateKey(today)+'" value="'+(state.viewDateKey||dateKey(today))+'">';
@@ -245,6 +250,7 @@ document.getElementById("filters").innerHTML=
 +USAGE.map(function(u){return '<button type="button" class="chip'+(state.usage===u.id?" on":"")+'" data-usage="'+u.id+'" aria-pressed="'+(state.usage===u.id)+'">'+esc(u.label)+" "+FAC.filter(function(f){return f.usageType===u.id}).length+"</button>"}).join("")+"</div>"
 +'<div class="row" role="group" aria-label="条件">'
 +flagDefs.map(function(d){return '<button type="button" class="chip'+(state.flags[d.key]?" on":"")+'" data-flag="'+d.key+'" aria-pressed="'+!!state.flags[d.key]+'">'+esc(d.label)+"</button>"}).join("")+"</div>"
++'<p class="small">お気に入り（★）は <span class="slabel">保存なし（このページを開いている間だけ）</span> 元アプリの端末内保存はこの共有用ページでは再現できず、再読み込みすると消えます。外部送信はしません。外すときはページ末尾の「お気に入りをすべて外す」からできます。</p>'
 +'<p class="small">「子ども向け設備・料金あり」は、公式で子ども料金・無料、幼児プール・絵本ホール・幼児プレイルーム・遊具等の子ども向け設備、子ども向けプログラム・案内、または図書室と体育館一般利用の両方を備えた複合施設のいずれかが確認できた施設だけです。バスケットゴール等の一般スポーツ設備だけの施設は入れていません。駐車場・バリアフリー・授乳室は公式に確認できた施設だけに表示しています。表示がないことは、設備がないという意味ではありません。</p>'
 +'<div class="row" role="group" aria-label="エリア"><span style="font-weight:700;color:var(--dim);font-size:14px">エリア</span>'
 +AREAS.map(function(a){return '<button type="button" class="chip'+(state.area===a?" on":"")+'" data-area="'+esc(a)+'" aria-pressed="'+(state.area===a)+'">'+esc(a)+" "+FAC.filter(function(f){return f.area===a}).length+"</button>"}).join("")+"</div>"
@@ -257,7 +263,7 @@ document.getElementById("filters").innerHTML=
 +"</div>"
 +(state.sort==="distance"?'<p class="small">現在地はボタンを押したときだけ取得し、この端末内での距離計算にのみ使います（保存・送信しません）。座標未確認の施設は距離順で最後尾に並びます。</p>':"")
 +(state.posError?'<p class="p" style="color:#c0392b">'+esc(state.posError)+"</p>":"")
-+'<p class="small">エリア区分（本アプリ独自）: 西＝樽前・錦西・のぞみ・ときわ・川沿方面、中央＝駅周辺〜矢代・日吉・豊川・日新方面、東＝東開・明野・拓勇西町・柏原方面（拓勇公園は沼ノ端鉄北地区ですが東に分類）、沼ノ端＝沼ノ端・北栄方面、勇払＝勇払・植苗・ウトナイ方面。距離は直線距離の目安です。現在地はボタンを押したときだけ取得し、この端末内での距離計算にのみ使います（保存・送信しません）。安い順は大人料金のみの比較で、料金未確認の施設は最後に並びます。お気に入りはこのページを開いている間だけ保持され、再読み込みすると消えます（この共有用ページでは端末内への永続保存はできません）。</p>';
++'<p class="small">エリア区分（本アプリ独自）: 西＝樽前・錦西・のぞみ・ときわ・川沿方面、中央＝駅周辺〜矢代・日吉・豊川・日新方面、東＝東開・明野・拓勇西町・柏原方面（拓勇公園は沼ノ端鉄北地区ですが東に分類）、沼ノ端＝沼ノ端・北栄方面、勇払＝勇払・植苗・ウトナイ方面。距離は直線距離の目安です。現在地はボタンを押したときだけ取得し、この端末内での距離計算にのみ使います（保存・送信しません）。安い順は大人料金のみの比較で、料金未確認の施設は最後に並びます。</p>';
 /* filtered */
 var fl=state.flags;
 var list=FAC.filter(function(f){var st=statusOf[f.slug];
@@ -295,19 +301,30 @@ more.hidden=state.visible>=list.length;
 more.textContent="もっと見る（残り"+(list.length-state.visible)+"件）";
 /* about + footer (counts auto-derived) */
 document.getElementById("about").innerHTML=
-"<p>苫小牧市の公共施設"+FAC.length+"カードについて「開いているか・個人でいくらか・何ができるか」を横断して探せる非公式アプリです。図書コーナー8か所など同一建物の施設は親施設と別カードで表示するため、カード件数と建物の数（同一敷地を1拠点として数えると実質約"+siteCount+"拠点）は一致しません。出光カルチャーパーク内・緑ケ丘公園内・川沿公園内は住所表記が違っても1拠点として数えています。各カードに親施設との関係を明記しています。</p>"
-+"<p>利用形態は「個人ふらっと可／個人・要予約／団体貸館中心／窓口手続き／見学・散策／対象者向け（要確認）」の6分類、予約区分は「いつでも貸館で空き確認可／公式・窓口で予約・申込／予約不要」の3分類で全カードに表示しています。野球場などの専用利用施設は個人では入れないことを明記し、ヤクルト緑ヶ丘陸上競技場は個人利用の可否は要確認と表示しています。</p>"
+"<p>苫小牧市の公共施設"+FAC.length+"カードについて「開いているか・個人でいくらか・何ができるか」を横断して探せる非公式アプリです。図書コーナー8か所など同一建物の施設は親施設と別カードで表示するため、カード件数と建物の数（同一敷地を1拠点として数えると実質約"+siteCount+"拠点）は一致しません。掲載内容は公式情報で確認できた範囲のもので、全施設を網羅していません。施設からの紹介料・掲載料は受けていません。出光カルチャーパーク内・緑ケ丘公園内・川沿公園内は住所表記が違っても1拠点として数えています。各カードに親施設との関係を明記しています。</p>"
++"<p>利用形態は「個人ふらっと可／個人・要予約／団体貸館中心／窓口手続き／見学・散策／対象者向け（要確認）」の6分類、予約区分は「いつでも貸館で空き確認可／公式・窓口で予約・申込／予約不要」の3分類で全カードに表示しています。野球場などの専用利用施設は個人では入れないこと、陸上競技場は個人利用の可否が公式確認できていないことを明記しています。</p>"
 +"<p>主要公園の選定基準は「地区公園以上（緑ケ丘・錦大沼・川沿・拓勇など）に、駐車場・大型遊具・展望などの代表設備を持つ公園（出光カルチャーパーク・北星・北光町未来の森・キラキラ・入船）を加えたもの」です。小さな街区公園は収録していません。展望台は公園とは別カードで数えています。屋外公園は開園時間の定めが公式案内にないため、常時利用可として判定していることを各カードに明記しています。</p>"
 +"<p>収録していないもの: 病院・夜間休日急病センター（病院検索アプリ側）、児童センター・保育（子育て生活ナビ側）、高齢者向けサービスの詳細（高齢者・家族の生活支援ナビ側）、JFEカエルみらい館（民間の環境学習施設）、証明取扱所（証明発行のみで施設単位の公式情報が確認できない）、学校開放体育館（一般個人利用の条件が一律に確認できない）、小さな公園、卸売市場・霊葬場・供給処理施設、健康支援センター・教育センター（公式一覧で住所等が空欄）。このアプリは公共施設の横断検索に絞り、子育て・高齢者の詳しい支援情報は各ナビで扱います。社会福祉センターは市民活動センターの館内施設のため単独カードを作らず、市民活動センターのカード内に明記しています。オートリゾート苫小牧アルテン・ゆのみの湯は有料の宿泊・温泉施設のため収録せず、錦大沼公園のカードに注記のみ置いています。非市営施設の選定基準は「国・道・港管理組合など公的機関が運営する施設は収録し、民間施設は収録しない」です。</p>"
 +"<p>ウトナイ湖野生鳥獣保護センター・キラキラ公園・入船公園は市営ではない施設で、道の駅ウトナイ湖は市のウトナイ交流センターを指定管理者が運営し、生活館は市の施設です。いずれもカードに運営主体を表示しています。入船公園自体の公式ページは確認できていないため、公式・出典リンクは付けていません。緑ケ丘公園内のスポーツ施設は同一敷地のため地図ピンが近接・重複します。共有駐車場（出光カルチャーパーク212台など）は複数カードに同じ台数が表示されますが、共用です。</p>"
 +"<p>料金・時間・設備は苫小牧市と各施設の公式情報のみで確認し、各カードに出典と確認日を表示しています。公式で確認できなかった項目は推測で埋めず、形態に応じた案内（貸館料金表・窓口確認など）を置いています。時間が未確認の施設は開館判定に入れていません。公式案内が「年末年始」とだけ表記し日付を明記していない施設（図書館・図書コーナー、市民文化ホール、保健センター）は、年末年始を休館と断定せず「公式で要確認」として判定から外しています。公式リンクは2026年12月14日時点で到達を確認できたものを掲載しています。保健センター公式サイトはhttpsのURLで掲載していますが、接続環境によりhttpで表示される場合があります。植苗ファミリーセンター公式サイトも同日に到達を確認しましたが、掲載内容の新しさは電話で確認してください。到達可否はその後変わる場合があります。子ども向けの根拠は施設ごとに公式確認できた内容だけを明記し、確認できない施設は子ども向け絞り込みに入れていません。基準は、公式で子ども料金・無料、幼児プール・絵本ホール・幼児プレイルーム・遊具等の子ども向け設備、子ども向けプログラム・案内、または図書室と体育館一般利用の両方を備えた複合施設のいずれかが確認できた施設のみです。バスケットゴール等の一般スポーツ設備だけでは入れないため、北星公園と北光町未来の森公園はともに対象外です。</p>"
 +"<p>開館判定は日本時間と、曜日・祝日・年末年始（12月29日〜1月3日等）・季節期間・毎月第◯曜日・月曜祝日の振替（次の平日）などの公式ルールで行います。スケートの一般滑走や体育館・コミュニティセンターの個人利用は日替わりになるため「予定表で要確認」と表示し、公式予定表へのリンクを付けています。日付指定（明日・今週末・年末年始）でも同じ判定を使います。</p>"
-+"<p>この共有用ページは2026-12-14作成時点の掲載データ（データ時点 "+DATA.dataUpdatedAt+"・最終照合 "+DATA.lastCheckedAt+"）を固定して表示する静的ページです。自動更新は行われないため、開館時間・料金・閉鎖などの変更は反映されません。お気に入りはこのページを開いている間だけ保持され、再読み込みすると消えます（端末内への永続保存はできません）。ホーム画面ウィジェットもありません。現在地は押したときだけ取得し、保存・送信しません。距離は住所から求めた座標による直線距離の目安です。年末年始が「公式で要確認」の施設は12月29日〜1月3日を要確認として判定から外していますが、その前後（12月28日・1月4日など）も臨時休館・短縮開館の可能性があるため、公式・電話で確認してください。「今日の苫小牧」の無料・子ども・運動タイルは、今日も未来日も「その日に開く施設」だけを数えています（終了済みを含みます）。</p>"
++"<p>この共有用ページは2026-12-16に元アプリ最新版へ同期した時点の掲載データ（データ時点 "+DATA.dataUpdatedAt+"・最終照合 "+DATA.lastCheckedAt+"）を固定して表示する静的ページです。元アプリの月1回のサーバー側自動照合・自動更新は共有用には入れられないため、開館時間・料金・閉鎖などの変更は反映されません。お気に入りはこのページを開いている間だけ保持され、再読み込みすると消えます（元アプリの端末内保存は共有用では再現できません）。ホーム画面ウィジェットもありません。現在地は押したときだけ取得し、保存・送信しません。距離は住所から求めた座標による直線距離の目安です。年末年始が「公式で要確認」の施設は12月29日〜1月3日を要確認として判定から外していますが、その前後（12月28日・1月4日など）も臨時休館・短縮開館の可能性があるため、公式・電話で確認してください。「今日の苫小牧」の無料・子ども・運動タイルは、今日も未来日も「その日に開く施設」だけを数えています（終了済みを含みます）。</p>"
++'<p>免責: 本アプリは非公式（運営: 苫小牧生活ナビ（個人運営））で、掲載内容の正確性・網羅性を保証しません。開館・料金・設備は変わることがあるため、利用前に公式・電話で当日確認してください。掲載内容の利用により生じた損害について、運営者は責任を負いません。訂正・削除・権利侵害の申し出は、InstagramのDM（@tomakomai_life_navi）またはページ末尾のお問い合わせフォームで受け付けます。</p>'
 +'<p>主な出典: <a href="https://www.city.tomakomai.hokkaido.jp/kyoiku/bunkashisetsu/ichiranhyo.html" target="_blank" rel="noreferrer">苫小牧市公式 公共施設一覧表</a>、各施設の公式ページ（各カードの「公式ページ」「出典」リンク）、<a href="https://k5.p-kashikan.jp/tomakomai-city/" target="_blank" rel="noreferrer">市公共施設予約システム「いつでも貸館」</a>。</p>';
 document.getElementById("foot").innerHTML=
-"非公式（運営: 苫小牧生活ナビ）。市の公式アプリではありません。掲載内容の正確性・網羅性は保証しません。開館・料金・設備は変わることがあるため、利用前に公式・電話で当日確認してください。掲載内容の利用により生じた損害について、運営者は責任を負いません。<br>"
-+"訂正・削除・権利侵害の申し出は、InstagramのDM（@tomakomai_life_navi）で受け付けます。<br>"
-+"掲載データ時点 "+DATA.dataUpdatedAt+"（最終照合 "+DATA.lastCheckedAt+"）。この共有用ページは2026-12-14作成時点の静的ページで、自動更新は行われません。お気に入りはページを開いている間だけ保持され、再読み込みで消えます（端末内への永続保存はできません）。ホーム画面ウィジェットはありません。現在地はボタンを押したときだけ取得し、この端末内での距離計算にのみ使います（保存・送信しません）。";
+"<p><b>運営：苫小牧生活ナビ（個人運営）</b></p>"
++"<p>本ページは非公式の情報ページです。苫小牧市、各施設・各店舗の公式情報ではありません。</p>"
++"<p>掲載内容は確認できた範囲のもので、全施設・全店舗を網羅していません。</p>"
++"<p>営業時間・料金・在庫・開催可否などは、来店・受診・参加の前に各施設・各店舗の公式情報でご確認ください。</p>"
++"<p>データ時点 "+DATA.dataUpdatedAt+"／ページ最終更新（最終照合） "+DATA.lastCheckedAt+"（元アプリでは月1回、公式情報と照合して更新しますが、この共有用ページは2026-12-16同期時点の内容で固定され、サーバー側自動更新は行われません。ホーム画面ウィジェットもありません）</p>"
++'<p>掲載内容の訂正・削除、権利に関するご連絡：Instagram <a href="https://www.instagram.com/tomakomai_life_navi/" target="_blank" rel="noreferrer">@tomakomai_life_navi</a> のDM、または<a href="https://docs.google.com/forms/d/e/1FAIpQLSdNHtLZbMka7yXo-TFipb3tEE2gqOOuB0b1rIGQGnL5cf2NzQ/viewform" target="_blank" rel="noreferrer">お問い合わせフォーム</a></p>'
++"<p>対応目安：一次返信は原則3営業日以内、権利申告・削除依頼は確認でき次第まず一時非表示・削除（目安24時間以内）、訂正は目安7日以内に再共有します。</p>"
++"<p>広告・掲載料・アフィリエイト収入は受けていません。</p>"
++"<p>アクセス解析・広告ツールは使用していません。</p>"
++'<p><a href="https://muse.ai/s/shan-xiao-mu-sheng-huo-nabi-a9f516a0-xkxd6xpxrxqxkitew/W6Zn2ihdqpOxrk7a6DDZNm2dP20Iyr9LNVHLqDYgUyk" target="_blank" rel="noreferrer">利用規約・プライバシー方針</a></p>'
++'<p class="small">お気に入りは <span class="slabel">保存なし（このページを開いている間だけ）</span> 検索語・日付・現在地は <span class="slabel">保存なし</span> 元アプリのお気に入りの端末内保存はこの共有用ページでは再現できず、再読み込みで消えます。お気に入りは下のボタンですべて外せます。</p>'
++'<button type="button" class="erase" id="erase">お気に入りをすべて外す</button>'
++(state.erased?'<p style="font-weight:700;color:var(--accent)">お気に入りをすべて外しました。</p>':"");
 bind();
 }
 function card(f,status,isToday,ref){
@@ -337,6 +354,7 @@ h+='</div><div><p class="lab">'+(f.usageType==="group"?"利用料金":"個人料
 +(f.feeSenior!==null?'<p class="sub tnum">高齢者 '+feeText(f.feeSenior)+"</p>":"")+"</div></div>";
 h+='<p class="p"><b class="dim">休館日 </b>'+linkify(f.closedLabel)+"</p>";
 if(f.feeNote)h+='<p class="p">'+linkify(f.feeNote)+"</p>";
+if(f.feeAdult!==null)h+='<p class="small" style="margin-top:4px">料金は年齢・区分・時間帯等の条件で変わります。正式な料金は施設公式でご確認ください（'+esc(f.checkedAt)+'確認）。</p>';
 if(f.childBasis)h+='<p class="p"><b class="dim">子ども向け </b>'+linkify(f.childBasis)
 +(f.childSourceUrl?' （根拠: <a href="'+esc(f.childSourceUrl)+'" target="_blank" rel="noreferrer">公式ページ</a>）':"")+"</p>";
 if(status.kind==="after"){var sch=parseSchedule(f.schedule);if(sch.gymCheck||sch.checkCalendar)h+='<p class="p dim">本日の個人利用・一般滑走は終了しています。予定表の確認は次回利用日に（終了後は当日の予定表案内を出しません）。</p>'}
@@ -356,7 +374,7 @@ if(f.reserveType==="kashikan"&&f.reserveUrl)h+='<a href="'+esc(f.reserveUrl)+'" 
 if(f.reserveType==="official")h+='<a href="'+esc(f.reserveUrl||f.officialUrl||"#")+'" target="_blank" rel="noreferrer">公式で予約・申込方法を確認</a>';
 h+="</div>";
 h+='<p class="small" style="margin-top:8px">駐車場・バリアフリー・授乳室は公式に確認できた分だけ表示しています（表示がないことは、設備がないという意味ではありません）。</p>';
-h+='<p class="small">出典: '+(f.sourceUrl?'<a href="'+esc(f.sourceUrl)+'" target="_blank" rel="noreferrer">公式情報</a>':"この施設自体の公式ページは未確認（電話で確認を）")+"（"+esc(f.checkedAt)+"確認）</p>";
+h+='<p class="small">出典: '+(f.sourceUrl?'<a href="'+esc(f.sourceUrl)+'" target="_blank" rel="noreferrer">'+esc(sourceName(f.sourceUrl))+'</a>':"この施設自体の公式ページは未確認（電話で確認を）")+"（"+esc(f.checkedAt)+"確認）"+(f.phoneSourceUrl?'／電話番号の公式公開: <a href="'+esc(f.phoneSourceUrl)+'" target="_blank" rel="noreferrer">証跡ページ</a>':"")+"</p>";
 h+="</article>";return h;
 }
 function resetVisible(){state.visible=PAGE_SIZE}
@@ -368,7 +386,8 @@ document.querySelectorAll("[data-cat]").forEach(function(b){b.onclick=function()
 document.querySelectorAll("[data-usage]").forEach(function(b){b.onclick=function(){state.usage=state.usage===b.dataset.usage?null:b.dataset.usage;resetVisible();render()}});
 document.querySelectorAll("[data-area]").forEach(function(b){b.onclick=function(){state.area=state.area===b.dataset.area?null:b.dataset.area;resetVisible();render()}});
 document.querySelectorAll("[data-flag]").forEach(function(b){b.onclick=function(){state.flags[b.dataset.flag]=!state.flags[b.dataset.flag];resetVisible();render()}});
-document.querySelectorAll("[data-fav]").forEach(function(b){b.onclick=function(){var s=b.dataset.fav;if(state.favorites.has(s))state.favorites.delete(s);else state.favorites.add(s);render()}});
+document.querySelectorAll("[data-fav]").forEach(function(b){b.onclick=function(){var s=b.dataset.fav;if(state.favorites.has(s))state.favorites.delete(s);else{state.favorites.add(s);state.erased=false}render()}});
+var er=document.getElementById("erase");if(er)er.onclick=function(){state.favorites.clear();state.erased=true;render()};
 var ss=document.getElementById("sortsel");if(ss)ss.onchange=function(){state.sort=ss.value;resetVisible();render()};
 var rs=document.getElementById("refsel");if(rs)rs.onchange=function(){state.refPoint=rs.value;render()};
 var cl=document.getElementById("curloc");if(cl)cl.onclick=function(){state.posError="";

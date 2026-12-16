@@ -125,15 +125,26 @@ dl div{margin-top:6px} dt{display:inline;font-weight:800} dd{display:inline;marg
 .kind{background:var(--surface);border-radius:999px;padding:4px 10px;font-size:14px;font-weight:700}
 .legal-footer{margin-top:32px;padding:16px 4px 0;border-top:1px solid var(--border);color:var(--dim);font-size:13px;line-height:1.7}
 .legal-footer p{margin:0;font-size:13px}
+.storage-label{display:inline-block;background:var(--bg);border-radius:999px;padding:2px 8px;margin-left:8px;font-size:12px;font-weight:700;color:var(--dim);vertical-align:middle}
+section.card .storage-label,.filters .storage-label{background:var(--bg)}
+.head-119{margin:4px 0 8px;font-size:14px;font-weight:800;line-height:1.45}
+.criteria{background:var(--surface);border-radius:16px;padding:16px;margin-top:12px;font-size:14px;line-height:1.65}
+.criteria p{margin:4px 0 0;font-size:14px}
+.price-face{margin:8px 0 0;font-size:16px;line-height:1.6}
+.price-basis{display:block;font-size:14px;color:var(--dim)}
+footer.card{background:var(--surface);border-radius:16px;padding:20px;margin-top:24px;font-size:16px;line-height:1.65}
+footer.card p{margin:8px 0 0}
+footer.card p:first-child{margin-top:0}
+footer.card a{font-weight:700}
 </style>
 </head>
 <body>
 <div id="seikatsu-navi-back" style="position:fixed;top:0;left:0;right:0;height:44px;background:#0e7c86;color:#fff;z-index:99999;display:flex;align-items:center;padding:0 14px;font-family:sans-serif"><a href="./" style="color:#fff;text-decoration:none;font-weight:bold;font-size:15px">← 一覧に戻る</a></div><style>body{padding-top:44px !important}</style>
-
 <main>
 <section>
 <h1>苫小牧市 冬の困りごとナビ</h1>
-<p class="head-meta"><span id="counts"></span><span id="page-updated">最終更新：2026年12月13日 20:54 電話リンク修正版（ページ更新）／掲載データ時点：2026年12月12日</span></p>
+<p class="head-meta">非公式｜運営：苫小牧生活ナビ（個人運営）｜<span id="counts"></span>｜データ時点 <span id="data-as-of">2026-12-11〜2026-12-12（各カードの確認日）</span>｜ページ最終更新 <span id="page-updated">2026/12/16 16:26</span></p>
+<p class="head-119">命に関わる場合・火事・けがは、まず119へ。事故・事件は110へ。</p>
 <span id="save-status" role="status"></span>
 <div class="emergency-bar" role="group" aria-label="緊急連絡先">
 <div class="emergency-grid top-calls">
@@ -158,14 +169,16 @@ dl div{margin-top:6px} dt{display:inline;font-weight:800} dd{display:inline;marg
 <button type="button" class="kw-clear" id="kw-clear" aria-label="検索をクリア" hidden>クリア</button>
 <a class="call119-mini" href="tel:119" target="_blank" rel="noopener" aria-label="119番 火事・救急に電話する">119</a>
 </div>
+<p class="dim" style="margin:4px 0 0;font-size:12px">検索語・状況の選択<span class="storage-label">保存方式：保存なし（この端末内でのみ絞り込み）</span></p>
 </div>
 
 <section id="list-section" style="margin-top:12px;scroll-margin-top:116px">
 <div class="list-head"><h2>業者・施設を探す</h2><p class="count" id="result-count" role="status"></p></div>
 <div class="chips scroll" id="cats" role="group" aria-label="目的カテゴリー"></div>
 <div class="urgency" id="urgency" role="group" aria-label="緊急度"></div>
-<div class="filters">
-<div class="filter-grid">
+<details class="filters">
+<summary>詳細な絞り込み（エリア・距離・並び替え・条件）</summary>
+<div class="filter-grid" style="margin-top:12px">
 <label class="field" style="margin-top:0">所在地エリア<select id="district"></select></label>
 <label class="field" style="margin-top:0">距離の基準<select id="base"></select></label>
 <label class="field" style="margin-top:0">並び替え<select id="sort">
@@ -174,8 +187,14 @@ dl div{margin-top:6px} dt{display:inline;font-weight:800} dd{display:inline;marg
 <option value="name">名前順</option>
 </select></label>
 </div>
+<p style="margin:12px 0 0;font-size:14px;line-height:1.6">現在地<span class="storage-label">保存方式：保存なし</span><br>「現在地から」を選んだときにだけ、この端末内で距離の計算に使います。外部へ送信・保存しません。使わない場合は「苫小牧駅から」「市役所付近から」でも距離を表示できます。</p>
 <p id="pos-msg"></p>
 <div class="chips scroll" id="toggles"></div>
+</details>
+<p class="dim" style="margin:8px 0 0;font-size:12px">カテゴリー・緊急度・絞り込み条件<span class="storage-label">保存方式：保存なし</span></p>
+<div class="criteria">
+<p style="font-weight:800;margin-top:0">掲載の選定基準と範囲</p>
+<p>苫小牧市内への対応が、苫小牧市公式情報または事業者・施設の公式情報で確認できた業者・施設を掲載しています。確認できた範囲の掲載であり、市内の全業者・全施設を網羅していません。掲載・紹介の対価として紹介料・掲載料・広告料は受けておらず、並び順は緊急対応・電話番号・料金目安の有無などによります。料金目安は公式明示の金額で、作業内容・時間帯・距離・数量などの条件で変わります。正式な料金は各業者・施設へご確認ください。</p>
 </div>
 <p class="dim" id="list-save-msg" role="status"></p>
 <div id="list"></div>
@@ -184,6 +203,7 @@ dl div{margin-top:6px} dt{display:inline;font-weight:800} dd{display:inline;marg
 
 <section class="card" id="emergency-section" style="scroll-margin-top:116px">
 <h2>緊急連絡先</h2>
+<p>命に関わる場合・火事・けがは119、事故・事件は110へ。その他は下の公式窓口・専門業者へご連絡ください。このページは状況の診断や安全を保証するものではありません。迷ったら公式窓口・専門業者に相談してください。</p>
 <div class="emergency-grid">
 <a class="big-call call119" href="tel:119" target="_blank" rel="noopener" aria-label="119番 火事・救急に電話する"><b>119</b><span>火事・救急</span></a>
 <a class="big-call call110" href="tel:110" target="_blank" rel="noopener" aria-label="110番 警察に電話する"><b>110</b><span>警察・事故</span></a>
@@ -193,18 +213,16 @@ dl div{margin-top:6px} dt{display:inline;font-weight:800} dd{display:inline;marg
 </section>
 
 <section class="card">
-<h2>マイ緊急連絡先</h2>
-<p>管理会社、契約中の灯油会社、自動車保険のロードサービス、よく頼む業者を入れておくと、ワンタップで電話できます。</p>
-<p>登録した<strong>名称・種類・電話番号・メモ</strong>は、この端末内に保存されます。外部には送信されません（このブラウザのlocalStorageのみに保存します）。次回このページを開いたときに復元されます。保存は端末・ブラウザごとで、別の端末やブラウザには引き継がれません。共有端末では登録しないでください。消去するときは、各連絡先の「削除」ボタン、または下の「保存データをすべて消去」を使ってください。ブラウザのサイトデータを削除しても消えます。</p>
+<h2>マイ緊急連絡先<span class="storage-label">保存方式：端末内保存（外部送信なし）</span></h2>
+<p>管理会社、契約中の灯油会社、自動車保険のロードサービス、よく頼む業者を登録しておくと、ワンタップで電話できます。登録した名称・電話番号・メモは<strong>この端末のブラウザ内だけに保存され、外部へ送信されません</strong>。家族と共有している端末では、家族など他の人に見える可能性があります。見られたくない情報は登録しないでください。</p>
 <p id="storage-warning" class="warn" hidden><strong>このブラウザでは保存できません。</strong>プライベートモードやブラウザの設定により保存できないため、登録内容はこのページを開いている間だけ使えます。</p>
 <div id="contacts"></div>
-<p class="dim">入力途中の内容は保存されません。「登録する」（編集中は「変更を保存」）を押した時点で、この端末内に保存されます。</p>
 <form id="contact-form">
-<p style="font-size:18px;font-weight:800" id="contact-form-title">連絡先を登録</p>
-<label class="field">名称（必須）<input type="text" id="c-name" placeholder="例：○○不動産 管理部" autocomplete="off" maxlength="100"></label>
-<label class="field">種類<select id="c-kind"></select></label>
-<label class="field">電話番号（必須）<input type="tel" id="c-phone" placeholder="例：0144-00-0000" autocomplete="off" maxlength="30"></label>
-<label class="field">メモ<input type="text" id="c-memo" placeholder="例：夜間は留守電、契約番号など" autocomplete="off" maxlength="200"></label>
+<p style="font-size:18px;font-weight:800" id="contact-form-title">連絡先を登録</p><p class="dim" style="font-size:12px">入力欄の保存方式：<span class="storage-label">端末内保存（外部送信なし）</span></p>
+<label class="field">名称（必須）<span class="storage-label">保存方式：端末内保存</span><input type="text" id="c-name" placeholder="例：○○不動産 管理部" autocomplete="off" maxlength="60"></label>
+<label class="field">種類<span class="storage-label">保存方式：端末内保存</span><select id="c-kind"></select></label>
+<label class="field">電話番号（必須）<span class="storage-label">保存方式：端末内保存</span><input type="tel" id="c-phone" placeholder="例：0144-00-0000" autocomplete="off" maxlength="30"></label>
+<label class="field">メモ<span class="storage-label">保存方式：端末内保存</span><input type="text" id="c-memo" placeholder="例：夜間は留守電、契約番号など" autocomplete="off" maxlength="200"></label>
 <div class="btnrow">
 <button type="submit" class="primary" id="c-submit">登録する</button>
 <button type="button" class="btn" id="c-cancel" hidden>編集をやめる</button>
@@ -212,33 +230,22 @@ dl div{margin-top:6px} dt{display:inline;font-weight:800} dd{display:inline;marg
 <p id="c-msg" role="status"></p>
 </form>
 <div class="subbox">
-<h3>保存データの消去</h3>
-<p>お気に入り、マイ緊急連絡先、チェックリスト、検索・絞り込み条件の保存データを、この端末のブラウザ内からすべて消去します。</p>
-<div class="btnrow"><button type="button" class="btn danger" id="clear-saved">保存データをすべて消去</button></div>
+<h3>保存データの消し方</h3>
+<p>マイ緊急連絡先とお気に入りは、この端末内だけに保存されています。下の「保存データを消す」で全部消せます。ブラウザのサイトデータ消去（履歴・Webサイトデータの削除）でも削除できますが、その場合は他のサイトの保存データも一緒に消えることがあります。</p>
+<div class="btnrow"><button type="button" class="btn" id="clear-saved" style="flex:1">保存データを消す</button></div>
 <p id="clear-msg" role="status"></p>
 </div>
 </section>
 
 <section class="card">
 <h2>自分でできる応急処置</h2>
-<p>業者を呼ぶ前に確認できる手順です。危険な作業は無理せず、業者や<a class="tel-inline" href="tel:119" target="_blank" rel="noopener" aria-label="119番 火事・救急に電話する">119</a>へつないでください。</p>
+<p>業者を呼ぶ前に確認できる、公式情報に基づく手順です。原因の診断や安全を保証するものではありません。危険な作業は無理せず、公式窓口・専門業者や<a class="tel-inline" href="tel:119" target="_blank" rel="noopener" aria-label="119番 火事・救急に電話する">119</a>へつないでください。</p>
 <div id="diy"></div>
 </section>
 
-<details class="card">
-<summary>使い方ガイド（初めての方へ）</summary>
-<ol>
-<li>上の状況ボタン、または目的カテゴリーを選びます。最初は上位10件だけを表示し、続きは「さらに10件見る」で表示できます。</li>
-<li>「今すぐ／今日中／予約でよい」で緊急度を絞れます。「今営業中」だけの表示もできます。</li>
-<li>電話番号のボタンを押すと、そのまま電話がかけられます。</li>
-<li>カードの「詳細」を開いて☆を押すとお気に入りに登録でき、この端末のブラウザ内に保存されて、次回も「お気に入り」で絞り込めます。</li>
-<li>料金は公式に書かれているものだけ表示しています。「料金は要確認」の業者は、電話で総額を確認してから頼んでください。</li>
-</ol>
-</details>
-
 <section class="card">
 <h2>電話する前の確認チェックリスト</h2>
-<p>業者に電話したら、作業を頼む前にこの項目を確認しましょう。タップでチェックでき、この端末内に保存されます。外部には送信されません。次回も復元されます。</p>
+<p>業者に電話したら、作業を頼む前にこの項目を確認しましょう。タップでチェックできます。<span class="storage-label">保存方式：保存なし</span></p>
 <p class="dim" id="checklist-msg" role="status"></p>
 <div id="checklist"></div>
 <div class="warn" style="margin-top:16px">
@@ -253,33 +260,44 @@ dl div{margin-top:6px} dt{display:inline;font-weight:800} dd{display:inline;marg
 </div>
 </section>
 
-<section class="card">
-<h2>苫小牧市の公式情報</h2>
-<div id="official"></div>
-<p>道路の除雪に関する相談：道路管理事務所 <a class="tel-inline" href="tel:0144735000" target="_blank" rel="noopener" aria-label="道路管理事務所 0144-73-5000に電話する">0144-73-5000</a>。水道の相談：上下水道部 水道窓口課 <a class="tel-inline" href="tel:0144326695" target="_blank" rel="noopener" aria-label="上下水道部 水道窓口課 0144-32-6695に電話する">0144-32-6695</a>。</p>
-<p class="dim">営業時間・料金・対応可否は変わることがあります。電話で最新情報をご確認ください。距離は所在地の町名の位置からの目安です。掲載情報は2026年12月12日に公式情報で確認した固定データで、この共有ページでは自動更新されません。</p>
-</section>
-
 <details class="card">
 <summary>このアプリについて・更新と出典</summary>
 <p>状況を選ぶと、すぐ対応できる業者・施設を先に表示します。最初は上位10件だけを表示し、続きは「さらに10件見る」で開けます。</p>
-<p>掲載情報は<strong>2026年12月12日時点</strong>の固定データです。この共有ページは自動では更新されません（再公開されるまでこの内容のままです）。ホーム画面ウィジェットもありません。お気に入り、マイ緊急連絡先、電話する前の確認チェックリスト、検索・絞り込み条件は、この端末内に保存されます。外部には送信されません。次回開いたときも復元されます。</p>
-<p>現在地は距離計算のためこの端末内でのみ使います。現在地そのものと「現在地から」の選択は保存されません。検索語・所在地エリア・距離の基準（駅／市役所）・並び替え・カテゴリーなどの絞り込み条件は、この端末内に保存されます。外部には送信されません。消去は「マイ緊急連絡先」内の「保存データをすべて消去」からできます。</p>
+<h3 style="margin-top:16px">使い方ガイド（初めての方へ）</h3>
+<ol>
+<li>上の状況ボタン（水道が凍った等）、または目的カテゴリーを選びます。</li>
+<li>「今すぐ／今日中／予約でよい」で緊急度を絞れます。「今営業中」だけの表示もできます。</li>
+<li>電話番号のボタンを押すと、そのまま電話がかけられます。</li>
+<li>カードの「詳細」を開いて☆を押すとお気に入りがこの端末内に保存され（外部送信なし）、あとからすぐ見つけられます。最初は上位10件を表示し、続きは「さらに10件見る」で表示できます。</li>
+<li>料金は公式に書かれているものだけ表示しています。「料金は要確認」の業者は、電話で総額を確認してから頼んでください。</li>
+</ol>
+<h3 style="margin-top:16px">苫小牧市の公式情報</h3>
+<div id="official"></div>
+<p>道路の除雪に関する相談：道路管理事務所 <a class="tel-inline" href="tel:0144735000" target="_blank" rel="noopener" aria-label="道路管理事務所 0144-73-5000に電話する">0144-73-5000</a>。水道の相談：上下水道部 水道窓口課 <a class="tel-inline" href="tel:0144326695" target="_blank" rel="noopener" aria-label="上下水道部 水道窓口課 0144-32-6695に電話する">0144-32-6695</a>。</p>
+<p>この共有用ページは、元アプリ「苫小牧市 冬の困りごとナビ」の掲載内容（2026-12-11〜2026-12-12確認分）を固定表示しています。元アプリ側の掲載情報の自動確認・更新（週1回・木曜夜）や手動更新、ホーム画面ウィジェットは、この共有用ページには入れられません。そのため、再公開されるまでこの内容のままです。営業時間・料金・対応可否は変わることがあります。電話で最新情報をご確認ください。距離は所在地の町名の位置からの目安です。</p>
 </details>
 
-<footer class="legal-footer">
-<p id="footer-updated">最終更新：2026年12月13日 20:54 電話リンク修正版（ページ更新）／掲載データ時点：2026年12月12日</p>
-<p>※このページはブラウザで開くWebアプリです。インストールは不要ですが、利用にはインターネット接続が必要です（通信料はご利用者様のご負担となります）。圏外・機内モードでは使えません。</p>
-<p>この共有ページは自動では更新されません。運営：苫小牧生活ナビ（公的機関とは関係のない非公式ページです）。掲載情報は2026年12月12日時点のもので正確性・網羅性を保証しません。料金・対応可否は各事業者へ直接ご確認ください。緊急時は<a class="tel-inline" href="tel:119" target="_blank" rel="noopener" aria-label="119番 火事・救急に電話する">119</a>・<a class="tel-inline" href="tel:110" target="_blank" rel="noopener" aria-label="110番 警察に電話する">110</a>へ。訂正・削除、権利に関するご連絡は苫小牧生活ナビのSNSアカウントのDMへお願いします。</p>
+<footer class="card">
+<p>運営：苫小牧生活ナビ（個人運営）</p>
+<p>本ページは非公式の情報ページです。苫小牧市、各施設・各店舗の公式情報ではありません。</p>
+<p>掲載内容は確認できた範囲のもので、全施設・全店舗を網羅していません。</p>
+<p>営業時間・料金・在庫・開催可否などは、来店・受診・参加の前に各施設・各店舗の公式情報でご確認ください。</p>
+<p>データ時点：<span id="footer-data-as-of">2026-12-11〜2026-12-12（各カードの確認日）</span>／ページ最終更新：<span id="footer-updated">2026/12/16 16:26</span></p>
+<p>掲載内容の訂正・削除、権利に関するご連絡：Instagram @tomakomai_life_navi のDM、または<a href="https://docs.google.com/forms/d/e/1FAIpQLSdNHtLZbMka7yXo-TFipb3tEE2gqOOuB0b1rIGQGnL5cf2NzQ/viewform" target="_blank" rel="noreferrer" aria-label="お問い合わせフォーム">お問い合わせフォーム</a></p>
+<p>対応目安：一次返信は原則3営業日以内、権利申告・削除依頼は確認でき次第まず一時非表示・削除（目安24時間以内）、訂正は目安7日以内に再共有</p>
+<p>広告・掲載料・紹介料・アフィリエイト収入は受けていません。</p>
+<p>アクセス解析・広告ツールは使用していません。</p>
+<p><a href="https://muse.ai/s/shan-xiao-mu-sheng-huo-nabi-a9f516a0-xkxd6xpxrxqxkitew/W6Zn2ihdqpOxrk7a6DDZNm2dP20Iyr9LNVHLqDYgUyk" target="_blank" rel="noreferrer" aria-label="利用規約・プライバシー方針">利用規約・プライバシー方針</a></p>
+<p>緊急時は<a class="tel-inline" href="tel:119" target="_blank" rel="noopener" aria-label="119番 火事・救急に電話する">119</a>・<a class="tel-inline" href="tel:110" target="_blank" rel="noopener" aria-label="110番 警察に電話する">110</a>へ。</p>
 </footer>
 </main>
 <script>
 "use strict";
 /* Rebuild note: update PAGE_UPDATED_AT (JST) whenever this page is rebuilt/re-shared.
    DATA_AS_OF is the provider-data snapshot date; advance it only when the data itself is refreshed. */
-var PAGE_UPDATED_AT="2026年12月13日 20:54 電話リンク修正版";
-var DATA_AS_OF="2026年12月12日";
-function renderUpdated(){var t="最終更新："+PAGE_UPDATED_AT+"（ページ更新）／掲載データ時点："+DATA_AS_OF;var a=document.getElementById("page-updated"),b=document.getElementById("footer-updated");if(a)a.textContent=t;if(b)b.textContent=t;}
+var PAGE_UPDATED_AT="2026/12/16 16:26";
+var DATA_AS_OF="2026-12-11〜2026-12-12（各カードの確認日）";
+function renderUpdated(){var a=document.getElementById("page-updated"),b=document.getElementById("footer-updated"),c=document.getElementById("data-as-of"),d=document.getElementById("footer-data-as-of");if(a)a.textContent=PAGE_UPDATED_AT;if(b)b.textContent=PAGE_UPDATED_AT;if(c)c.textContent=DATA_AS_OF;if(d)d.textContent=DATA_AS_OF;}
 var CATS=[
 {key:"josetsu",label:"除雪代行",icon:"❄"},
 {key:"yane",label:"屋根の雪下ろし",icon:"🏠"},
@@ -316,7 +334,7 @@ var EMERGENCY=[
 {title:"停電",desc:"北海道電力ネットワークの停電情報。自動音声でも確認できます。",phone:"0120-165-597",phoneLabel:"停電情報 自動応答（24時間）",links:[{label:"停電情報マップ・一覧",url:"https://teiden-info.hepco.co.jp/teiden_top.html"},{label:"北海道電力ネットワーク 問い合わせ",url:"https://www.hepco.co.jp/network/stable_supply/safety/contact.html"}]},
 {title:"ガス漏れ・ガス臭い",desc:"火を使わず、換気扇や電気のスイッチにも触らず（火花の原因）、すぐ契約先へ。都市ガスは苫小牧ガス、プロパンは契約中の販売店へ。",phone:"0144-32-5384",phoneLabel:"苫小牧ガス 緊急連絡先（24時間・都市ガス）",links:[{label:"苫小牧ガス ガス漏れの注意",url:"https://www.tomagas.co.jp/caution02/"},{label:"苫ガス燃料 ガス臭いときは（プロパンの例）",url:"https://nenryo.tomagas.co.jp/%e3%82%ac%e3%82%b9%e8%87%ad%e3%81%84%e3%81%a8%e3%81%8d%e3%81%af/"}]},
 {title:"水道の凍結・漏水",desc:"市の水道修理センターと上下水道部。夜間・休日の市の窓口は代表電話へ。",phone:"0144-31-4747",phoneLabel:"水道修理センター",links:[{label:"苫小牧市 上下水道部の案内",url:"https://www.city.tomakomai.hokkaido.jp/group/group_212.html"}]},
-{title:"道路の通行止め・路面状況",desc:"国道・道道は道路情報システム、市道は市の案内。道路の異常（落下物・陥没等）は道路緊急ダイヤル#9910（24時間・無料）。事故は110へ。",phone:"#9910",phoneLabel:"道路緊急ダイヤル（24時間・無料）",links:[{label:"国道・道道 通行止め情報",url:"https://www.road-info-prvs.mlit.go.jp/roadinfo/fp/fp111TsukodomeList_PR_saigai_81.html"},{label:"苫小牧市道の案内",url:"https://www.city.tomakomai.hokkaido.jp/shisei/toshikensetsu/midorikosenkyou.html"},{label:"道路緊急ダイヤル（国土交通省）",url:"https://www.mlit.go.jp/road/dia/"}]},
+{title:"道路の通行止め・路面状況",desc:"国道・道道は道路情報システム、市道は市の案内。道路の異常（落下物・陥没等）は道路緊急ダイヤル#9910（24時間・無料）。事故は110へ。",phone:"#9910",phoneLabel:"道路緊急ダイヤル（24時間・無料）",links:[{label:"国道・道道 通行止め情報",url:"https://www.road-info-prvs.mlit.go.jp/roadinfo/fp/fp111TsukodomeList_PR_saigai_81.html"},{label:"苫小牧市道の案内",url:"https://www.city.tomakomai.hokkaido.jp/shisei/toshikensetsu/midorikosenkyou.html"},{label:"道路緊急ダイヤル#9910の案内（国土交通省）",url:"https://www.mlit.go.jp/road/dia/"}]},
 {title:"JR・バスの運休",desc:"JR北海道の運行情報と道南バスの案内。",phone:"0144-55-7125",phoneLabel:"道南バス 苫小牧営業所",links:[{label:"JR北海道 列車運行情報",url:"https://www3.jrhokkaido.co.jp/webunkou/"},{label:"道南バス 公式",url:"https://www.donanbus.co.jp/"}]},
 {title:"気象警報・注意報",desc:"気象庁の警報・注意報。北海道→胆振地方→苫小牧市を選んで確認してください。",links:[{label:"気象庁 警報・注意報",url:"https://www.data.jma.go.jp/multi/warn/index.html?lang=jp"}]}];
 var DIY=[
@@ -325,7 +343,7 @@ var DIY=[
 {title:"給湯器・ボイラーが止まったとき",steps:["灯油の残量と、電源が入っているかを確認する。","エラー表示（番号）をメモし、取扱説明書の対処を確認する。原因を直さずに何度もリセットしない。","給排気口・排気筒の周りに雪や屋根からの落雪がたまっていないか確認し、ふさがっていれば雪を取り除く。"],warn:"排気筒が外れている・ふさがっているときは使わないでください。排ガスが室内に漏れる危険があります。すす・煙・油漏れがあればすぐ使用を中止し、販売店・業者へ連絡を。内部の分解・調整はしないでください。",sourceLabel:"長府製作所 取扱説明書（メーカー公式）",source:"https://www.chofu.co.jp/user_data/document/tori/20838070.pdf"},
 {title:"車が雪でスタックしたとき",steps:["まずハザードランプを点け、安全に降りられる場合は停止表示器材を車の後方に置く。二次事故防止が最優先。","タイヤ周りの雪をスコップで除ける（なければ足で踏み固める）。","前後に少しずつゆっくり動かして雪を踏み固める。アクセルを強く踏まない。","砂箱の砂を駆動輪の周りにまくと滑りにくくなる。脱出用プレートは進行方向から差し込み、周りに人がいないことを確認してゆっくり発進する。"],warn:"プレートや布は飛び出すことがあるので人を近づけないでください。自力脱出が難しい・危険な場所では早めにロードサービスへ。待つ間はマフラーが雪でふさがると一酸化炭素中毒の危険があるため、エンジンは切って待つのが原則です。",sourceLabel:"JAF 雪道でスタックしたとき",source:"https://jaf.or.jp/common/kuruma-qa/category-natural/subcategory-snow/faq144"},
 {title:"バッテリーが上がったとき",steps:["ブースターケーブルと救援車がある場合のみジャンプスタートを。ケーブルの被覆破れ・断線・クリップの緩みがあれば使わない。","救援車はエンジンを止め、つなぐ順番は「上がった車の＋ → 救援車の＋ → 救援車の− → 上がった車のエンジン金属部」。外すときは逆順。","ATはP、MTはNでサイドブレーキを確認。救援車を始動して回転を少し上げてから、上がった車を始動する。"],warn:"トラック（24V）は救援車にできません。ハイブリッド車は救援側になれません。始動できてもバッテリー寿命や充電系故障の可能性があるので、早めに点検を。不安なときはJAF・ロードサービスへ。",sourceLabel:"JAF バッテリー上がりの対処",source:"https://jaf.or.jp/common/kuruma-qa/category-trouble/subcategory-support/faq267"},
-{title:"屋根雪・落雪・氷柱の危険回避",steps:["暖かい日は落雪・落氷が起きやすいので、軒下に近づかない・歩かない。子どもが軒下で遊ばないよう声をかける。","建物の管理者は、看板やロープで歩行者に注意を促す。","屋根の雪下ろしは複数人で声を掛け合い、滑り止め・ヘルメット・命綱を正しく使い、携帯電話を持って行う。"],warn:"高所作業は転落の危険が大きいので、一人で無理をしないでください。危険な場合は業者へ。けが・閉じ込めなど緊急時は119へ。",sourceLabel:"北海道警察 冬の事故防止",source:"http://www.police.pref.hokkaido.lg.jp/info/chiiki/snow/snow.html"}];
+{title:"屋根雪・落雪・氷柱の危険回避",steps:["暖かい日は落雪・落氷が起きやすいので、軒下に近づかない・歩かない。子どもが軒下で遊ばないよう声をかける。","建物の管理者は、看板やロープで歩行者に注意を促す。","屋根の雪下ろしは複数人で声を掛け合い、滑り止め・ヘルメット・命綱を正しく使い、携帯電話を持って行う。"],warn:"高所作業は転落の危険が大きいので、一人で無理をしないでください。危険な場合は業者へ。けが・閉じ込めなど緊急時は119へ。",sourceLabel:"北海道警察 冬の事故防止",source:"https://www.police.pref.hokkaido.lg.jp/info/chiiki/snow/snow.html"}];
 var CONTACT_KINDS=[{key:"management",label:"管理会社"},{key:"touyu",label:"灯油"},{key:"insurance",label:"保険・ロードサービス"},{key:"provider",label:"業者"},{key:"other",label:"その他"}];
 function kindLabel(k){for(var i=0;i<CONTACT_KINDS.length;i++)if(CONTACT_KINDS[i].key===k)return CONTACT_KINDS[i].label;return "その他";}
 /* Providers: 2026-12-12 snapshot of the original app (67件).
@@ -334,6 +352,13 @@ function kindLabel(k){for(var i=0;i<CONTACT_KINDS.length;i++)if(CONTACT_KINDS[i]
    note "S" = standard city-list note. */
 var PDF="https://www.city.tomakomai.hokkaido.jp/files/00002000/00002047/20260608095050.pdf";
 var SNOTE="苫小牧市公式 水道修理業者一覧（令和8年5月現在）掲載。市指定事業者。凍結対応。";
+/* Mobile numbers shown only where official publication was confirmed
+   (2026-12-16): id -> [evidence URL, checked date]. 4件表示・非表示0件。 */
+var PHONE_EVIDENCE={
+4:["https://www.tomokou.jp/%E8%A4%87%E8%A3%BD-%E8%A4%87%E8%A3%BD-%E6%96%B0%E3%81%97%E3%81%84%E3%83%9A%E3%83%BC%E3%82%B8","2026-12-16"],
+12:["https://sumairu-setsubi.jp/pipe-freeze-tomakomai/","2026-12-16"],
+48:["https://coconuts-car.com/tire_exchange/lp1/","2026-12-16"],
+52:["https://tts-rs.co.jp/","2026-12-16"]};
 var RAW=[
 [1,"株式会社牧野建装（ペインテラス）",["josetsu"],["today","reservation"],"西部","苫小牧市内・近郊","北海道苫小牧市糸井149-98",42.62279,141.54696,"0144-61-1228","受付9:00～17:00","09:00","17:00","日曜（予約の場合は営業）","除雪スポット1回6,600円～（税込）、除雪シーズン（12～3月）52,800円～（税込）、排雪スポット1回11,000円～（税込）","スポット契約は必要な時だけ依頼可。見積り後の追加請求なしと公式に明記。","https://www.painteras.com/snow/","",0,0,""],
 [2,"御用聞きのアイキョウ 苫小牧店",["josetsu","yane","rakusetsu"],["today","reservation"],"市内全域","苫小牧市・近郊","",null,null,"0120-37-0098","","","","","雪かき 基本出張料1,650円＋1名1時間5,500円〜（税込）／屋根の雪下ろし16,500円〜（税込、最低2名）／雪庇落とし・氷柱落とし6,500円〜（税込）","雪かきは降雪当日中、屋根・車庫の雪下ろし、排雪まで対応と公式に明記。","https://goyokiki.pro/%e3%82%b5%e3%83%bc%e3%83%93%e3%82%b9%e5%9c%b0%e5%9f%9f/%e8%8b%ab%e5%b0%8f%e7%89%a7%e5%b8%82/%e9%9b%aa%e3%81%8b%e3%81%8d/","",0,0,"2026-12-11"],
@@ -560,19 +585,12 @@ function loadSaved(){
    if(id%1===0&&providerIdExists(id))favorites[id]=true;
   });
  }
- if(Array.isArray(data.checklist)){
-  data.checklist.forEach(function(v){
-   if(typeof v!=="number"&&typeof v!=="string")return;
-   var i=Number(v);
-   if(i%1===0&&i>=0&&i<CHECKLIST.length)checkedItems[i]=true;
-  });
- }
  if(Array.isArray(data.contacts)){
   var used={},nextId=1;
   data.contacts.slice(0,200).forEach(function(c){
    if(!c||typeof c!=="object")return;
-   var name=cleanText(c.name,100),phone=cleanText(c.phone,30),memo=cleanText(c.memo,200),kind=cleanText(c.kind,30);
-   if(!name||!/^[0-9+\-#() ]+$/.test(phone)||phone.replace(/[^0-9]/g,"").length<10)return;
+   var name=cleanText(c.name,60),phone=cleanText(c.phone,30),memo=cleanText(c.memo,200),kind=cleanText(c.kind,30);
+   if(!name||!/^[0-9+\-()# ]{3,30}$/.test(phone))return;
    var kindOk=false;
    for(var i=0;i<CONTACT_KINDS.length;i++)if(CONTACT_KINDS[i].key===kind)kindOk=true;
    if(!kindOk)kind="other";
@@ -586,18 +604,6 @@ function loadSaved(){
   var savedSeq=Number(data.contactSeq);
   if(savedSeq%1===0&&savedSeq>contactSeq)contactSeq=savedSeq;
  }
- if(data.prefs&&typeof data.prefs==="object"&&!Array.isArray(data.prefs)){
-  var pf=data.prefs;
-  if(pf.cat==="all"||CATS.map(function(c){return c.key;}).indexOf(pf.cat)>=0)state.cat=pf.cat;
-  if(["all","now","today","reservation"].indexOf(pf.urgency)>=0)state.urgency=pf.urgency;
-  if(["all","西部","中央部","東部","北部","市内全域","広域"].indexOf(pf.district)>=0)state.district=pf.district;
-  if(["station","cityhall"].indexOf(pf.baseKey)>=0){state.baseKey=pf.baseKey;savedBaseKey=pf.baseKey;}
-  if(["recommended","distance","name"].indexOf(pf.sort)>=0)state.sort=pf.sort;
-  state.keyword=cleanText(pf.keyword,100);
-  state.openOnly=pf.openOnly===true;state.h24Only=pf.h24Only===true;
-  state.priceOnly=pf.priceOnly===true;state.phoneOnly=pf.phoneOnly===true;
-  state.favOnly=pf.favOnly===true;
- }
 }
 function applyPrefsToForm(){
  $("kw").value=state.keyword;$("district").value=state.district;
@@ -610,12 +616,7 @@ function saveSaved(){
   window.localStorage.setItem(STORAGE_KEY,JSON.stringify({v:1,
    favorites:Object.keys(favorites).map(Number).filter(providerIdExists),
    contacts:contacts,
-   checklist:Object.keys(checkedItems).map(Number),
-   contactSeq:contactSeq,
-   prefs:{cat:state.cat,urgency:state.urgency,keyword:state.keyword.slice(0,100),
-    district:state.district,baseKey:savedBaseKey,sort:state.sort,
-    openOnly:!!state.openOnly,h24Only:!!state.h24Only,priceOnly:!!state.priceOnly,
-    phoneOnly:!!state.phoneOnly,favOnly:!!state.favOnly}}));
+   contactSeq:contactSeq}));
   storageOk=true;
   setSaveWarnings();
   return true;
@@ -639,15 +640,12 @@ function renderChecklist(){
    if(on)checkedItems[i]=true;else delete checkedItems[i];
    btn.setAttribute("aria-pressed",on?"true":"false");
    btn.querySelector(".box").textContent=on?"\u2713":"";
-   var saved=saveSaved();
-   $("checklist-msg").textContent=saved?"チェック状態をこの端末に保存しました。":"保存できませんでした。チェック状態はこのページを開いている間だけ有効です。";
+   $("checklist-msg").textContent="";
   });
  });
 }
 function renderStatic(){
- var h24=PROVIDERS.filter(function(p){return p.is24;}).length;
- var open=PROVIDERS.filter(function(p){return openState(p)==="open";}).length;
- $("counts").textContent="掲載"+PROVIDERS.length+"件／24時間対応"+h24+"件／今営業中"+open+"件。";
+ $("counts").textContent="掲載"+PROVIDERS.length+"件";
  $("emergency").innerHTML=EMERGENCY.map(function(e){
   var h='<div class="subbox"><h3>'+esc(e.title)+'</h3><p>'+linkifyPhones(e.desc)+'</p><div class="btnrow">';
   if(e.phone)h+='<a class="btn phone" style="flex:1 1 auto" href="'+telHref(e.phone)+'" target="_blank" rel="noopener" aria-label="'+esc(e.phoneLabel+" "+e.phone)+'に電話する">📞 '+esc(e.phoneLabel+" "+e.phone)+'</a>';
@@ -689,14 +687,14 @@ function renderFilters(){
  }).join("");
  $("cats").innerHTML=catHtml;
  Array.prototype.forEach.call($("cats").querySelectorAll("[data-cat]"),function(btn){
-  btn.addEventListener("click",function(){state.cat=btn.getAttribute("data-cat");resetListView();saveSaved();renderFilters();renderList();});
+  btn.addEventListener("click",function(){state.cat=btn.getAttribute("data-cat");resetListView();renderFilters();renderList();});
  });
  var urg=[{k:"all",l:"緊急度すべて"},{k:"now",l:"今すぐ"},{k:"today",l:"今日中"},{k:"reservation",l:"予約でよい"}];
  $("urgency").innerHTML=urg.map(function(u){
   return '<button type="button" data-urgency="'+u.k+'" aria-pressed="'+(state.urgency===u.k)+'">'+u.l+"</button>";
  }).join("");
  Array.prototype.forEach.call($("urgency").querySelectorAll("[data-urgency]"),function(btn){
-  btn.addEventListener("click",function(){state.urgency=btn.getAttribute("data-urgency");resetListView();saveSaved();renderFilters();renderList();});
+  btn.addEventListener("click",function(){state.urgency=btn.getAttribute("data-urgency");resetListView();renderFilters();renderList();});
  });
  var toggles=[
   {l:"今営業中",k:"openOnly"},{l:"24時間対応",k:"h24Only"},{l:"料金目安あり",k:"priceOnly"},
@@ -705,7 +703,7 @@ function renderFilters(){
   return '<button type="button" class="chip inbox" data-toggle="'+t.k+'" aria-pressed="'+state[t.k]+'">'+(state[t.k]?"✓ ":"")+t.l+"</button>";
  }).join("");
  Array.prototype.forEach.call($("toggles").querySelectorAll("[data-toggle]"),function(btn){
-  btn.addEventListener("click",function(){var k=btn.getAttribute("data-toggle");state[k]=!state[k];resetListView();saveSaved();renderFilters();renderList();});
+  btn.addEventListener("click",function(){var k=btn.getAttribute("data-toggle");state[k]=!state[k];resetListView();renderFilters();renderList();});
  });
 }
 function filteredProviders(){
@@ -763,9 +761,11 @@ function renderList(){
   if(!p.phone)badges+='<span class="badge">電話番号未確認</span>';
   var price=hasPrice(p.price)?p.price:(p.price?p.price+"／作業料金は要確認":"料金は要確認（公式に料金の明示なし）");
   var hours=(p.hours||"営業時間未確認")+(p.closed?"／定休日："+p.closed:(p.is24?"":"／定休日未確認"));
-  var h='<article class="provider"><h3>'+esc(p.name)+
+  var h='<article class="provider"><h3>'+linkifyPhones(p.name)+
    (fav?'<span class="fav-star" aria-label="お気に入り登録済み"> ★</span>':"")+"</h3>"+
    '<div class="badges">'+badges+"</div>";
+  if(hasPrice(p.price))h+='<p class="price-face"><strong>料金目安：</strong>'+linkifyPhones(p.price)+
+   '<span class="price-basis">根拠：公式情報に明示された金額／確認日：'+esc(p.checkedAt||"未確認")+'。条件で変わるため、正式な料金は業者・施設へご確認ください。</span></p>';
   /* Phone and detail toggle are siblings (never nested), so tapping the
      phone button cannot open/close the detail. */
   h+='<div class="provider-actions">';
@@ -774,14 +774,18 @@ function renderList(){
   h+='<button type="button" class="detail-toggle" data-detail="'+p.id+'" aria-expanded="'+isOpen+'" aria-controls="'+detailId+'" aria-label="'+esc(p.name+"の詳細を"+(isOpen?"閉じる":"見る"))+'">'+(isOpen?"閉じる ▲":"詳細 ▼")+"</button></div>";
   if(isOpen){
    h+='<div class="provider-detail" id="'+detailId+'"><dl>'+
-    "<div><dt>料金目安：</dt><dd>"+linkifyPhones(price)+"</dd></div>"+
+    "<div><dt>料金目安：</dt><dd>"+linkifyPhones(price)+"</dd>"+
+    (hasPrice(p.price)?'<span class="price-basis">根拠：'+((p.source||p.url)?"公式情報（下の公式サイト／出典）":"公式情報")+'に明示された金額／確認日：'+esc(p.checkedAt||"未確認")+'。作業内容・時間帯・距離・数量などの条件で変わるため、正式な料金は業者・施設へご確認ください。</span>':"")+"</div>"+
     "<div><dt>営業時間：</dt><dd>"+linkifyPhones(hours)+"</dd></div>"+
-    "<div><dt>対応エリア：</dt><dd>"+esc(p.area||"要確認")+(p.district?"（所在地："+esc(p.district)+"）":"")+"</dd></div>";
-   if(p.address)h+="<div><dt>住所：</dt><dd>"+esc(p.address)+(x.dist!=null?"（"+esc(base.label)+" 約"+x.dist.toFixed(1)+"km）":"（距離未確認）")+"</dd></div>";
+    "<div><dt>対応エリア：</dt><dd>"+linkifyPhones((p.area||"要確認")+(p.district?"（所在地："+p.district+"）":""))+"</dd></div>";
+   if(p.address)h+="<div><dt>住所：</dt><dd>"+linkifyPhones(p.address)+(x.dist!=null?"（"+esc(base.label)+" 約"+x.dist.toFixed(1)+"km）":"（距離未確認）")+"</dd></div>";
    else if(x.dist==null)h+="<div><dt>距離：</dt><dd>距離未確認</dd></div>";
    if(p.note)h+="<div>"+linkifyPhones(p.note)+"</div>";
-   h+='<div class="dim">情報確認日：'+esc(p.checkedAt||"未確認")+'</div></dl><div class="btnrow">';
-   h+='<button type="button" class="btn" data-fav="'+p.id+'" aria-pressed="'+fav+'" aria-label="'+esc(p.name+"をお気に入り"+(fav?"から外す":"に保存"))+'">'+(fav?"★ お気に入り登録済み":"☆ お気に入りに保存")+"</button>";
+   h+='<div class="dim">情報確認日：'+esc(p.checkedAt||"未確認")+"</div>";
+   var ev=PHONE_EVIDENCE[p.id];
+   if(ev)h+='<div class="dim">携帯電話番号は公式公開を確認済み（確認日：'+esc(ev[1])+'／<a href="'+esc(ev[0])+'" target="_blank" rel="noreferrer" aria-label="'+esc(p.name)+'の携帯電話番号の証跡" style="font-weight:700;text-decoration:underline">証跡の公式ページ</a>）</div>';
+   h+='</dl><div class="btnrow">';
+   h+='<button type="button" class="btn" data-fav="'+p.id+'" aria-pressed="'+fav+'" aria-label="'+esc(p.name+"をお気に入り"+(fav?"から外す":"に保存"))+'">'+(fav?"★ お気に入り登録済み（端末内保存）":"☆ お気に入りに保存（端末内保存）")+"</button>";
    if(p.url)h+='<a class="btn official" href="'+esc(p.url)+'" target="_blank" rel="noreferrer" aria-label="'+esc(p.name)+'の公式サイト">公式サイト</a>';
    var query=p.address?(p.address.indexOf("北海道")===0?p.address:"北海道"+p.address):"北海道苫小牧市 "+p.name;
    h+='<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(query)+'" target="_blank" rel="noreferrer" aria-label="'+esc(p.name)+'の地図">地図</a>';
@@ -808,7 +812,7 @@ function renderList(){
    var id=btn.getAttribute("data-fav");
    if(favorites[id])delete favorites[id];else favorites[id]=true;
    var saved=saveSaved();
-   $("list-save-msg").textContent=saved?"お気に入りをこの端末に保存しました。":"保存できませんでした。お気に入りはこのページを開いている間だけ有効です。";
+   $("list-save-msg").textContent=saved?"お気に入りをこの端末内だけに保存しました（外部送信なし）。":"保存できませんでした。お気に入りはこのページを開いている間だけ有効です。";
    renderList();
   });
  });
@@ -817,7 +821,7 @@ function goSituation(cat,urgency){
  state.cat=cat;state.urgency=urgency;state.keyword="";state.district="all";
  state.openOnly=false;state.h24Only=false;state.priceOnly=false;state.phoneOnly=false;state.favOnly=false;
  $("kw").value="";$("district").value="all";updateKwClear();resetListView();
- saveSaved();renderFilters();renderList();
+ renderFilters();renderList();
  $("list-section").scrollIntoView({behavior:"smooth"});
 }
 function useCurrent(){
@@ -833,11 +837,11 @@ function useCurrent(){
 /* ---- my contacts (saved in this browser only) ---- */
 function renderContacts(){
  if(!contacts.length){
-  $("contacts").innerHTML='<p class="subbox">まだ登録がありません。下のフォームから、まず管理会社や灯油会社の電話番号を入れておきましょう。登録内容はこの端末のブラウザ内に保存されます。</p>';
+  $("contacts").innerHTML='<p class="subbox">まだ登録がありません。下のフォームから、まず管理会社や灯油会社の電話番号を登録しておきましょう。</p>';
   return;
  }
  $("contacts").innerHTML=contacts.map(function(c){
-  var h='<div class="subbox"><h3>'+esc(c.name)+' <span class="kind">'+esc(kindLabel(c.kind))+"</span></h3>";
+  var h='<div class="subbox"><h3>'+linkifyPhones(c.name)+' <span class="kind">'+esc(kindLabel(c.kind))+"</span></h3>";
   if(c.memo)h+="<p>"+linkifyPhones(c.memo)+"</p>";
   h+='<div class="btnrow"><a class="btn phone" href="'+telHref(c.phone)+'" target="_blank" rel="noopener" aria-label="'+esc(c.name+"に電話する "+c.phone)+'">📞 '+esc(c.phone)+"</a>"+
    '<button type="button" class="btn surface" data-edit="'+c.id+'" aria-label="'+esc(c.name)+'を編集">編集</button>';
@@ -865,7 +869,7 @@ function renderContacts(){
    contacts=contacts.filter(function(c){return c.id!==id;});
    confirmDeleteId=null;
    var saved=saveSaved();
-   $("c-msg").textContent=saved?"連絡先を削除し、保存データを更新しました。":"連絡先を削除しましたが、保存データを更新できませんでした。";
+   $("c-msg").textContent=saved?"連絡先を削除しました。":"連絡先を削除しましたが、保存データを更新できませんでした。";
    renderContacts();
   });
  });
@@ -877,9 +881,9 @@ function resetContactForm(){
 $("contact-form").addEventListener("submit",function(e){
  e.preventDefault();
  var name=$("c-name").value.trim(),phone=$("c-phone").value.trim();
- if(!name||!phone){$("c-msg").textContent="名称と電話番号を入力してください。";return;}
- if(!/^[0-9+\-#() ]+$/.test(phone)||phone.replace(/[^0-9]/g,"").length<10){$("c-msg").textContent="電話番号は数字10桁以上で入力してください。";return;}
- var data={name:name.slice(0,100),kind:$("c-kind").value,phone:phone.slice(0,30),memo:$("c-memo").value.trim().slice(0,200)},action,found=false;
+ if(!name){$("c-msg").textContent="名称を入力してください。";return;}
+ if(!/^[0-9+\-()# ]{3,30}$/.test(phone)){$("c-msg").textContent="電話番号は数字とハイフンで入力してください。";return;}
+ var data={name:name.slice(0,60),kind:$("c-kind").value,phone:phone.slice(0,30),memo:$("c-memo").value.trim().slice(0,200)},action,found=false;
  if(editingId!=null){
   for(var i=0;i<contacts.length;i++)if(contacts[i].id===editingId){data.id=editingId;contacts[i]=data;found=true;}
  }
@@ -891,27 +895,29 @@ $("contact-form").addEventListener("submit",function(e){
  }
  resetContactForm();renderContacts();
  var saved=saveSaved();
- $("c-msg").textContent=saved?"連絡先を"+action+"し、この端末に保存しました。":"連絡先を"+action+"しましたが、保存できませんでした。このページを開いている間だけ使えます。";
+ $("c-msg").textContent=saved?"連絡先を"+action+"しました（この端末内だけに保存）。":"連絡先を"+action+"しましたが、保存できませんでした。このページを開いている間だけ使えます。";
 });
 $("c-cancel").addEventListener("click",function(){resetContactForm();$("c-msg").textContent="";});
-$("kw").addEventListener("input",function(){state.keyword=this.value;updateKwClear();resetListView();saveSaved();renderList();});
-$("kw-clear").addEventListener("click",function(){$("kw").value="";state.keyword="";updateKwClear();resetListView();saveSaved();renderList();$("kw").focus();});
+$("kw").addEventListener("input",function(){state.keyword=this.value;updateKwClear();resetListView();renderList();});
+$("kw-clear").addEventListener("click",function(){$("kw").value="";state.keyword="";updateKwClear();resetListView();renderList();$("kw").focus();});
 $("emergency-jump").addEventListener("click",function(){$("emergency-section").scrollIntoView({behavior:"smooth"});});
-$("district").addEventListener("change",function(){state.district=this.value;resetListView();saveSaved();renderList();});
+$("district").addEventListener("change",function(){state.district=this.value;resetListView();renderList();});
 $("base").addEventListener("change",function(){
  if(this.value==="current")useCurrent();
- else{state.baseKey=this.value;savedBaseKey=this.value;resetListView();saveSaved();$("pos-msg").textContent="";renderList();}
+ else{state.baseKey=this.value;savedBaseKey=this.value;resetListView();$("pos-msg").textContent="";renderList();}
 });
-$("sort").addEventListener("change",function(){state.sort=this.value;resetListView();saveSaved();renderList();});
+$("sort").addEventListener("change",function(){state.sort=this.value;resetListView();renderList();});
 $("clear-saved").addEventListener("click",function(){
  if(!clearConfirm){
   clearConfirm=true;
-  this.textContent="本当にすべて消去する";
-  $("clear-msg").textContent="お気に入り・マイ緊急連絡先・チェックリスト・検索・絞り込み条件がすべて消えます。よければもう一度押してください。";
+  this.textContent="本当に全部消す（連絡先・お気に入り）";
+  this.classList.add("danger");
+  $("clear-msg").textContent="マイ緊急連絡先とお気に入りがすべて消えます。よければもう一度押してください。";
   return;
  }
  clearConfirm=false;
- this.textContent="保存データをすべて消去";
+ this.textContent="保存データを消す";
+ this.classList.remove("danger");
  favorites={};contacts=[];checkedItems={};contactSeq=1;confirmDeleteId=null;
  state={cat:"all",urgency:"all",keyword:"",district:"all",openOnly:false,h24Only:false,priceOnly:false,phoneOnly:false,favOnly:false,baseKey:"station",sort:"recommended"};
  savedBaseKey="station";currentPos=null;$("pos-msg").textContent="";resetListView();
@@ -921,7 +927,7 @@ $("clear-saved").addEventListener("click",function(){
  catch(e){storageOk=false;removed=false;setSaveWarnings();}
  renderContacts();renderChecklist();renderFilters();renderList();
  $("c-msg").textContent="";$("list-save-msg").textContent="";$("checklist-msg").textContent="";
- $("clear-msg").textContent=removed?"保存データをすべて消去しました。":"このページ上の登録は消去しましたが、ブラウザ内の保存データを消去できませんでした。ブラウザのサイトデータ削除をお試しください。";
+ $("clear-msg").textContent=removed?"保存データを消しました。":"このページ上の登録は消しましたが、ブラウザ内の保存データを消できませんでした。ブラウザのサイトデータ消去をお試しください。";
 });
 loadSaved();
 renderStatic();applyPrefsToForm();renderFilters();renderList();renderContacts();renderUpdated();
